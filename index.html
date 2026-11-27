@@ -1697,6 +1697,95 @@ function selectRadio(index){const audio=document.getElementById('radioAudio');co
 (()=>{const panel=document.getElementById('muscleMapDetail');if(!panel||panel.dataset.motionReady)return;panel.dataset.motionReady='1';let last='';const observer=new MutationObserver(()=>{const now=panel.innerHTML;if(now===last)return;last=now;panel.classList.remove('is-updating');void panel.offsetWidth;panel.classList.add('is-updating');});observer.observe(panel,{childList:true,subtree:true,characterData:true});})();
 </script>
 
+
+<style id="my-radio-restored">
+/* MY RADIO — compact in-app player */
+.radio-panel{display:block!important}
+#myRadioDock{position:fixed;z-index:10001;left:12px;right:12px;bottom:calc(88px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:9px;padding:9px 11px;border:1px solid rgba(216,201,168,.28);border-radius:15px;background:rgba(20,15,11,.96);box-shadow:0 10px 30px #0008;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:#eee3d2}
+#myRadioDock .mr-station{flex:1;min-width:0;text-align:left;background:transparent;border:0;box-shadow:none;padding:5px 3px;color:#e1d0b2;font-size:11px;letter-spacing:.07em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#myRadioDock button.mr-control{width:34px;height:34px;min-width:34px;padding:0;border-radius:50%;background:rgba(216,201,168,.08);border:1px solid rgba(216,201,168,.2);color:#e4d2b2;font-size:16px}
+#myRadioDock button.mr-play{width:39px;height:39px;min-width:39px;background:linear-gradient(135deg,#e3d2b2,#a99576);color:#17110b;border:0;font-size:17px}
+#myRadioMenu{position:fixed;z-index:10002;left:12px;right:12px;bottom:calc(143px + env(safe-area-inset-bottom));padding:14px;border:1px solid rgba(216,201,168,.28);border-radius:16px;background:rgba(25,19,14,.98);box-shadow:0 16px 40px #0009;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+#myRadioMenu[hidden]{display:none!important}
+#myRadioMenu .mr-heading{font:20px Georgia,serif;color:#eee3d2;margin:0 0 10px}
+#myRadioMenu .mr-stations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#myRadioMenu .mr-stations button{min-height:39px;padding:8px 6px;font-size:10px;line-height:1.3}
+#myRadioMenu .mr-stations button[aria-pressed="true"]{background:linear-gradient(135deg,#e3d2b2,#a99576);color:#17110b;border-color:#e3d2b2}
+#myRadioMenu .mr-volume{display:flex;align-items:center;gap:10px;margin-top:12px;color:#c9b99f;font-size:10px;letter-spacing:.1em}
+#myRadioMenu input{flex:1;accent-color:#d8c9a8}
+body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+@media(min-width:700px){#myRadioDock,#myRadioMenu{left:50%;right:auto;width:min(696px,calc(100% - 32px));transform:translateX(-50%)}}
+</style>
+<div id="myRadioDock" role="region" aria-label="My Radio player">
+ <button class="mr-station" id="mrStation" type="button" aria-label="Choose radio station">MY RADIO · K-POP Workout</button>
+ <button class="mr-control" id="mrPrev" type="button" aria-label="Previous station">‹</button>
+ <button class="mr-control mr-play" id="mrPlay" type="button" aria-label="Play radio">▶</button>
+ <button class="mr-control" id="mrNext" type="button" aria-label="Next station">›</button>
+</div>
+<div id="myRadioMenu" hidden>
+ <div class="mr-heading">MY RADIO</div>
+ <div class="mr-stations" id="mrStations"></div>
+ <label class="mr-volume">VOLUME <input id="mrVolume" type="range" min="0" max="1" step=".05" value=".75"></label>
+</div>
+<audio id="myRadioAudio" preload="none" playsinline></audio>
+<script id="my-radio-restored-engine">
+(()=>{
+ const stations=[
+  {name:"K-POP Workout",url:"https://stream.revma.ihrhls.com/zc9003/hls.m3u8"},
+  {name:"Cardio Mix",url:"https://stream.revma.ihrhls.com/zc7250/hls.m3u8"},
+  {name:"Lost 80s",url:"https://stream.revma.ihrhls.com/zc7934/hls.m3u8"},
+  {name:"iHeart80s",url:"https://stream.revma.ihrhls.com/zc5060/hls.m3u8"},
+  {name:"Hip Hop Workout",url:"https://stream.revma.ihrhls.com/zc7785/hls.m3u8"},
+  {name:"iHeart2000s",url:"https://stream.revma.ihrhls.com/zc6850/hls.m3u8"}
+ ];
+ const audio=document.getElementById('myRadioAudio'),stationBtn=document.getElementById('mrStation'),playBtn=document.getElementById('mrPlay'),menu=document.getElementById('myRadioMenu'),list=document.getElementById('mrStations');
+ if(!audio||audio.dataset.ready)return;audio.dataset.ready='1';
+ let current=0,hls=null;
+ const render=()=>{
+  stationBtn.textContent='MY RADIO · '+stations[current].name;
+  playBtn.textContent=audio.paused?'▶':'Ⅱ';
+  playBtn.setAttribute('aria-label',audio.paused?'Play radio':'Pause radio');
+  [...list.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===current)));
+ };
+ const clearHls=()=>{if(hls){hls.destroy();hls=null;}audio.pause();audio.removeAttribute('src');audio.load();};
+ const load=async index=>{
+  current=(index+stations.length)%stations.length;
+  clearHls();
+  const url=stations[current].url;
+  if(audio.canPlayType('application/vnd.apple.mpegurl')){audio.src=url;}
+  else{
+   try{
+    if(window.Hls&&window.Hls.isSupported()){hls=new window.Hls({enableWorker:true});hls.loadSource(url);hls.attachMedia(audio);}
+    else{
+     await new Promise((resolve,reject)=>{
+      const existing=document.querySelector('script[data-hls-loader]');
+      if(window.Hls)return resolve();
+      const script=existing||document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js';script.dataset.hlsLoader='1';script.onload=resolve;script.onerror=reject;if(!existing)document.head.appendChild(script);
+     });
+     if(window.Hls&&window.Hls.isSupported()){hls=new window.Hls({enableWorker:true});hls.loadSource(url);hls.attachMedia(audio);}
+     else audio.src=url;
+    }
+   }catch(e){audio.src=url;}
+  }
+  audio.pause();render();
+ };
+ stations.forEach((station,i)=>{const b=document.createElement('button');b.type='button';b.textContent=station.name;b.addEventListener('click',()=>{load(i);menu.hidden=true;});list.appendChild(b);});
+ stationBtn.addEventListener('click',()=>{menu.hidden=!menu.hidden;});
+ document.getElementById('mrPrev').addEventListener('click',()=>load(current-1));
+ document.getElementById('mrNext').addEventListener('click',()=>load(current+1));
+ playBtn.addEventListener('click',async()=>{
+  if(audio.paused){try{await audio.play();}catch(e){stationBtn.textContent='MY RADIO · Tap to retry';}}
+  else audio.pause();render();
+ });
+ document.getElementById('mrVolume').addEventListener('input',e=>audio.volume=Number(e.target.value));
+ audio.volume=.75;
+ audio.addEventListener('play',render);audio.addEventListener('pause',render);
+ audio.addEventListener('error',()=>{stationBtn.textContent='MY RADIO · Stream unavailable';});
+ window.selectRadio=index=>load(index);
+ window.myRadioStations=stations;
+ render();
+})();
+</script>
 </body></html>
 
 <style id="muscle3d-premium">
