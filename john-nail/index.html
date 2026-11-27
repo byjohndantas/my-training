@@ -1435,9 +1435,15 @@ let selectedRadio=0;
 };
 nav.innerHTML=pages.map((p,i)=>'<button type="button" data-page="'+p.id+'" aria-current="'+(i===0?'page':'false')+'">'+navIcons[p.id]+'<span>'+p.label+'</span></button>').join('');
  main.appendChild(nav);
- const radioDock=document.createElement('div');radioDock.id='radioDock';radioDock.innerHTML='<span class="radio-station-name" id="radioDockName">Cardio Mix</span><button type="button" class="radio-skip" id="radioDockPrev" aria-label="Previous station"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 6 9 12l10 6z"/></svg></button><button type="button" class="radio-toggle" id="radioDockToggle" aria-label="Play radio"><svg id="radioPlayIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7z"/></svg></button><button type="button" class="radio-skip" id="radioDockNext" aria-label="Next station"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 6l10 6-10 6z"/></svg></button>';
+ const radioDock=document.createElement('div');radioDock.id='radioDock';radioDock.innerHTML='<span class="radio-station-name" id="radioDockName">K-POP Workout</span><button type="button" class="radio-skip" id="radioDockPrev" aria-label="Previous station"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 6 9 12l10 6z"/></svg></button><button type="button" class="radio-toggle" id="radioDockToggle" aria-label="Play radio"><svg id="radioPlayIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7z"/></svg></button><button type="button" class="radio-skip" id="radioDockNext" aria-label="Next station"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 6l10 6-10 6z"/></svg></button><button type="button" class="radio-skip" id="radioStationMenuToggle" aria-label="Choose station">☷</button>';
  document.body.appendChild(radioDock);
+ const radioMenu=document.createElement('div');radioMenu.id='radioStationMenu';radioMenu.hidden=true;radioMenu.innerHTML='<div class="radio-menu-title">MY RADIO</div><div class="radio-menu-stations" id="radioMenuStations"></div><label class="radio-menu-volume">VOLUME <input id="radioMenuVolume" type="range" min="0" max="1" step=".05" value=".75"></label>';document.body.appendChild(radioMenu);
+ const radioMenuStations=radioMenu.querySelector('#radioMenuStations');
+ RADIO_STATIONS.forEach((station,index)=>{const b=document.createElement('button');b.type='button';b.textContent=station.name;b.addEventListener('click',()=>{const wasPlaying=!radioAudio.paused;selectedRadio=index;loadRadio(wasPlaying);radioMenu.hidden=true;});radioMenuStations.appendChild(b);});
+ document.getElementById('radioStationMenuToggle').addEventListener('click',()=>{radioMenu.hidden=!radioMenu.hidden;});
+
  const radioAudio=document.createElement('audio');radioAudio.id='radioAudio';radioAudio.preload='none';radioAudio.setAttribute('playsinline','');radioAudio.playsInline=true;document.body.appendChild(radioAudio);
+ radioAudio.volume=.75;document.getElementById('radioMenuVolume').addEventListener('input',e=>radioAudio.volume=Number(e.target.value));
  const updateRadioIcon=playing=>{document.getElementById('radioPlayIcon').innerHTML=playing?'<path d="M8 5v14M16 5v14"/>':'<path d="m8 5 12 7-12 7z"/>';document.getElementById('radioDockToggle').setAttribute('aria-label',playing?'Pause radio':'Play radio');};
  const loadRadio=(autoplay=false)=>{const station=RADIO_STATIONS[selectedRadio];document.getElementById('radioDockName').textContent=station.name;radioAudio.pause();if(station.external){radioAudio.removeAttribute('src');radioAudio.load();updateRadioIcon(false);document.getElementById('radioDockName').textContent=station.name+' · abrir no iHeart';return;}radioAudio.src=station.url;radioAudio.load();updateRadioIcon(false);if(autoplay){const p=radioAudio.play();if(p&&p.catch)p.catch(()=>{document.getElementById('radioDockName').textContent=station.name+' · tap to retry';});}};
  radioAudio.addEventListener('playing',()=>{updateRadioIcon(true);document.getElementById('radioDockName').textContent=RADIO_STATIONS[selectedRadio].name;});
@@ -1563,4 +1569,17 @@ function selectRadio(index){const audio=document.getElementById('radioAudio');co
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('is-visible'))hide();});
 })();
 </script>
+<style id="radio-below-navigation-upgrade">
+#radioDock{bottom:0!important;min-height:calc(54px + env(safe-area-inset-bottom))!important;padding:6px 14px calc(6px + env(safe-area-inset-bottom))!important}
+.app-nav{bottom:calc(54px + env(safe-area-inset-bottom))!important}
+#radioStationMenu{position:fixed;z-index:10002;left:12px;right:12px;bottom:calc(142px + env(safe-area-inset-bottom));padding:14px;border:1px solid rgba(216,201,168,.28);border-radius:16px;background:rgba(25,19,14,.98);box-shadow:0 16px 40px #0009;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+#radioStationMenu[hidden]{display:none!important}
+.radio-menu-title{font:20px Georgia,serif;color:#eee3d2;margin:0 0 10px}
+.radio-menu-stations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.radio-menu-stations button{min-height:39px;padding:8px 6px;font-size:10px;line-height:1.3}
+.radio-menu-volume{display:flex;align-items:center;gap:10px;margin-top:12px;color:#c9b99f;font-size:10px;letter-spacing:.1em}
+.radio-menu-volume input{flex:1;accent-color:#d8c9a8}
+body{padding-bottom:calc(165px + env(safe-area-inset-bottom))}
+@media(min-width:700px){#radioStationMenu{left:50%;right:auto;width:min(696px,calc(100% - 32px));transform:translateX(-50%)}}
+</style>
 </body></html>
