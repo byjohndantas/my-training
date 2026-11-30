@@ -1226,11 +1226,9 @@ function render(){
   if(l.sets.length<setCount){while(l.sets.length<setCount)l.sets.push({weight:'',reps:''});}
   state.logs[k]=l;
   const today=new Date();today.setHours(0,0,0,0);
-  const exerciseName=String(e.name||'').trim().toLocaleLowerCase();
-  const previous=(Array.isArray(state.exerciseHistory)?state.exerciseHistory:[])
-   .filter(x=>x && x.date && new Date(x.date+'T00:00:00')<today &&
-    (x.key===k || (String(x.exercise||'').trim().toLocaleLowerCase()===exerciseName)))
-   .sort((a,b)=>String(b.date).localeCompare(String(a.date)))[0];
+  const previous=(state.exerciseHistory||[])
+   .filter(x=>x.key===k && x.date && new Date(x.date+'T00:00:00')<today)
+   .sort((a,b)=>b.date.localeCompare(a.date))[0];
   const previousText=previous
    ? previous.sets.map((x,n)=>'S'+(n+1)+': '+(x.weight||'—')+' × '+(x.reps||'—')).join('  ·  ')
    : 'No previous workout has been logged for comparison yet.';
