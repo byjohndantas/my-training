@@ -1307,7 +1307,6 @@ function render(){
   if(l.sets.length<setCount){while(l.sets.length<setCount)l.sets.push({weight:'',reps:''});}
   state.logs[k]=l;
   const today=new Date();today.setHours(0,0,0,0);
-  const exerciseNameKey=normalizeExerciseHistoryName(e.name);
   const previous=(state.exerciseHistory||[])
    .filter(x=>x && x.date && new Date(x.date+'T00:00:00')<today &&
     x.key===k)
