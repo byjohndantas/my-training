@@ -1308,9 +1308,11 @@ function render(){
   const previous=(state.exerciseHistory||[])
    .filter(x=>x.key===k && x.date && new Date(x.date+'T00:00:00')<today)
    .sort((a,b)=>b.date.localeCompare(a.date))[0];
-  const previousText=previous
-   ? previous.sets.map((x,n)=>'S'+(n+1)+': '+(x.weight||'—')+' × '+(x.reps||'—')).join('  ·  ')
-   : 'Ainda não há um treino anterior registrado para comparação.';
+  const legacySets=state.legacyExerciseLogs&&state.legacyExerciseLogs[k];
+  const previousSets=previous&&Array.isArray(previous.sets)?previous.sets:(Array.isArray(legacySets)?legacySets:null);
+  const previousText=previousSets
+   ? previousSets.map((x,n)=>'S'+(n+1)+': '+(x.weight||'—')+' × '+(x.reps||'—')).join('  ·  ')+(previous?'':'  ·  (registro anterior recuperado)')
+   : '
   return `<article class="exercise">${exerciseGraphic(e.name,e.muscle,APPROVED_EXERCISE_IMAGE_FILES[e.name] ?? APPROVED_EXERCISE_IMAGES[e.name] ?? e.photoIndex ?? photoOffset+i+1)}
    <div class="exrow"><input class="check" type="checkbox" aria-label="Concluído" data-key="${k}" ${l.done?'checked':''}><div class="exname">${i+1}. ${e.name}<div class="meta">${e.type==='timed' ? e.sets+' séries × '+e.reps+' · descanso '+e.rest : e.sets+' séries × '+e.reps+' repetições · descanso '+e.rest}</div><div class="muscle">${e.muscle}</div></div></div>
    <div class="details"><b>Execução:</b> ${e.how}<br><b>Atenção:</b> ${e.avoid}</div>
