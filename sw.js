@@ -1,4 +1,4 @@
-const CACHE='my-training-v66-friday-images';
+const CACHE='my-training-v67-session-history-fix';
 
 const FILES=[
 
