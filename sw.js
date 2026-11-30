@@ -1,4 +1,4 @@
-const CACHE='my-training-v67-session-history-fix';
+const CACHE='my-training-v68-preserve-previous-session';
 
 const FILES=[
 
