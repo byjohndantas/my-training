@@ -1209,12 +1209,22 @@ function render(){
   const k=d.id+'_'+i;
   const l=state.logs[k]||{};
   const setCount=Math.max(1,parseInt(e.sets,10)||1);
+  const sessionDate=(()=>{const now=new Date();return [now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-')})();
   if(!Array.isArray(l.sets)){
    l.sets=Array.from({length:setCount},(_,n)=>({weight:n===0?(l.weight||''):'',reps:n===0?(l.reps||'') :''}));
-   state.logs[k]=l;
-  }else if(l.sets.length<setCount){
-   while(l.sets.length<setCount)l.sets.push({weight:'',reps:''});
   }
+  // A working log belongs to one training day, not to the lifetime of the exercise.
+  if(l.sessionDate!==sessionDate){
+   if(!l.sessionDate && l.sets.some(x=>x.weight||x.reps)){
+    state.legacyExerciseLogs=state.legacyExerciseLogs||{};
+    state.legacyExerciseLogs[k]=JSON.parse(JSON.stringify(l.sets));
+   }
+   l.sets=Array.from({length:setCount},()=>({weight:'',reps:''}));
+   l.weight='';l.reps='';
+  }
+  l.sessionDate=sessionDate;
+  if(l.sets.length<setCount){while(l.sets.length<setCount)l.sets.push({weight:'',reps:''});}
+  state.logs[k]=l;
   const today=new Date();today.setHours(0,0,0,0);
   const previous=(state.exerciseHistory||[])
    .filter(x=>x.key===k && x.date && new Date(x.date+'T00:00:00')<today)
@@ -1233,7 +1243,7 @@ function render(){
   </article>`;
  }).join('');
  document.querySelectorAll('[data-key].check').forEach(el=>el.onchange=()=>{let l=state.logs[el.dataset.key]||{};l.done=el.checked;state.logs[el.dataset.key]=l;save()});
- document.querySelectorAll('[data-field][data-key]').forEach(el=>el.onchange=()=>{
+ document.querySelectorAll('[data-field][data-key]').forEach(el=>el.oninput=()=>{
   const key=el.dataset.key,field=el.dataset.field,setIndex=Number(el.dataset.set);
   const l=state.logs[key]||{};
   if(!Array.isArray(l.sets))l.sets=[];
