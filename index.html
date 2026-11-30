@@ -1264,6 +1264,8 @@ function exerciseGraphic(name,muscle,photoIndex){
 
 function renderProgress(){const now=new Date();now.setHours(0,0,0,0);const monday=new Date(now);monday.setDate(now.getDate()-((now.getDay()+6)%7));const dates=Array.isArray(state.completedDayDates)?state.completedDayDates:[];const done=new Set(dates.filter(x=>{const d=new Date(x.date+'T00:00:00');return d>=monday&&d<=now;}).map(x=>x.date)).size;document.getElementById('progressText').textContent=`${done} de 6 dias concluídos`;document.getElementById('progressBar').style.width=(Math.min(done,6)/6*100)+'%'}
 
+function normalizeExerciseHistoryName(value){return String(value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();}
+
 function render(){
  let d=WORKOUTS[selected];
  let migratedSession=false;
@@ -1305,8 +1307,10 @@ function render(){
   if(l.sets.length<setCount){while(l.sets.length<setCount)l.sets.push({weight:'',reps:''});}
   state.logs[k]=l;
   const today=new Date();today.setHours(0,0,0,0);
+  const exerciseNameKey=normalizeExerciseHistoryName(e.name);
   const previous=(state.exerciseHistory||[])
-   .filter(x=>x.key===k && x.date && new Date(x.date+'T00:00:00')<today)
+   .filter(x=>x && x.date && new Date(x.date+'T00:00:00')<today &&
+    (x.key===k || normalizeExerciseHistoryName(x.exercise)===exerciseNameKey))
    .sort((a,b)=>b.date.localeCompare(a.date))[0];
   const legacySets=state.legacyExerciseLogs&&state.legacyExerciseLogs[k];
   const previousSets=previous&&Array.isArray(previous.sets)?previous.sets:(Array.isArray(legacySets)?legacySets:null);
