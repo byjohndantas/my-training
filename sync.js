@@ -224,7 +224,7 @@
     flush();
   });
   window.addEventListener('pageshow', flush);
-  // Do not upload or rewrite any existing local workout data on page load.
+  // Queue archived history additively; never rewrite or delete the local workout records.
   getUser().then(() => {
     setStatus('Conectado · ' + CONFIG.label);
     try { enqueueExistingHistory(JSON.parse(localStorage.getItem(CONFIG.storageKey) || '{}')); } catch (_) {}
