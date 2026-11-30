@@ -1266,6 +1266,7 @@ function renderProgress(){const now=new Date();now.setHours(0,0,0,0);const monda
 
 function render(){
  let d=WORKOUTS[selected];
+ let migratedSession=false;
  let photoOffset=WORKOUTS.slice(0,selected).reduce((n,day)=>n+day.exercises.length,0);
  document.getElementById('dayLabel').textContent=d.day.toUpperCase();
  document.getElementById('dayTitle').textContent=d.name;
@@ -1281,11 +1282,21 @@ function render(){
   if(!Array.isArray(l.sets)){
    l.sets=Array.from({length:setCount},(_,n)=>({weight:n===0?(l.weight||''):'',reps:n===0?(l.reps||'') :''}));
   }
-  // A working log belongs to one training day, not to the lifetime of the exercise.
+  // Archive the previous day's entries BEFORE starting a fresh session.
   if(l.sessionDate!==sessionDate){
-   if(!l.sessionDate && l.sets.some(x=>x.weight||x.reps)){
-    state.legacyExerciseLogs=state.legacyExerciseLogs||{};
-    state.legacyExerciseLogs[k]=JSON.parse(JSON.stringify(l.sets));
+   const oldSets=Array.isArray(l.sets)?l.sets:[];
+   if(oldSets.some(x=>x && (x.weight||x.reps))){
+    if(l.sessionDate){
+     if(!Array.isArray(state.exerciseHistory))state.exerciseHistory=[];
+     let archived=state.exerciseHistory.find(x=>x && x.key===k && x.date===l.sessionDate);
+     if(!archived){archived={key:k,date:l.sessionDate,exercise:e.name,sets:[]};state.exerciseHistory.push(archived);}
+     archived.exercise=e.name;
+     archived.sets=JSON.parse(JSON.stringify(oldSets));
+    }else{
+     state.legacyExerciseLogs=state.legacyExerciseLogs||{};
+     state.legacyExerciseLogs[k]=JSON.parse(JSON.stringify(oldSets));
+    }
+    migratedSession=true;
    }
    l.sets=Array.from({length:setCount},()=>({weight:'',reps:''}));
    l.weight='';l.reps='';
@@ -1307,6 +1318,7 @@ function render(){
    ${e.type==='timed' ? `<div class="rest-timer" data-rest="${e.duration||45}" data-index="${i}"><div class="rest-top"><span>TEMPO DE EXECUÇÃO</span><div class="rest-clock"><svg class="rest-ring" viewBox="0 0 44 44" aria-hidden="true"><circle class="rest-ring-track" cx="22" cy="22" r="18"/><circle class="rest-ring-progress" cx="22" cy="22" r="18"/></svg><strong class="rest-count">${e.duration||45}</strong></div></div><div class="rest-actions"><button type="button" class="rest-play">▶ INICIAR PRANCHA</button><button type="button" class="rest-pause">Ⅱ PAUSAR</button></div><div class="rest-status" aria-live="polite">Mantenha a posição por 30–45 segundos</div></div>` : `<div class="set-entry"><div class="set-entry-title">REGISTRO DE SÉRIES</div>${Array.from({length:setCount},(_,n)=>{const set=l.sets[n]||{};return `<div class="set-row"><strong>SÉRIE ${n+1}</strong><div class="fields">${e.type==='bodyweight' ? `<div><label>REPETIÇÕES</label><input inputmode="numeric" data-field="reps" data-set="${n}" data-key="${k}" placeholder="Ex.: 12" value="${set.reps||''}"></div>` : `<div><label>CARGA (LB)</label><input inputmode="decimal" data-field="weight" data-set="${n}" data-key="${k}" placeholder="Ex.: 40" value="${set.weight||''}"></div><div><label>REPETIÇÕES</label><input inputmode="numeric" data-field="reps" data-set="${n}" data-key="${k}" placeholder="Ex.: 12" value="${set.reps||''}"></div>`}</div></div>`}).join('')}</div><div class="rest-timer" data-rest="${e.rest}" data-index="${i}"><div class="rest-top"><span>TEMPO DE DESCANSO</span><div class="rest-clock"><svg class="rest-ring" viewBox="0 0 44 44" aria-hidden="true"><circle class="rest-ring-track" cx="22" cy="22" r="18"/><circle class="rest-ring-progress" cx="22" cy="22" r="18"/></svg><strong class="rest-count">${Math.max(1,parseInt(e.rest,10)||60)}</strong></div></div><div class="rest-actions"><button type="button" class="rest-play">▶ INICIAR</button><button type="button" class="rest-pause">Ⅱ PAUSAR</button><button type="button" class="rest-next">PRÓXIMA SÉRIE →</button></div><div class="rest-status" aria-live="polite">Descanso recomendado: ${e.rest}</div></div>`}
   </article>`;
  }).join('');
+ if(migratedSession)localStorage.setItem(KEY,JSON.stringify(state));
  document.querySelectorAll('[data-key].check').forEach(el=>el.onchange=()=>{let l=state.logs[el.dataset.key]||{};l.done=el.checked;state.logs[el.dataset.key]=l;save()});
  document.querySelectorAll('[data-field][data-key]').forEach(el=>el.oninput=()=>{
   const key=el.dataset.key,field=el.dataset.field,setIndex=Number(el.dataset.set);
