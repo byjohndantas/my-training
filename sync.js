@@ -192,7 +192,7 @@
       grouped.get(groupKey).logs[key] = { sets };
     };
     (Array.isArray(snapshot.exerciseHistory) ? snapshot.exerciseHistory : []).forEach(entry => {
-      const match = String(entry?.key || '').match(/^([^_]+)_(\\d+)$/);
+      const match = String(entry?.key || '').match(/^([^_]+)_(\d+)$/);
       if (match && entry.date) addLog(entry.date, match[1], entry.key, entry.sets);
     });
     (Array.isArray(snapshot.completedDayDates) ? snapshot.completedDayDates : []).forEach(entry => {
