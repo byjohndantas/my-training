@@ -213,7 +213,10 @@
       setTimeout(syncCompletedDay, 0);
     }
   });
-  window.addEventListener('online', () => {\n    try { enqueueExistingHistory(JSON.parse(localStorage.getItem(CONFIG.storageKey) || '{}')); } catch (_) {}\n    flush();\n  });
+  window.addEventListener('online', () => {
+    try { enqueueExistingHistory(JSON.parse(localStorage.getItem(CONFIG.storageKey) || '{}')); } catch (_) {}
+    flush();
+  });
   window.addEventListener('pageshow', flush);
   // Do not upload or rewrite any existing local workout data on page load.
   getUser().then(() => {
