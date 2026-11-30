@@ -160,12 +160,12 @@
 
   async function syncCompletedDay() {
     try {
-      const day = window.WORKOUTS?.[window.selected];
+      const day = (typeof WORKOUTS !== 'undefined' && typeof selected !== 'undefined') ? WORKOUTS[selected] : null;
       if (!day) return;
       const raw = localStorage.getItem(CONFIG.storageKey);
       if (!raw) return;
       const snapshot = JSON.parse(raw);
-      const date = new Date().toLocaleDateString('en-CA');
+      const now = new Date();\n      const date = [now.getFullYear(), String(now.getMonth()+1).padStart(2,'0'), String(now.getDate()).padStart(2,'0')].join('-');
       enqueue(buildPayload(day.id, date, snapshot));
       setStatus(navigator.onLine ? 'Treino salvo · sincronizando…' : 'Offline · treino salvo neste aparelho');
       await flush();
