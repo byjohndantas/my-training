@@ -76,7 +76,8 @@
   }
 
   function buildPayload(dayId, date, snapshot) {
-    const workouts = typeof WORKOUTS !== 'undefined' ? WORKOUTS : [];\n    const day = workouts.find(item => item.id === dayId);
+    const workouts = typeof WORKOUTS !== 'undefined' ? WORKOUTS : [];
+    const day = workouts.find(item => item.id === dayId);
     if (!day) throw new Error('Treino não encontrado: ' + dayId);
     const sessionId = stableId('sessions', date + '|' + dayId);
     const note = snapshot?.notes?.[dayId] || null;
@@ -165,7 +166,8 @@
       const raw = localStorage.getItem(CONFIG.storageKey);
       if (!raw) return;
       const snapshot = JSON.parse(raw);
-      const now = new Date();\n      const date = [now.getFullYear(), String(now.getMonth()+1).padStart(2,'0'), String(now.getDate()).padStart(2,'0')].join('-');
+      const now = new Date();
+      const date = [now.getFullYear(), String(now.getMonth()+1).padStart(2,'0'), String(now.getDate()).padStart(2,'0')].join('-');
       enqueue(buildPayload(day.id, date, snapshot));
       setStatus(navigator.onLine ? 'Treino salvo · sincronizando…' : 'Offline · treino salvo neste aparelho');
       await flush();
@@ -214,7 +216,11 @@
   window.addEventListener('online', flush);
   window.addEventListener('pageshow', flush);
   // Do not upload or rewrite any existing local workout data on page load.
-  getUser().then(() => {\n    setStatus('Conectado · ' + CONFIG.label);\n    try { enqueueExistingHistory(JSON.parse(localStorage.getItem(CONFIG.storageKey) || '{}')); } catch (_) {}\n    flush();\n  }).catch(error => {
+  getUser().then(() => {
+    setStatus('Conectado · ' + CONFIG.label);
+    try { enqueueExistingHistory(JSON.parse(localStorage.getItem(CONFIG.storageKey) || '{}')); } catch (_) {}
+    flush();
+  }).catch(error => {
     console.warn('[My Training auth]', error);
     setStatus('Treino local protegido · nuvem aguardando conexão', true);
   });
