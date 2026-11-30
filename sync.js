@@ -76,7 +76,7 @@
   }
 
   function buildPayload(dayId, date, snapshot) {
-    const day = (window.WORKOUTS || []).find(item => item.id === dayId);
+    const workouts = typeof WORKOUTS !== 'undefined' ? WORKOUTS : [];\n    const day = workouts.find(item => item.id === dayId);
     if (!day) throw new Error('Treino não encontrado: ' + dayId);
     const sessionId = stableId('sessions', date + '|' + dayId);
     const note = snapshot?.notes?.[dayId] || null;
