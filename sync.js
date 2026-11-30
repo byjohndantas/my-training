@@ -175,6 +175,35 @@
     }
   }
 
+  function enqueueExistingHistory(snapshot) {
+    const grouped = new Map();
+    const addLog = (date, dayId, key, sets) => {
+      if (!date || !dayId || !Array.isArray(sets)) return;
+      const groupKey = date + '|' + dayId;
+      if (!grouped.has(groupKey)) grouped.set(groupKey, { date, dayId, logs: {} });
+      grouped.get(groupKey).logs[key] = { sets };
+    };
+    (Array.isArray(snapshot.exerciseHistory) ? snapshot.exerciseHistory : []).forEach(entry => {
+      const match = String(entry?.key || '').match(/^([^_]+)_(\\d+)$/);
+      if (match && entry.date) addLog(entry.date, match[1], entry.key, entry.sets);
+    });
+    (Array.isArray(snapshot.completedDayDates) ? snapshot.completedDayDates : []).forEach(entry => {
+      if (entry?.date && entry?.dayId) {
+        const groupKey = entry.date + '|' + entry.dayId;
+        if (!grouped.has(groupKey)) grouped.set(groupKey, { date: entry.date, dayId: entry.dayId, logs: {} });
+      }
+    });
+    for (const group of grouped.values()) {
+      const logs = { ...group.logs };
+      Object.entries(snapshot.logs || {}).forEach(([key, value]) => {
+        if (key.startsWith(group.dayId + '_') && value?.sessionDate === group.date && !logs[key]) {
+          logs[key] = value;
+        }
+      });
+      enqueue(buildPayload(group.dayId, group.date, { logs, notes: {} }));
+    }
+  }
+
   setStatus('Conectando à nuvem…');
   document.addEventListener('click', event => {
     if (event.target?.closest?.('#completeDay')) {
@@ -185,7 +214,7 @@
   window.addEventListener('online', flush);
   window.addEventListener('pageshow', flush);
   // Do not upload or rewrite any existing local workout data on page load.
-  getUser().then(() => setStatus('Conectado · ' + CONFIG.label)).catch(error => {
+  getUser().then(() => {\n    setStatus('Conectado · ' + CONFIG.label);\n    try { enqueueExistingHistory(JSON.parse(localStorage.getItem(CONFIG.storageKey) || '{}')); } catch (_) {}\n    flush();\n  }).catch(error => {
     console.warn('[My Training auth]', error);
     setStatus('Treino local protegido · nuvem aguardando conexão', true);
   });
