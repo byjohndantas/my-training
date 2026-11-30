@@ -1242,7 +1242,7 @@ function render(){
   const exerciseNameKey=normalizeExerciseHistoryName(e.name);
   const previous=(state.exerciseHistory||[])
    .filter(x=>x && x.date && new Date(x.date+'T00:00:00')<today &&
-    (x.key===k || normalizeExerciseHistoryName(x.exercise)===exerciseNameKey))
+    x.key===k)
    .sort((a,b)=>b.date.localeCompare(a.date))[0];
   const legacySets=state.legacyExerciseLogs&&state.legacyExerciseLogs[k];
   const previousSets=previous&&Array.isArray(previous.sets)?previous.sets:(Array.isArray(legacySets)?legacySets:null);
