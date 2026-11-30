@@ -19,6 +19,7 @@
     auth: { storageKey: AUTH_KEY, persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
   });
   let busy = false;
+  let authPromise = null;
 
   const readJSON = (key, fallback) => {
     try { return JSON.parse(localStorage.getItem(key) || 'null') ?? fallback; }
@@ -58,21 +59,26 @@
   const dateAtNoon = date => new Date(date + 'T12:00:00').toISOString();
 
   async function getUser() {
-    let { data: { session }, error } = await client.auth.getSession();
-    if (error) throw error;
-    if (!session) {
-      const result = await client.auth.signInAnonymously();
-      if (result.error) throw result.error;
-      session = result.data.session;
-    }
-    const userId = session?.user?.id;
-    if (!userId) throw new Error('Não foi possível obter a identidade anônima.');
-    const profile = await client.from('training_profiles').upsert(
-      { user_id: userId, app_key: APP_KEY },
-      { onConflict: 'user_id,app_key' }
-    );
-    if (profile.error) throw profile.error;
-    return userId;
+    if (authPromise) return authPromise;
+    authPromise = (async () => {
+      let { data: { session }, error } = await client.auth.getSession();
+      if (error) throw error;
+      if (!session) {
+        const result = await client.auth.signInAnonymously();
+        if (result.error) throw result.error;
+        session = result.data.session;
+      }
+      const userId = session?.user?.id;
+      if (!userId) throw new Error('Não foi possível obter a identidade anônima.');
+      const profile = await client.from('training_profiles').upsert(
+        { user_id: userId, app_key: APP_KEY },
+        { onConflict: 'user_id,app_key' }
+      );
+      if (profile.error) throw profile.error;
+      return userId;
+    })();
+    try { return await authPromise; }
+    catch (error) { authPromise = null; throw error; }
   }
 
   function buildPayload(dayId, date, snapshot) {
