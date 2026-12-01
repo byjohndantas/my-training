@@ -1842,15 +1842,18 @@ body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
   index=Math.max(0,Math.min(index,rows.length));
   rows.forEach((row,i)=>row.classList.toggle('is-active',i===index));
   const heading=entry.querySelector('.set-entry-title');
-  if(heading)heading.textContent=index<rows.length?'REGISTRO DE SÉRIES · '+(index+1)+' / '+rows.length:'SÉRIES CONCLUÍDAS';
+  const headingText=index<rows.length?'REGISTRO DE SÉRIES · '+(index+1)+' / '+rows.length:'SÉRIES CONCLUÍDAS';
+  if(heading&&heading.textContent!==headingText)heading.textContent=headingText;
   const ready=index<rows.length&&complete(rows[index]);
   timer.hidden=!ready;
   const status=timer.querySelector('.rest-status');
   if(index>=rows.length){
    timer.hidden=true;
-   if(status)status.textContent='Todas as séries deste exercício foram concluídas.';
+   const message='Todas as séries deste exercício foram concluídas.';
+   if(status&&status.textContent!==message)status.textContent=message;
   }else if(!ready&&status){
-   status.textContent='Preencha carga e repetições da série '+(index+1)+' para liberar o descanso.';
+   const message='Preencha carga e repetições da série '+(index+1)+' para liberar o descanso.';
+   if(status.textContent!==message)status.textContent=message;
   }
   timer.dataset.activeSetIndex=String(index);
  }
