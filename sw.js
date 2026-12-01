@@ -7,7 +7,7 @@ const FILES=[
   './workouts.json',
   './manifest.webmanifest',
   './assets/luxury-gym-bg.png'
-
+];
 
 self.addEventListener('install',e=>{
   e.waitUntil(
