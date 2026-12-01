@@ -1103,6 +1103,17 @@ body::before{
 .rest-timer.ready .rest-count,.rest-timer.ready .rest-status{color:#c5e6a8!important;text-shadow:0 0 14px rgba(169,207,136,.5)}
 </style>
 <style id="history-exercise-details">.history-exercise-open{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;text-align:left;padding:11px 10px;border:1px solid rgba(216,190,145,.13);border-radius:10px;background:rgba(10,8,6,.22);color:#e7d7c1;font:inherit}.history-exercise-open small{color:#c6ae8e;white-space:nowrap}.history-set-detail{margin:7px 0 10px;padding:12px;border:1px solid rgba(216,190,145,.18);border-radius:11px;background:rgba(8,6,5,.48)}.history-set-heading{font-size:9px;letter-spacing:.16em;color:#d8c9a8;margin-bottom:9px}.history-set-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:9px 0;border-top:1px solid rgba(216,190,145,.1);font-size:11px;color:#e7d7c1}.history-set-row strong{text-align:right;color:#d8c9a8}</style>
+
+<style id="sequential-set-entry">
+/* Sequential set entry — only the active set is shown */
+.set-entry .set-row{display:none}
+.set-entry .set-row.is-active{display:block}
+.set-entry .set-row.is-active>strong{display:inline-block;padding:5px 9px;border-radius:8px;background:linear-gradient(135deg,#e3d2b2,#a99576);color:#211911}
+.set-entry .set-row.is-active .fields{margin-top:10px}
+.rest-timer[hidden]{display:none!important}
+.rest-timer .rest-next{display:none!important}
+.set-entry-title{color:#e3d2b2}
+</style>
 </head><body><main class="wrap"><header class="hero"><img class="profile-avatar" src="./assets/569FEEA4-0FBF-4EDF-BADD-3FD5338B8540.jpeg" alt="Foto de perfil"><div class="eyebrow">PERSONAL TRAINING JOURNAL</div><div class="brand">MY TRAINING</div><div class="sub">Treino, consistência e evolução — um dia de cada vez.</div></header>
 <section class="panel"><div class="toolbar"><b>DIAS CONCLUÍDOS</b><strong id="progressText" style="color:var(--gold)">0 de 6 dias</strong></div><div class="progressline"><span id="progressBar"></span></div><nav class="days" id="days"></nav></section>
 
@@ -1821,7 +1832,89 @@ body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 .app-nav{bottom:calc(58px + env(safe-area-inset-bottom))!important}
 #myRadioMenu{bottom:calc(148px + env(safe-area-inset-bottom))!important}
 </style>
-</body></html>
+</body>
+<script id="sequential-set-entry-engine">
+(()=> {
+ const list=document.getElementById('exerciseList');
+ if(!list||list.dataset.sequentialSetsReady)return;
+ list.dataset.sequentialSetsReady='1';
+ const KEY='jd_my_training_v1';
+ const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}};
+ const write=s=>{try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}};
+ const getKey=card=>card.querySelector('[data-field][data-key]')?.dataset.key||'';
+ const requiredFields=row=>[...row.querySelectorAll('input[data-field]')];
+ const complete=row=>{const fields=requiredFields(row);return fields.length>0&&fields.every(x=>x.value.trim()!=='')};
+ function sync(card){
+  const entry=card.querySelector('.set-entry');
+  const timer=card.querySelector('.rest-timer');
+  if(!entry||!timer)return;
+  const rows=[...entry.querySelectorAll('.set-row')];
+  if(!rows.length)return;
+  const key=getKey(card),s=read(),log=s.logs?.[key]||{};
+  let index=Number.isInteger(log.activeSetIndex)?log.activeSetIndex:0;
+  index=Math.max(0,Math.min(index,rows.length));
+  rows.forEach((row,i)=>row.classList.toggle('is-active',i===index));
+  const heading=entry.querySelector('.set-entry-title');
+  if(heading)heading.textContent=index<rows.length?'REGISTRO DE SÉRIES · '+(index+1)+' / '+rows.length:'SÉRIES CONCLUÍDAS';
+  const ready=index<rows.length&&complete(rows[index]);
+  timer.hidden=!ready;
+  const status=timer.querySelector('.rest-status');
+  if(index>=rows.length){
+   timer.hidden=true;
+   if(status)status.textContent='Todas as séries deste exercício foram concluídas.';
+  }else if(!ready&&status){
+   status.textContent='Preencha carga e repetições da série '+(index+1)+' para liberar o descanso.';
+  }
+  timer.dataset.activeSetIndex=String(index);
+ }
+ function syncAll(){list.querySelectorAll('.exercise').forEach(sync)}
+ list.addEventListener('input',e=>{
+  const field=e.target.closest('input[data-field][data-key]');
+  if(!field)return;
+  const card=field.closest('.exercise');
+  if(!card)return;
+  const entry=card.querySelector('.set-entry');
+  const row=field.closest('.set-row');
+  const key=field.dataset.key;
+  if(!entry||!row||!key)return;
+  const index=Number(row.querySelector('input[data-set]')?.dataset.set||0);
+  const s=read();s.logs=s.logs||{};s.logs[key]=s.logs[key]||{};
+  s.logs[key].activeSetIndex=Number.isInteger(s.logs[key].activeSetIndex)?s.logs[key].activeSetIndex:0;
+  const current=entry.querySelectorAll('.set-row')[s.logs[key].activeSetIndex];
+  if(current===row)write(s);
+  sync(card);
+ });
+ const advance=card=>{
+  if(!card||!card.querySelector('.rest-timer')?.classList.contains('finished'))return;
+  const key=getKey(card);if(!key)return;
+  const s=read();s.logs=s.logs||{};s.logs[key]=s.logs[key]||{};
+  const entry=card.querySelector('.set-entry'),rows=entry?[...entry.querySelectorAll('.set-row')]:[];
+  const current=Number(s.logs[key].activeSetIndex||0);
+  if(current>=rows.length||!complete(rows[current]))return;
+  if(s.logs[key].lastAdvancedSetIndex===current)return;
+  s.logs[key].activeSetIndex=current+1;
+  s.logs[key].lastAdvancedSetIndex=current;
+  write(s);
+  sync(card);
+  const next=rows[current+1];
+  if(next){card.scrollIntoView({behavior:'smooth',block:'center'});const input=next.querySelector('input');if(input)setTimeout(()=>input.focus({preventScroll:true}),350);}
+  else{
+   const status=card.querySelector('.rest-status');
+   if(status)status.textContent='Todas as séries deste exercício foram concluídas. Excelente trabalho!';
+  }
+ };
+ const observer=new MutationObserver(records=>{
+  for(const record of records){
+   if(record.type==='childList'){syncAll();continue;}
+   const timer=record.target.closest?.('.rest-timer');
+   if(timer?.classList.contains('finished'))advance(timer.closest('.exercise'));
+  }
+ });
+ observer.observe(list,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
+ syncAll();
+})();
+</script>
+</html>
 
 <style id="muscle3d-premium">
 .muscle3d-shell{margin-top:12px;padding:12px;border:1px solid rgba(216,201,168,.24);border-radius:19px;background:radial-gradient(ellipse at 50% 12%,rgba(195,158,105,.16),transparent 54%),linear-gradient(155deg,rgba(43,33,25,.96),rgba(13,10,8,.98));box-shadow:0 18px 44px #0005,inset 0 1px #fff1}
