@@ -1,26 +1,13 @@
-const CACHE='my-training-v69-exercise-name-history';
+const CACHE='my-training-v70-no-3d-light-cache';
 
 const FILES=[
-
   './',
   './index.html',
-  './assets/gym-background.svg',
+  './progress.js?v=11',
   './workouts.json',
   './manifest.webmanifest',
-  './assets/luxury-gym-bg.png',
-  './assets/evolution-abstract.svg',
-  './assets/evolution-figure.svg',
-  './assets/evolution-portrait.webp',
-  ...Array.from({length:44},(_,i)=>
-    './assets/exercise-'+String(i+1).padStart(2,'0')+'.webp'+(i+1>=15&&i+1<=22?'?v=wednesday-20261118':(i+1===22?'?v=hip-thrust-2':''))
-  ),
-  './assets/01-segunda-costas-biceps.png',
-  './assets/02-terca-peito-ombros.png',
-  './assets/03-quarta-pernas.png',
-  './assets/04-quinta-costas-regiao-media.png',
-  './assets/05-sexta-superiores.png',
-  './assets/06-sabado-core-recuperacao.png'
-];
+  './assets/luxury-gym-bg.png'
+
 
 self.addEventListener('install',e=>{
   e.waitUntil(
