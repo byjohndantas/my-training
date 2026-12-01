@@ -1,42 +1,15 @@
-const CACHE='my-training-v70-no-3d-light-cache';
+/* My Training — safe service worker
+   No precache/fetch interception: let Safari load the app and assets normally. */
+const CACHE='my-training-v71-safe-no-intercept';
 
-const FILES=[
-  './',
-  './index.html',
-  './progress.js?v=11',
-  './workouts.json',
-  './manifest.webmanifest',
-  './assets/luxury-gym-bg.png'
-];
-
-self.addEventListener('install',e=>{
-  e.waitUntil(
-    caches.open(CACHE)
-      .then(c=>c.addAll(FILES))
-      .then(()=>self.skipWaiting())
-  );
+self.addEventListener('install', event => {
+  event.waitUntil(self.skipWaiting());
 });
 
-self.addEventListener('activate',e=>{
-  e.waitUntil(
+self.addEventListener('activate', event => {
+  event.waitUntil(
     caches.keys()
-      .then(keys=>Promise.all(
-        keys.filter(k=>k!==CACHE).map(k=>caches.delete(k))
-      ))
-      .then(()=>self.clients.claim())
+      .then(keys => Promise.all(keys.map(key => caches.delete(key))))
+      .then(() => self.clients.claim())
   );
-});
-
-self.addEventListener('fetch',e=>{
-  if(e.request.mode==='navigate'){
-    e.respondWith(
-      fetch(e.request).then(response=>{
-        const copy=response.clone();
-        caches.open(CACHE).then(cache=>cache.put(e.request,copy));
-        return response;
-      }).catch(()=>caches.match(e.request))
-    );
-    return;
-  }
-  e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)));
 });
