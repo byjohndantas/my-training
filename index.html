@@ -2188,5 +2188,18 @@ body.hub-view-history #historyDashboard{display:block!important;margin:14px}
 })();
 </script>
 
+
+<style id="hub-layout-correction-dec-2026">
+/* Home menu: hero first, navigation underneath; weekdays only inside Training */
+main.wrap{display:flex!important;flex-direction:column!important}
+main.wrap>.hero{order:1!important;position:relative!important;inset:auto!important}
+#mainHub{order:2!important;position:relative!important;inset:auto!important;margin:18px 14px 24px!important}
+#hubSubnav{order:3!important}
+body.hub-view-menu main.wrap>section.panel:not(#myProgressPanel):not(#historyDashboard){display:none!important}
+body.hub-view-training main.wrap>section.panel:not(#myProgressPanel):not(#historyDashboard){display:block!important}
+body.hub-view-menu #mainHub{display:grid!important}
+body.hub-view-training #mainHub,body.hub-view-progress #mainHub,body.hub-view-history #mainHub{display:none!important}
+</style>
+
 </body></html>
 
