@@ -2194,5 +2194,81 @@ body.hub-view-history #historyRecordsPanel{display:block!important}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
+
+<style id="training-day-carousel-centered">
+/* Compact day carousel: keep the selected workout fully visible and centered */
+#days.days{
+ display:flex!important;
+ flex-wrap:nowrap!important;
+ align-items:stretch!important;
+ gap:9px!important;
+ overflow-x:auto!important;
+ overflow-y:hidden!important;
+ width:100%!important;
+ padding:5px max(8px, calc((100% - 112px)/2)) 12px!important;
+ margin-top:13px!important;
+ scroll-snap-type:x mandatory!important;
+ scroll-behavior:smooth!important;
+ -webkit-overflow-scrolling:touch!important;
+ scrollbar-width:none!important;
+ overscroll-behavior-x:contain;
+}
+#days.days::-webkit-scrollbar{display:none!important}
+#days.days .daybtn{
+ flex:0 0 112px!important;
+ width:112px!important;
+ min-width:112px!important;
+ min-height:91px!important;
+ scroll-snap-align:center!important;
+ scroll-snap-stop:always;
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:center!important;
+ justify-content:center!important;
+ gap:5px!important;
+ padding:10px 7px!important;
+}
+#days.days .daybtn .day-mark{font-size:13px!important;line-height:1.1}
+#days.days .daybtn .day-name{font-size:11px!important;letter-spacing:.15em!important}
+#days.days .daybtn small{
+ display:block!important;
+ width:100%!important;
+ overflow:hidden!important;
+ text-overflow:ellipsis!important;
+ white-space:nowrap!important;
+ font-size:9px!important;
+ line-height:1.3!important;
+}
+#days.days .daybtn.active{
+ transform:scale(1.035)!important;
+ border-color:#e6d6b5!important;
+ box-shadow:0 0 0 1px rgba(227,210,178,.28),0 8px 24px rgba(216,201,168,.2)!important;
+}
+@media(max-width:380px){
+ #days.days{padding-inline:max(8px,calc((100% - 104px)/2))!important}
+ #days.days .daybtn{flex-basis:104px!important;width:104px!important;min-width:104px!important;min-height:86px!important}
+}
+</style>
+<script id="training-day-carousel-auto-center">
+(()=>{
+ const centerSelected=()=>{
+  const rail=document.getElementById('days');
+  const active=rail?.querySelector('.daybtn.active');
+  if(!rail||!active)return;
+  const left=active.offsetLeft-(rail.clientWidth-active.offsetWidth)/2;
+  rail.scrollTo({left:Math.max(0,left),behavior:'auto'});
+ };
+ const init=()=>{
+  const rail=document.getElementById('days');
+  if(!rail)return;
+  const observer=new MutationObserver(()=>requestAnimationFrame(centerSelected));
+  observer.observe(rail,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+  requestAnimationFrame(()=>requestAnimationFrame(centerSelected));
+  window.addEventListener('resize',centerSelected,{passive:true});
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
+
 </body></html>
 
