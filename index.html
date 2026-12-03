@@ -2231,3 +2231,83 @@ body.hub-view-history #historyRecordsPanel{display:block!important}
 <style id="my-training-start-gate">#exerciseList.workout-focus-mode .set-entry,#exerciseList.workout-focus-mode .rest-timer{display:none!important}#exerciseList.workout-focus-mode>.exercise.exercise-started .set-entry{display:block!important}#exerciseList.workout-focus-mode>.exercise.exercise-started .rest-timer{display:flex!important}</style>
 </body></html>
 
+
+
+<style id="my-training-screen-recovery-v74">
+/* Recovery: keep the guided workout in normal document flow.
+   The previous fixed, overflow-hidden panel trapped the page and clipped the exercise photo. */
+body.workout-focus-active {
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  height: auto !important;
+  min-height: 100% !important;
+  position: static !important;
+  touch-action: pan-y !important;
+  overscroll-behavior-y: auto !important;
+}
+#exerciseList.workout-focus-mode {
+  position: relative !important;
+  z-index: 2 !important;
+  inset: auto !important;
+  width: auto !important;
+  max-width: none !important;
+  min-height: 0 !important;
+  height: auto !important;
+  max-height: none !important;
+  display: grid !important;
+  grid-template-rows: auto auto auto !important;
+  gap: 12px !important;
+  margin: 14px 0 22px !important;
+  padding: 12px !important;
+  overflow: visible !important;
+  transform: none !important;
+  border: 1px solid rgba(216,201,168,.28) !important;
+  border-radius: 18px !important;
+  background: linear-gradient(145deg,rgba(45,35,27,.88),rgba(15,11,8,.94)) !important;
+}
+#exerciseList.workout-focus-mode > .exercise {
+  min-height: 0 !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  margin: 0 !important;
+  padding: 12px !important;
+}
+#exerciseList.workout-focus-mode > .exercise.is-current {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+}
+#exerciseList.workout-focus-mode .exercise-visual {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) 92px !important;
+  min-height: 0 !important;
+  flex: 0 0 auto !important;
+  overflow: visible !important;
+}
+#exerciseList.workout-focus-mode .exercise-visual img {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: 100% !important;
+  height: clamp(130px, 25vw, 190px) !important;
+  object-fit: cover !important;
+}
+#exerciseList.workout-focus-mode .details:not(.set-history),
+#exerciseList.workout-focus-mode .set-entry,
+#exerciseList.workout-focus-mode .rest-timer {
+  max-height: none !important;
+  overflow: visible !important;
+}
+#exerciseList.workout-focus-mode .workout-focus-top,
+#exerciseList.workout-focus-mode .workout-focus-bottom {
+  position: relative !important;
+  z-index: 1 !important;
+}
+#myRadioDock {
+  position: sticky !important;
+  bottom: 8px !important;
+  z-index: 20 !important;
+  margin-top: 14px !important;
+}
+</style>
