@@ -1970,49 +1970,37 @@ body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 
 
 <script id="my-training-exercise-focus-mode">
-(()=>{
+(()=> {
  const host=document.getElementById('exerciseList');
  if(!host||host.dataset.focusModeReady)return;
  host.dataset.focusModeReady='1';
  let currentIndex=0,active=false,started=false;
  const cards=()=>[...host.querySelectorAll(':scope > .exercise')];
- const clamp=()=>{const all=cards();currentIndex=Math.max(0,Math.min(currentIndex,all.length-1));return all;};
- const top=document.createElement('div');
- top.className='workout-focus-top';
+ const clamp=()=>{const all=cards();currentIndex=Math.max(0,Math.min(currentIndex,Math.max(0,all.length-1)));return all;};
+ const top=document.createElement('div');top.className='workout-focus-top';
  top.innerHTML='<button type="button" class="workout-back">‹ PAINEL</button><div class="workout-focus-count">EXERCÍCIO 01 / 01</div><div class="workout-focus-day"></div><button type="button" class="workout-start">▶ START</button><span class="workout-live-status" aria-live="polite">PRONTO PARA COMEÇAR</span>';
- const bottom=document.createElement('div');
- bottom.className='workout-focus-bottom';
+ const bottom=document.createElement('div');bottom.className='workout-focus-bottom';
  bottom.innerHTML='<button type="button" data-focus-nav="prev">← ANTERIOR</button><div class="workout-focus-dots" aria-label="Progresso do treino"></div><button type="button" data-focus-nav="next">PRÓXIMO →</button>';
- host.insertBefore(top,host.firstChild);host.appendChild(bottom);
  const back=top.querySelector('.workout-back'),count=top.querySelector('.workout-focus-count'),day=top.querySelector('.workout-focus-day'),dots=bottom.querySelector('.workout-focus-dots'),startButton=top.querySelector('.workout-start'),live=top.querySelector('.workout-live-status');
  const update=()=>{
   const all=clamp();
-  all.forEach((card,i)=>{card.classList.toggle('is-current',i===currentIndex);card.setAttribute('aria-hidden',i===currentIndex?'false':'true');});
+  all.forEach((card,i)=>{card.classList.toggle('is-current',i===currentIndex);card.classList.toggle('exercise-started',i===currentIndex&&started);card.setAttribute('aria-hidden',i===currentIndex?'false':'true');});
   count.textContent='EXERCÍCIO '+String(currentIndex+1).padStart(2,'0')+' / '+String(all.length).padStart(2,'0');
   day.textContent=document.getElementById('dayTitle')?.textContent||'TREINO';
   dots.innerHTML=all.map((_,i)=>'<span class="'+(i===currentIndex?'active':'')+'"></span>').join('');
-  bottom.querySelector('[data-focus-nav="prev"]').disabled=currentIndex===0;
-  bottom.querySelector('[data-focus-nav="next"]').disabled=currentIndex===all.length-1;
-  bottom.querySelector('[data-focus-nav="next"]').textContent=currentIndex===all.length-1?'ÚLTIMO EXERCÍCIO':'PRÓXIMO →';
-  startButton.textContent=started?'✓ EM ANDAMENTO':'▶ START';
-  startButton.classList.toggle('is-started',started);
-  live.textContent=started?'EXERCÍCIO EM ANDAMENTO':'PRONTO PARA COMEÇAR';
-  live.classList.toggle('is-live',started);
+  const prev=bottom.querySelector('[data-focus-nav="prev"]'),next=bottom.querySelector('[data-focus-nav="next"]');
+  prev.disabled=currentIndex===0;next.disabled=currentIndex>=all.length-1;next.textContent=currentIndex===all.length-1?'ÚLTIMO EXERCÍCIO':'PRÓXIMO →';
+  startButton.textContent=started?'✓ EM ANDAMENTO':'▶ START';startButton.classList.toggle('is-started',started);
+  live.textContent=started?'EM ANDAMENTO':'PRONTO PARA COMEÇAR';live.classList.toggle('is-live',started);
  };
- const enter=()=>{if(!cards().length)return;active=true;started=false;host.classList.add('workout-focus-mode');document.body.classList.add('workout-focus-active');currentIndex=0;update();};
- const leave=()=>{active=false;started=false;host.classList.remove('workout-focus-mode');document.body.classList.remove('workout-focus-active');cards().forEach(card=>{card.classList.remove('is-current');card.removeAttribute('aria-hidden');});};
+ const enter=()=>{if(!cards().length)return;active=true;started=false;currentIndex=0;host.classList.add("workout-focus-mode");document.body.classList.add("workout-focus-active");if(!host.contains(top))host.insertBefore(top,host.firstChild);if(!host.contains(bottom))host.appendChild(bottom);update();};
+ const leave=()=>{active=false;started=false;host.classList.remove("workout-focus-mode");document.body.classList.remove("workout-focus-active");cards().forEach(card=>{card.classList.remove("is-current","exercise-started");card.removeAttribute("aria-hidden");});if(typeof window.setMyTrainingView==="function")window.setMyTrainingView("menu");};
  const go=delta=>{const next=currentIndex+delta;if(next<0||next>=cards().length)return;currentIndex=next;started=false;update();};
- back.addEventListener('click',leave);
- startButton.addEventListener('click',()=>{started=true;update();});
+ back.addEventListener('click',leave);startButton.addEventListener('click',()=>{if(cards().length){started=true;update();}});
  bottom.addEventListener('click',e=>{const b=e.target.closest('[data-focus-nav]');if(!b||b.disabled)return;go(b.dataset.focusNav==='next'?1:-1);});
- host.addEventListener('click',e=>{if(active)return;const card=e.target.closest('.exercise');if(!card||!host.contains(card))return;const index=cards().indexOf(card);if(index>=0){currentIndex=index;enter();}});
- const days=document.getElementById('days');if(days)days.addEventListener('click',()=>{currentIndex=0;started=false;update();},true);
- const pageHome=document.querySelector('.app-nav [data-page="home"]');if(pageHome)pageHome.addEventListener('click',()=>{if(!active)enter();});
- const navObserver=new MutationObserver(()=>{const home=document.getElementById('page-home');if(home?.classList.contains('active')&&!active&&host.isConnected)enter();if(home&&!home.classList.contains('active')&&active)leave();});
- const home=document.getElementById('page-home');if(home)navObserver.observe(home,{attributes:true,attributeFilter:['class']});
- const renderObserver=new MutationObserver(()=>{if(!host.contains(top))host.insertBefore(top,host.firstChild);if(!host.contains(bottom))host.appendChild(bottom);if(active&&cards().length)update();});
- renderObserver.observe(host,{childList:true});
- if(document.getElementById('page-home')?.classList.contains('active'))enter();
+ document.querySelector('[data-hub="training"]')?.addEventListener('click',()=>setTimeout(enter,80));
+ const observer=new MutationObserver(()=>{if(!active)return;if(!host.contains(top))host.insertBefore(top,host.firstChild);if(!host.contains(bottom))host.appendChild(bottom);update();});observer.observe(host,{childList:true});
+ document.getElementById('days')?.addEventListener('click',()=>{if(active){currentIndex=0;started=false;setTimeout(update,0);}},true);
 })();
 </script>
 
@@ -2240,5 +2228,6 @@ body.hub-view-history #historyRecordsPanel{display:block!important}
 @media(max-width:370px){.workout-focus-top{grid-template-columns:auto 1fr!important}.workout-focus-top .workout-start{grid-area:start}.workout-live-status{grid-area:live}}
 @media(prefers-reduced-motion:reduce){.workout-live-status.is-live{animation:none;opacity:1}}
 </style>
+<style id="my-training-start-gate">#exerciseList.workout-focus-mode .set-entry,#exerciseList.workout-focus-mode .rest-timer{display:none!important}#exerciseList.workout-focus-mode>.exercise.exercise-started .set-entry{display:block!important}#exerciseList.workout-focus-mode>.exercise.exercise-started .rest-timer{display:flex!important}</style>
 </body></html>
 
