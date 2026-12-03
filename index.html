@@ -1557,7 +1557,7 @@ document.getElementById('notes').onchange=e=>{state.notes[WORKOUTS[selected].id]
    if(!set.reps || (card.querySelector('[data-field="weight"][data-set="'+index+'"]') && !set.weight)){
     const status=card.querySelector('.set-entry-title');if(status)status.textContent='PREENCHA CARGA E REPETIÇÕES PARA CONTINUAR';return;
    }
-   if(index+1>=total){log.activeSetIndex=total;log.done=true;state.logs[key]=log;save();render();return;}
+   
    state.logs[key]=log;save();stop();activeCard=card;remaining=duration(card);totalDuration=remaining;timerOf(card).classList.remove('finished');timerOf(card).classList.add('is-active');start(card);return;
   }
   const button=e.target.closest('button.rest-play,button.rest-pause,button.rest-next');
@@ -1974,88 +1974,43 @@ body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
  const host=document.getElementById('exerciseList');
  if(!host||host.dataset.focusModeReady)return;
  host.dataset.focusModeReady='1';
- let currentIndex=0, active=false, touchStartX=0, touchStartY=0;
+ let currentIndex=0,active=false,started=false;
  const cards=()=>[...host.querySelectorAll(':scope > .exercise')];
  const clamp=()=>{const all=cards();currentIndex=Math.max(0,Math.min(currentIndex,all.length-1));return all;};
  const top=document.createElement('div');
  top.className='workout-focus-top';
- top.innerHTML='<button type="button" class="workout-back">‹ PAINEL</button><div class="workout-focus-count">EXERCÍCIO 01 / 01</div><div class="workout-focus-day"></div>';
+ top.innerHTML='<button type="button" class="workout-back">‹ PAINEL</button><div class="workout-focus-count">EXERCÍCIO 01 / 01</div><div class="workout-focus-day"></div><button type="button" class="workout-start">▶ START</button><span class="workout-live-status" aria-live="polite">PRONTO PARA COMEÇAR</span>';
  const bottom=document.createElement('div');
  bottom.className='workout-focus-bottom';
  bottom.innerHTML='<button type="button" data-focus-nav="prev">← ANTERIOR</button><div class="workout-focus-dots" aria-label="Progresso do treino"></div><button type="button" data-focus-nav="next">PRÓXIMO →</button>';
- host.insertBefore(top,host.firstChild);
- host.appendChild(bottom);
- const back=top.querySelector('.workout-back');
- const count=top.querySelector('.workout-focus-count');
- const day=top.querySelector('.workout-focus-day');
- const dots=bottom.querySelector('.workout-focus-dots');
+ host.insertBefore(top,host.firstChild);host.appendChild(bottom);
+ const back=top.querySelector('.workout-back'),count=top.querySelector('.workout-focus-count'),day=top.querySelector('.workout-focus-day'),dots=bottom.querySelector('.workout-focus-dots'),startButton=top.querySelector('.workout-start'),live=top.querySelector('.workout-live-status');
  const update=()=>{
   const all=clamp();
-  all.forEach((card,i)=>{
-   card.classList.toggle('is-current',i===currentIndex);
-   card.setAttribute('aria-hidden',i===currentIndex?'false':'true');
-  });
+  all.forEach((card,i)=>{card.classList.toggle('is-current',i===currentIndex);card.setAttribute('aria-hidden',i===currentIndex?'false':'true');});
   count.textContent='EXERCÍCIO '+String(currentIndex+1).padStart(2,'0')+' / '+String(all.length).padStart(2,'0');
   day.textContent=document.getElementById('dayTitle')?.textContent||'TREINO';
   dots.innerHTML=all.map((_,i)=>'<span class="'+(i===currentIndex?'active':'')+'"></span>').join('');
   bottom.querySelector('[data-focus-nav="prev"]').disabled=currentIndex===0;
   bottom.querySelector('[data-focus-nav="next"]').disabled=currentIndex===all.length-1;
-  const next=bottom.querySelector('[data-focus-nav="next"]');
-  next.textContent=currentIndex===all.length-1?'TREINO CONCLUÍDO':'PRÓXIMO →';
+  bottom.querySelector('[data-focus-nav="next"]').textContent=currentIndex===all.length-1?'ÚLTIMO EXERCÍCIO':'PRÓXIMO →';
+  startButton.textContent=started?'✓ EM ANDAMENTO':'▶ START';
+  startButton.classList.toggle('is-started',started);
+  live.textContent=started?'EXERCÍCIO EM ANDAMENTO':'PRONTO PARA COMEÇAR';
+  live.classList.toggle('is-live',started);
  };
- const enter=()=>{
-  if(!cards().length)return;
-  active=true;host.classList.add('workout-focus-mode');
-  document.body.classList.add('workout-focus-active');
-  currentIndex=0;update();
- };
- const leave=()=>{
-  active=false;host.classList.remove('workout-focus-mode');
-  document.body.classList.remove('workout-focus-active');
-  cards().forEach(card=>{card.classList.remove('is-current');card.removeAttribute('aria-hidden');});
- };
- const go=delta=>{
-  const all=cards(),next=currentIndex+delta;
-  if(next<0||next>=all.length)return;
-  currentIndex=next;update();
- };
+ const enter=()=>{if(!cards().length)return;active=true;started=false;host.classList.add('workout-focus-mode');document.body.classList.add('workout-focus-active');currentIndex=0;update();};
+ const leave=()=>{active=false;started=false;host.classList.remove('workout-focus-mode');document.body.classList.remove('workout-focus-active');cards().forEach(card=>{card.classList.remove('is-current');card.removeAttribute('aria-hidden');});};
+ const go=delta=>{const next=currentIndex+delta;if(next<0||next>=cards().length)return;currentIndex=next;started=false;update();};
  back.addEventListener('click',leave);
- bottom.addEventListener('click',e=>{
-  const b=e.target.closest('[data-focus-nav]');if(!b||b.disabled)return;
-  go(b.dataset.focusNav==='next'?1:-1);
- });
- host.addEventListener('click',e=>{
-  if(active)return;
-  const card=e.target.closest('.exercise');
-  if(!card||!host.contains(card))return;
-  const index=cards().indexOf(card);
-  if(index>=0){currentIndex=index;enter();}
- });
- host.addEventListener('touchstart',e=>{
-  if(!active||!e.touches||e.touches.length!==1)return;
-  touchStartX=e.touches[0].clientX;touchStartY=e.touches[0].clientY;
- },{passive:true});
- host.addEventListener('touchend',e=>{
-  if(!active||!e.changedTouches?.length)return;
-  const dx=e.changedTouches[0].clientX-touchStartX,dy=e.changedTouches[0].clientY-touchStartY;
-  if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.25)go(dx<0?1:-1);
- },{passive:true});
- const days=document.getElementById('days');
- if(days)days.addEventListener('click',()=>{currentIndex=0;update();},true);
- const pageHome=document.querySelector('.app-nav [data-page="home"]');
- if(pageHome)pageHome.addEventListener('click',()=>{if(!active)enter();});
- const navObserver=new MutationObserver(()=>{
-  const home=document.getElementById('page-home');
-  if(home?.classList.contains('active')&&!active&&host.isConnected)enter();
-  if(home&&!home.classList.contains('active')&&active)leave();
- });
- const home=document.getElementById('page-home');
- if(home)navObserver.observe(home,{attributes:true,attributeFilter:['class']});
- const renderObserver=new MutationObserver(()=>{
-  if(!host.contains(top))host.insertBefore(top,host.firstChild);
-  if(!host.contains(bottom))host.appendChild(bottom);
-  if(active){const all=cards();if(all.length)update();}
- });
+ startButton.addEventListener('click',()=>{started=true;update();});
+ bottom.addEventListener('click',e=>{const b=e.target.closest('[data-focus-nav]');if(!b||b.disabled)return;go(b.dataset.focusNav==='next'?1:-1);});
+ host.addEventListener('click',e=>{if(active)return;const card=e.target.closest('.exercise');if(!card||!host.contains(card))return;const index=cards().indexOf(card);if(index>=0){currentIndex=index;enter();}});
+ const days=document.getElementById('days');if(days)days.addEventListener('click',()=>{currentIndex=0;started=false;update();},true);
+ const pageHome=document.querySelector('.app-nav [data-page="home"]');if(pageHome)pageHome.addEventListener('click',()=>{if(!active)enter();});
+ const navObserver=new MutationObserver(()=>{const home=document.getElementById('page-home');if(home?.classList.contains('active')&&!active&&host.isConnected)enter();if(home&&!home.classList.contains('active')&&active)leave();});
+ const home=document.getElementById('page-home');if(home)navObserver.observe(home,{attributes:true,attributeFilter:['class']});
+ const renderObserver=new MutationObserver(()=>{if(!host.contains(top))host.insertBefore(top,host.firstChild);if(!host.contains(bottom))host.appendChild(bottom);if(active&&cards().length)update();});
  renderObserver.observe(host,{childList:true});
  if(document.getElementById('page-home')?.classList.contains('active'))enter();
 })();
@@ -2271,5 +2226,19 @@ body.hub-view-history #historyRecordsPanel{display:block!important}
 })();
 </script>
 
+
+<style id="workout-interactive-controls">
+.workout-focus-top{grid-template-columns:auto 1fr auto!important;grid-template-areas:"back count start" "day day live"!important}
+.workout-focus-top .workout-start{grid-area:start;min-height:36px;padding:8px 12px;border-radius:11px;font-size:9px;font-weight:850;letter-spacing:.08em;background:linear-gradient(135deg,#e3d2b2,#b9a681);color:#211911;border-color:#e3d2b2;white-space:nowrap}
+.workout-focus-top .workout-start.is-started{background:linear-gradient(135deg,#b7c99e,#819b68);border-color:#b7c99e;color:#14200f}
+.workout-live-status{grid-area:live;text-align:right;font-size:9px;letter-spacing:.15em;color:#c6b89f}
+.workout-live-status.is-live{color:#c5dfa6;font-weight:900;animation:workoutLiveBlink 1.05s ease-in-out infinite}
+@keyframes workoutLiveBlink{0%,100%{opacity:1;text-shadow:0 0 12px rgba(180,211,143,.5)}50%{opacity:.28;text-shadow:none}}
+#exerciseList.workout-focus-mode .complete-set{min-height:50px!important;font-size:10px!important;letter-spacing:.07em!important}
+#exerciseList.workout-focus-mode .set-entry-title{color:#e3d2b2!important}
+#exerciseList.workout-focus-mode .set-entry:has(.complete-set):after{content:"REGISTRE A CARGA E AS REPETIÇÕES ANTES DE CONCLUIR A SÉRIE."!important;display:block;margin-top:9px;color:#e3d2b2;font-weight:800;font-size:9px;letter-spacing:.045em;line-height:1.5;text-align:center}
+@media(max-width:370px){.workout-focus-top{grid-template-columns:auto 1fr!important}.workout-focus-top .workout-start{grid-area:start}.workout-live-status{grid-area:live}}
+@media(prefers-reduced-motion:reduce){.workout-live-status.is-live{animation:none;opacity:1}}
+</style>
 </body></html>
 
