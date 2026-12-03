@@ -2023,6 +2023,13 @@ body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
   const b=e.target.closest('[data-focus-nav]');if(!b||b.disabled)return;
   go(b.dataset.focusNav==='next'?1:-1);
  });
+ host.addEventListener('click',e=>{
+  if(active)return;
+  const card=e.target.closest('.exercise');
+  if(!card||!host.contains(card))return;
+  const index=cards().indexOf(card);
+  if(index>=0){currentIndex=index;enter();}
+ });
  host.addEventListener('touchstart',e=>{
   if(!active||!e.touches||e.touches.length!==1)return;
   touchStartX=e.touches[0].clientX;touchStartY=e.touches[0].clientY;
