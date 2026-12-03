@@ -1,6 +1,6 @@
 /* My Training — safe service worker
    No precache/fetch interception: let Safari load the app and assets normally. */
-const CACHE='my-training-v72-workout-controls';
+const CACHE='my-training-v73-guided-screen';
 
 self.addEventListener('install', event => {
   event.waitUntil(self.skipWaiting());
