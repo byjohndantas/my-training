@@ -2044,8 +2044,9 @@ body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
  const home=document.getElementById('page-home');
  if(home)navObserver.observe(home,{attributes:true,attributeFilter:['class']});
  const renderObserver=new MutationObserver(()=>{
-  if(!active)return;
-  const all=cards();if(all.length)update();
+  if(!host.contains(top))host.insertBefore(top,host.firstChild);
+  if(!host.contains(bottom))host.appendChild(bottom);
+  if(active){const all=cards();if(all.length)update();}
  });
  renderObserver.observe(host,{childList:true});
  if(document.getElementById('page-home')?.classList.contains('active'))enter();
