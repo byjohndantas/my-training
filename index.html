@@ -2264,5 +2264,47 @@ body.hub-view-training #hubSubnav,body.hub-view-progress #hubSubnav,body.hub-vie
 })();
 </script>
 
+
+<style id="landing-menu-hard-guard">
+/* Default landing state works even before navigation JS initializes. */
+body:not(.hub-view-training):not(.hub-view-progress):not(.hub-view-history) #mainHub{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ visibility:visible!important;opacity:1!important;position:relative!important;
+ margin:18px 14px 24px!important;
+}
+body:not(.hub-view-training):not(.hub-view-progress):not(.hub-view-history) main.wrap>section.panel{
+ display:none!important;
+}
+body:not(.hub-view-training):not(.hub-view-progress):not(.hub-view-history) #hubSubnav{
+ display:none!important;
+}
+body.hub-view-training main.wrap>section.panel{display:block!important}
+body.hub-view-training #myProgressPanel,body.hub-view-training #historyDashboard{display:none!important}
+body.hub-view-progress main.wrap>section.panel:not(#myProgressPanel),
+body.hub-view-progress #historyDashboard{display:none!important}
+body.hub-view-history main.wrap>section.panel:not(#historyDashboard),
+body.hub-view-history #myProgressPanel{display:none!important}
+body.hub-view-training #mainHub,body.hub-view-progress #mainHub,body.hub-view-history #mainHub{display:none!important}
+</style>
+<script id="landing-menu-hard-guard-init">
+(()=> {
+ const init=()=>{
+  const body=document.body,main=document.querySelector('main.wrap');
+  const hero=main?.querySelector(':scope > .hero');
+  const hub=document.getElementById('mainHub');
+  const sub=document.getElementById('hubSubnav');
+  if(!body||!main||!hero||!hub)return;
+  hero.insertAdjacentElement('afterend',hub);
+  if(sub)hub.insertAdjacentElement('afterend',sub);
+  if(!body.classList.contains('hub-view-training')&&!body.classList.contains('hub-view-progress')&&!body.classList.contains('hub-view-history')){
+   body.classList.remove('hub-view-menu');
+   body.classList.add('hub-view-menu');
+  }
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+ window.addEventListener('pageshow',init);
+})();
+</script>
+
 </body></html>
 
