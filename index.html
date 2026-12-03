@@ -1151,20 +1151,7 @@ body::before{
 }
 @media(prefers-reduced-motion:reduce){#exerciseList{scroll-behavior:auto}}
 </style>
-<style id="carousel-set-visibility-fix">
-/* Keep series entry and rest controls prominent inside each exercise card */
-#exerciseList>.exercise{display:flex;flex-direction:column}
-#exerciseList>.exercise .set-entry{order:4}
-#exerciseList>.exercise .set-history{order:5}
-#exerciseList>.exercise>.rest-timer{order:6}
-#exerciseList>.exercise .exercise-carousel-nav{order:7}
-#exerciseList>.exercise .set-entry .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-#exerciseList>.exercise .set-entry .fields>div{min-width:0}
-#exerciseList>.exercise .set-entry input{width:100%;min-height:48px;font-size:16px}
-#exerciseList>.exercise .set-entry .complete-set{width:100%;min-height:52px}
-#exerciseList>.exercise .rest-actions{grid-template-columns:1fr 1fr}
-#exerciseList>.exercise .rest-actions button{min-height:48px}
-</style>
+
 </head><body><main class="wrap"><header class="hero"><img class="profile-avatar" src="./assets/569FEEA4-0FBF-4EDF-BADD-3FD5338B8540.jpeg" alt="Foto de perfil"><div class="eyebrow">PERSONAL TRAINING JOURNAL</div><div class="brand">MY TRAINING</div><div class="sub">Treino, consistência e evolução — um dia de cada vez.</div></header>
 <section class="panel"><div class="toolbar"><b>DIAS CONCLUÍDOS</b><strong id="progressText" style="color:var(--gold)">0 de 6 dias</strong></div><div class="progressline"><span id="progressBar"></span></div><nav class="days" id="days"></nav></section>
 
