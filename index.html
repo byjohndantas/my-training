@@ -2233,5 +2233,36 @@ body.hub-view-history #mainHub{display:none!important}
 })();
 </script>
 
+
+<style id="home-screen-final-structure">
+/* The landing page is always the profile hero followed by the three main destinations. */
+body.hub-view-menu main.wrap{display:flex!important;flex-direction:column!important}
+body.hub-view-menu main.wrap>.hero{order:1!important;display:block!important;position:relative!important}
+body.hub-view-menu #mainHub{order:2!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;visibility:visible!important;opacity:1!important;position:relative!important;margin:18px 14px 24px!important}
+body.hub-view-menu #hubSubnav{display:none!important}
+body.hub-view-menu main.wrap>section.panel{display:none!important}
+body.hub-view-training #mainHub,body.hub-view-progress #mainHub,body.hub-view-history #mainHub{display:none!important}
+body.hub-view-training #hubSubnav,body.hub-view-progress #hubSubnav,body.hub-view-history #hubSubnav{display:flex!important}
+</style>
+<script id="home-screen-final-initializer">
+(()=> {
+ const initializeHome=()=>{
+  const body=document.body, main=document.querySelector('main.wrap');
+  const hero=main?.querySelector(':scope > .hero');
+  const hub=document.getElementById('mainHub');
+  const subnav=document.getElementById('hubSubnav');
+  if(!body||!main||!hero||!hub)return;
+  /* Guarantee the intended order in the document, not only through CSS. */
+  if(hero.nextElementSibling!==hub)hero.insertAdjacentElement('afterend',hub);
+  if(subnav&&hub.nextElementSibling!==subnav)hub.insertAdjacentElement('afterend',subnav);
+  body.classList.remove('hub-view-training','hub-view-progress','hub-view-history','hub-view-menu');
+  body.classList.add('hub-view-menu');
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initializeHome,{once:true});
+ else initializeHome();
+ window.addEventListener('pageshow',initializeHome);
+})();
+</script>
+
 </body></html>
 
