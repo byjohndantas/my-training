@@ -1539,15 +1539,7 @@ document.getElementById('notes').onchange=e=>{state.notes[WORKOUTS[selected].id]
 </script>>
 <script src="./progress.js?v=11"></script>
 
-<style>
-.app-page{display:none;min-height:55vh;padding-bottom:104px}
-.app-page.active{display:block}
-.app-nav{position:fixed;z-index:9999;left:0;right:0;bottom:env(safe-area-inset-bottom);padding:8px 12px 8px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:rgba(15,11,8,.94);border-top:1px solid rgba(216,201,168,.28);backdrop-filter:blur(18px)}
-.app-nav button{border:1px solid rgba(216,201,168,.18);border-radius:13px;background:linear-gradient(145deg,#30271f,#17120f);color:#bdae98;padding:11px 5px;font-size:9px;letter-spacing:.12em}
-.app-nav button[aria-current="page"]{color:#17110b;background:linear-gradient(145deg,#e3d2b2,#a99576);border-color:#e3d2b2;box-shadow:0 0 18px rgba(216,201,168,.2)}
-.app-page .hero{margin-bottom:8px}
-@media(min-width:700px){.app-nav{left:50%;right:auto;transform:translateX(-50%);width:min(100%,720px);border:1px solid rgba(216,201,168,.2);border-bottom:0;border-radius:18px 18px 0 0}}
-</style>
+
 <script>
 const RADIO_STATIONS=[{name:"K-POP Workout",url:"https://stream.revma.ihrhls.com/zc9003/hls.m3u8"},{name:"Cardio Mix",url:"https://stream.revma.ihrhls.com/zc7250/hls.m3u8"},{name:"Lost 80s",url:"https://stream.revma.ihrhls.com/zc7934/hls.m3u8"},{name:"iHeart80s",url:"https://stream.revma.ihrhls.com/zc5060/hls.m3u8"},{name:"Hip Hop Workout",url:"https://stream.revma.ihrhls.com/zc7785/hls.m3u8"},{name:"iHeart2000s",url:"https://stream.revma.ihrhls.com/zc6850/hls.m3u8"}];
 let selectedRadio=0;
@@ -1593,8 +1585,10 @@ nav.innerHTML=pages.map((p,i)=>'<button type="button" data-page="'+p.id+'" aria-
  });
 })();
 
+
 function selectRadio(index){const audio=document.getElementById('radioAudio');const wasPlaying=!audio.paused;selectedRadio=(index+RADIO_STATIONS.length)%RADIO_STATIONS.length;loadRadio(wasPlaying);}
 
+</script>
 </script>
 
 
@@ -2142,9 +2136,9 @@ body.workout-focus-active .app-nav{display:none!important}
 }
 </style>
 
-<style id="main-hub-navigation">
-#mainHub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:20px 14px 24px}
-#mainHub .hub-choice{min-width:0;min-height:112px;padding:13px 5px 11px;border-radius:19px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;background:linear-gradient(150deg,rgba(60,46,34,.96),rgba(25,18,13,.98));border:1px solid rgba(216,201,168,.34);box-shadow:inset 0 1px rgba(255,255,255,.06),0 9px 22px rgba(0,0,0,.22);color:#f1e9dc}
+<style id="single-main-navigation">
+#mainHub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:18px 14px 24px}
+#mainHub .hub-choice{min-width:0;min-height:106px;padding:12px 4px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;background:linear-gradient(150deg,rgba(60,46,34,.96),rgba(25,18,13,.98));border:1px solid rgba(216,201,168,.34);color:#f1e9dc}
 #mainHub .hub-icon{width:35px;height:35px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(216,201,168,.45);background:rgba(216,201,168,.1);color:#e3d2b2;font-size:19px}
 #mainHub strong{font-size:clamp(9px,2.5vw,11px);letter-spacing:.08em;white-space:nowrap}
 #mainHub small{font-size:9px;color:#c4b49e}
@@ -2152,215 +2146,52 @@ body.workout-focus-active .app-nav{display:none!important}
 #hubSubnav[hidden]{display:none!important}
 #hubSubnav button{border-radius:999px;padding:10px 14px;font-size:9px;letter-spacing:.08em}
 #hubCurrentLabel{font:18px Georgia,serif;color:#e8dcc9}
-body.hub-view-training #mainHub,body.hub-view-progress #mainHub,body.hub-view-history #mainHub{display:none}
-body.hub-view-training #hubSubnav,body.hub-view-progress #hubSubnav,body.hub-view-history #hubSubnav{display:flex}
-body.hub-view-menu #hubSubnav{display:none}
-body.hub-view-menu .wrap>section.panel,body.hub-view-menu #myProgressPanel,body.hub-view-menu #historyDashboard{display:none!important}
-body.hub-view-training #myProgressPanel,body.hub-view-training #historyDashboard{display:none!important}
-body.hub-view-progress .wrap>section.panel:not(#myProgressPanel),body.hub-view-progress #historyDashboard{display:none!important}
-body.hub-view-history .wrap>section.panel:not(#historyDashboard),body.hub-view-history #myProgressPanel{display:none!important}
-body.hub-view-history #historyDashboard{display:block!important;margin:14px}
-@media(max-width:380px){#mainHub{gap:6px;margin-left:10px;margin-right:10px}#mainHub .hub-choice{min-height:103px;border-radius:16px}#mainHub .hub-icon{width:31px;height:31px}}
-</style>
-<script id="main-hub-navigation-script">
-(()=> {
- const body=document.body, main=document.querySelector('main.wrap');
- if(!main)return;
- const panels=[...main.querySelectorAll(':scope > section.panel')];
- const progress=document.getElementById('myProgressPanel');
- const history=document.getElementById('historyDashboard');
- const labels={menu:'MY TRAINING',training:'TRAINING',progress:'MY PROGRESS',history:'HISTORY'};
- const setView=view=>{
-  body.classList.remove('hub-view-menu','hub-view-training','hub-view-progress','hub-view-history');
-  body.classList.add('hub-view-'+view);
-  const label=document.getElementById('hubCurrentLabel');if(label)label.textContent=labels[view]||'';
-  if(view==='history'){
-   let dashboard=document.getElementById('historyDashboard');
-   if(!dashboard){dashboard=document.createElement('div');dashboard.id='historyDashboard';main.insertBefore(dashboard,main.querySelector('footer'));}
-   if(typeof renderHistory==='function')renderHistory();
-  }
-  if(view==='training'&&typeof window.enterWorkoutFromHub==='function')window.enterWorkoutFromHub();
- };
- document.querySelectorAll('[data-hub]').forEach(button=>button.addEventListener('click',()=>setView(button.dataset.hub)));
- document.getElementById('hubBack')?.addEventListener('click',()=>setView('menu'));
- window.addEventListener('pageshow',()=>setView('menu'));
- setView('menu');
-})();
-</script>
-
-
-<style id="hub-layout-correction-dec-2026">
-/* Home menu: hero first, navigation underneath; weekdays only inside Training */
-main.wrap{display:flex!important;flex-direction:column!important}
-main.wrap>.hero{order:1!important;position:relative!important;inset:auto!important}
-#mainHub{order:2!important;position:relative!important;inset:auto!important;margin:18px 14px 24px!important}
-#hubSubnav{order:3!important}
-body.hub-view-menu main.wrap>section.panel:not(#myProgressPanel):not(#historyDashboard){display:none!important}
-body.hub-view-training main.wrap>section.panel:not(#myProgressPanel):not(#historyDashboard){display:block!important}
 body.hub-view-menu #mainHub{display:grid!important}
+body.hub-view-menu #hubSubnav,body.hub-view-menu main.wrap>section.panel{display:none!important}
 body.hub-view-training #mainHub,body.hub-view-progress #mainHub,body.hub-view-history #mainHub{display:none!important}
+body.hub-view-training main.wrap>section.panel:nth-of-type(1),body.hub-view-training main.wrap>section.panel:nth-of-type(2){display:block!important}
+body.hub-view-progress #myProgressPanel{display:block!important}
+body.hub-view-history #historyRecordsPanel{display:block!important}
+@media(max-width:380px){#mainHub{gap:6px;margin-left:10px;margin-right:10px}#mainHub .hub-choice{min-height:98px}}
 </style>
-
-
-<style id="main-hub-visibility-fix">
-/* Keep the three main choices visible on the landing screen, even if a prior view class is stale. */
-body:not(.hub-view-training):not(.hub-view-progress):not(.hub-view-history) #mainHub{
- display:grid!important;
- visibility:visible!important;
- opacity:1!important;
- position:relative!important;
- order:2!important;
-}
-body.hub-view-menu #mainHub{display:grid!important;visibility:visible!important;opacity:1!important}
-body.hub-view-training #mainHub,
-body.hub-view-progress #mainHub,
-body.hub-view-history #mainHub{display:none!important}
-#mainHub .hub-choice{display:flex!important;visibility:visible!important;opacity:1!important}
-</style>
-<script id="main-hub-visibility-recovery">
-(()=> {
- const restore=()=>{
-  const body=document.body;
-  if(!body)return;
-  if(!body.classList.contains('hub-view-training')&&!body.classList.contains('hub-view-progress')&&!body.classList.contains('hub-view-history')){
-   body.classList.remove('hub-view-menu');
-   body.classList.add('hub-view-menu');
-  }
- };
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',restore,{once:true});
- else restore();
- window.addEventListener('pageshow',restore);
-})();
-</script>
-
-
-<style id="home-screen-final-structure">
-/* The landing page is always the profile hero followed by the three main destinations. */
-body.hub-view-menu main.wrap{display:flex!important;flex-direction:column!important}
-body.hub-view-menu main.wrap>.hero{order:1!important;display:block!important;position:relative!important}
-body.hub-view-menu #mainHub{order:2!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;visibility:visible!important;opacity:1!important;position:relative!important;margin:18px 14px 24px!important}
-body.hub-view-menu #hubSubnav{display:none!important}
-body.hub-view-menu main.wrap>section.panel{display:none!important}
-body.hub-view-training #mainHub,body.hub-view-progress #mainHub,body.hub-view-history #mainHub{display:none!important}
-body.hub-view-training #hubSubnav,body.hub-view-progress #hubSubnav,body.hub-view-history #hubSubnav{display:flex!important}
-</style>
-<script id="home-screen-final-initializer">
-(()=> {
- const initializeHome=()=>{
-  const body=document.body, main=document.querySelector('main.wrap');
-  const hero=main?.querySelector(':scope > .hero');
-  const hub=document.getElementById('mainHub');
-  const subnav=document.getElementById('hubSubnav');
-  if(!body||!main||!hero||!hub)return;
-  /* Guarantee the intended order in the document, not only through CSS. */
-  if(hero.nextElementSibling!==hub)hero.insertAdjacentElement('afterend',hub);
-  if(subnav&&hub.nextElementSibling!==subnav)hub.insertAdjacentElement('afterend',subnav);
-  body.classList.remove('hub-view-training','hub-view-progress','hub-view-history','hub-view-menu');
-  body.classList.add('hub-view-menu');
- };
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initializeHome,{once:true});
- else initializeHome();
- window.addEventListener('pageshow',initializeHome);
-})();
-</script>
-
-
-<style id="landing-menu-hard-guard">
-/* Default landing state works even before navigation JS initializes. */
-body:not(.hub-view-training):not(.hub-view-progress):not(.hub-view-history) #mainHub{
- display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
- visibility:visible!important;opacity:1!important;position:relative!important;
- margin:18px 14px 24px!important;
-}
-body:not(.hub-view-training):not(.hub-view-progress):not(.hub-view-history) main.wrap>section.panel{
- display:none!important;
-}
-body:not(.hub-view-training):not(.hub-view-progress):not(.hub-view-history) #hubSubnav{
- display:none!important;
-}
-body.hub-view-training main.wrap>section.panel{display:block!important}
-body.hub-view-training #myProgressPanel,body.hub-view-training #historyDashboard{display:none!important}
-body.hub-view-progress main.wrap>section.panel:not(#myProgressPanel),
-body.hub-view-progress #historyDashboard{display:none!important}
-body.hub-view-history main.wrap>section.panel:not(#historyDashboard),
-body.hub-view-history #myProgressPanel{display:none!important}
-body.hub-view-training #mainHub,body.hub-view-progress #mainHub,body.hub-view-history #mainHub{display:none!important}
-</style>
-<script id="landing-menu-hard-guard-init">
+<script id="single-main-navigation-controller">
 (()=> {
  const init=()=>{
   const body=document.body,main=document.querySelector('main.wrap');
-  const hero=main?.querySelector(':scope > .hero');
-  const hub=document.getElementById('mainHub');
-  const sub=document.getElementById('hubSubnav');
-  if(!body||!main||!hero||!hub)return;
-  hero.insertAdjacentElement('afterend',hub);
-  if(sub)hub.insertAdjacentElement('afterend',sub);
-  if(!body.classList.contains('hub-view-training')&&!body.classList.contains('hub-view-progress')&&!body.classList.contains('hub-view-history')){
-   body.classList.remove('hub-view-menu');
-   body.classList.add('hub-view-menu');
-  }
- };
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
- window.addEventListener('pageshow',init);
-})();
-</script>
-
-
-<script id="main-hub-inline-visibility-controller">
-(()=> {
- const init=()=>{
-  const body=document.body,main=document.querySelector('main.wrap');
-  const hero=main?.querySelector(':scope > .hero');
-  const hub=document.getElementById('mainHub');
-  const sub=document.getElementById('hubSubnav');
-  if(!body||!main||!hero||!hub)return;
-  if(hero.nextElementSibling!==hub)hero.insertAdjacentElement('afterend',hub);
-  if(sub&&hub.nextElementSibling!==sub)hub.insertAdjacentElement('afterend',sub);
+  const hub=document.getElementById('mainHub'),sub=document.getElementById('hubSubnav');
   const panels=[...main.querySelectorAll(':scope > section.panel')];
   const progress=document.getElementById('myProgressPanel');
   const history=document.getElementById('historyRecordsPanel');
+  if(!body||!main||!hub||!panels.length||!progress||!history)return;
+  let dashboard=document.getElementById('historyDashboard');
+  if(!dashboard){dashboard=document.createElement('div');dashboard.id='historyDashboard';history.insertBefore(dashboard,history.firstChild);}
   const label=document.getElementById('hubCurrentLabel');
-  const show=(el,yes,display='block')=>{
-   if(!el)return;
-   el.style.setProperty('display',yes?display:'none','important');
-  };
   const setView=view=>{
-   body.dataset.hubView=view;
    body.classList.remove('hub-view-menu','hub-view-training','hub-view-progress','hub-view-history');
    body.classList.add('hub-view-'+view);
-   show(hub,view==='menu','grid');
-   show(sub,view!=='menu','flex');
    if(sub)sub.hidden=view==='menu';
    if(label)label.textContent=({training:'TRAINING',progress:'MY PROGRESS',history:'HISTORY'})[view]||'';
-   panels.forEach(panel=>{
-    const isProgress=panel===progress;
-    const isHistory=panel===history;
-    const isWorkout=!isProgress&&!isHistory;
-    show(panel,view==='training'&&isWorkout || view==='progress'&&isProgress || view==='history'&&isHistory);
+   panels.forEach((panel,index)=>{
+    const visible=view==='training'&&(index===0||index===1)||
+      view==='progress'&&panel===progress||
+      view==='history'&&panel===history;
+    panel.style.setProperty('display',visible?'block':'none','important');
    });
-   const dashboard=document.getElementById('historyDashboard');
-   show(dashboard,view==='history');
+   hub.style.setProperty('display',view==='menu'?'grid':'none','important');
    if(view==='history'&&typeof window.renderHistory==='function')window.renderHistory();
-   if(view==='training'&&typeof window.enterWorkoutFromHub==='function')window.enterWorkoutFromHub();
-   window.scrollTo({top:0,behavior:'instant'});
+   window.scrollTo({top:0,behavior:'auto'});
   };
   hub.querySelectorAll('[data-hub]').forEach(button=>{
-   if(button.dataset.hubControllerBound)return;
-   button.dataset.hubControllerBound='1';
+   if(button.dataset.boundNavigation)return;
+   button.dataset.boundNavigation='1';
    button.addEventListener('click',()=>setView(button.dataset.hub));
   });
   const back=document.getElementById('hubBack');
-  if(back&&!back.dataset.hubControllerBound){
-   back.dataset.hubControllerBound='1';
-   back.addEventListener('click',()=>setView('menu'));
-  }
-  window.addEventListener('pageshow',()=>setView('menu'));
+  if(back&&!back.dataset.boundNavigation){back.dataset.boundNavigation='1';back.addEventListener('click',()=>setView('menu'));}
   window.setMyTrainingView=setView;
   setView('menu');
  };
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
- else init();
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
 </body></html>
