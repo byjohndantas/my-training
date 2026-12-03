@@ -1543,49 +1543,6 @@ document.getElementById('notes').onchange=e=>{state.notes[WORKOUTS[selected].id]
 <script>
 const RADIO_STATIONS=[{name:"K-POP Workout",url:"https://stream.revma.ihrhls.com/zc9003/hls.m3u8"},{name:"Cardio Mix",url:"https://stream.revma.ihrhls.com/zc7250/hls.m3u8"},{name:"Lost 80s",url:"https://stream.revma.ihrhls.com/zc7934/hls.m3u8"},{name:"iHeart80s",url:"https://stream.revma.ihrhls.com/zc5060/hls.m3u8"},{name:"Hip Hop Workout",url:"https://stream.revma.ihrhls.com/zc7785/hls.m3u8"},{name:"iHeart2000s",url:"https://stream.revma.ihrhls.com/zc6850/hls.m3u8"}];
 let selectedRadio=0;
-(()=> {
- const main=document.querySelector('main.wrap');
- if(!main || document.querySelector('.app-nav')) return;
- const children=[...main.children];
- const hero=children.find(x=>x.classList.contains('hero'));
- const panels=children.filter(x=>x.classList.contains('panel'));
- const footer=main.querySelector('footer');
- const pages=[
-  {id:'home',label:'HOME',items:[hero,panels[0],panels[1]]},
-  {id:'progress',label:'MY PROGRESS',items:[...panels.slice(2).filter(x=>x.id==='myProgressPanel'),...panels.slice(2).filter(x=>x.id!=='myProgressPanel')]},
-  {id:'history',label:'HISTORY',items:[panels.find(x=>x.querySelector('#export')) ,footer]}
- ];
- const created=[];
- pages.forEach(page=>{
-  const section=document.createElement('section');
-  section.className='app-page'+(page.id==='home'?' active':'');
-  section.id='page-'+page.id;
-  page.items.filter(Boolean).forEach(node=>section.appendChild(node));
-  main.appendChild(section);
-  if(page.id==='history'){const dashboard=document.createElement('div');dashboard.id='historyDashboard';section.appendChild(dashboard);section.insertBefore(dashboard,section.firstChild);if(typeof renderHistory==='function')renderHistory();}
-  created.push(section);
- });
- const nav=document.createElement('nav');
- nav.className='app-nav';
- nav.setAttribute('aria-label','Navegação principal');
- const navIcons={
-  home:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 10 8.5-7 8.5 7v10a1 1 0 0 1-1 1h-5.2v-6.2H9.7V21H4.5a1 1 0 0 1-1-1z"/></svg>',
-  progress:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16"/><path d="m7 15 4-4 3 2 5-6"/><path d="M16 7h3v3"/></svg>',
-  history:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11a8.5 8.5 0 1 1 2.4 6"/><path d="M3.5 5.5V11h5.5"/><path d="M12 7v5l3.5 2"/></svg>'
-};
-nav.innerHTML=pages.map((p,i)=>'<button type="button" data-page="'+p.id+'" aria-current="'+(i===0?'page':'false')+'">'+navIcons[p.id]+'<span>'+p.label+'</span></button>').join('');
- main.appendChild(nav);
- nav.addEventListener('click',e=>{
-  const button=e.target.closest('button[data-page]');
-  if(!button)return;
-  const id=button.dataset.page;
-  created.forEach(page=>page.classList.toggle('active',page.id==='page-'+id));
-  nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b===button?'page':'false'));
-  window.scrollTo({top:0,behavior:'smooth'});
- });
-})();
-
-
 function selectRadio(index){const audio=document.getElementById('radioAudio');const wasPlaying=!audio.paused;selectedRadio=(index+RADIO_STATIONS.length)%RADIO_STATIONS.length;loadRadio(wasPlaying);}
 
 </script>
