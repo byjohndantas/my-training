@@ -2255,7 +2255,8 @@ body.hub-view-history #historyRecordsPanel{display:block!important}
   const rail=document.getElementById('days');
   const active=rail?.querySelector('.daybtn.active');
   if(!rail||!active)return;
-  const left=active.offsetLeft-(rail.clientWidth-active.offsetWidth)/2;
+  const activeRect=active.getBoundingClientRect(),railRect=rail.getBoundingClientRect();
+  const left=rail.scrollLeft+(activeRect.left-railRect.left)-(rail.clientWidth-active.clientWidth)/2;
   rail.scrollTo({left:Math.max(0,left),behavior:'auto'});
  };
  const init=()=>{
