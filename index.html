@@ -2201,5 +2201,37 @@ body.hub-view-menu #mainHub{display:grid!important}
 body.hub-view-training #mainHub,body.hub-view-progress #mainHub,body.hub-view-history #mainHub{display:none!important}
 </style>
 
+
+<style id="main-hub-visibility-fix">
+/* Keep the three main choices visible on the landing screen, even if a prior view class is stale. */
+body:not(.hub-view-training):not(.hub-view-progress):not(.hub-view-history) #mainHub{
+ display:grid!important;
+ visibility:visible!important;
+ opacity:1!important;
+ position:relative!important;
+ order:2!important;
+}
+body.hub-view-menu #mainHub{display:grid!important;visibility:visible!important;opacity:1!important}
+body.hub-view-training #mainHub,
+body.hub-view-progress #mainHub,
+body.hub-view-history #mainHub{display:none!important}
+#mainHub .hub-choice{display:flex!important;visibility:visible!important;opacity:1!important}
+</style>
+<script id="main-hub-visibility-recovery">
+(()=> {
+ const restore=()=>{
+  const body=document.body;
+  if(!body)return;
+  if(!body.classList.contains('hub-view-training')&&!body.classList.contains('hub-view-progress')&&!body.classList.contains('hub-view-history')){
+   body.classList.remove('hub-view-menu');
+   body.classList.add('hub-view-menu');
+  }
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',restore,{once:true});
+ else restore();
+ window.addEventListener('pageshow',restore);
+})();
+</script>
+
 </body></html>
 
