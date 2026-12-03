@@ -1104,6 +1104,53 @@ body::before{
 .rest-timer.ready .rest-count,.rest-timer.ready .rest-status{color:#c5e6a8!important;text-shadow:0 0 14px rgba(169,207,136,.5)}
 </style>
 <style id="history-exercise-details">.history-exercise-open{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;text-align:left;padding:11px 10px;border:1px solid rgba(216,190,145,.13);border-radius:10px;background:rgba(10,8,6,.22);color:#e7d7c1;font:inherit}.history-exercise-open small{color:#c6ae8e;white-space:nowrap}.history-set-detail{margin:7px 0 10px;padding:12px;border:1px solid rgba(216,190,145,.18);border-radius:11px;background:rgba(8,6,5,.48)}.history-set-heading{font-size:9px;letter-spacing:.16em;color:#d8c9a8;margin-bottom:9px}.history-set-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:9px 0;border-top:1px solid rgba(216,190,145,.1);font-size:11px;color:#e7d7c1}.history-set-row strong{text-align:right;color:#d8c9a8}</style>
+
+<style id="exercise-carousel-layout">
+/* MY TRAINING — one-exercise-at-a-time horizontal workout carousel */
+#exerciseList{
+ display:flex!important;align-items:stretch;gap:12px;
+ overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
+ scroll-snap-stop:always;scroll-behavior:smooth;overscroll-behavior-x:contain;
+ touch-action:pan-x pan-y;padding:4px 2px 16px;
+ scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+#exerciseList::-webkit-scrollbar{display:none}
+#exerciseList>.exercise{
+ flex:0 0 100%;width:100%;min-width:100%;min-height:min(690px,calc(100svh - 245px));
+ max-height:calc(100svh - 245px);overflow-y:auto;overscroll-behavior:contain;
+ scroll-snap-align:center;scroll-snap-stop:always;margin:0;padding:clamp(13px,3vw,18px);
+ -webkit-overflow-scrolling:touch;
+}
+#exerciseList>.exercise .exercise-step{
+ display:flex;justify-content:space-between;align-items:center;gap:10px;
+ margin:0 1px 12px;padding:0 0 10px;border-bottom:1px solid rgba(216,201,168,.18);
+ color:#d8c9a8;font-size:9px;letter-spacing:.18em;
+}
+#exerciseList>.exercise .exercise-step strong{font-size:10px;color:#f0dfc1;font-weight:700}
+#exerciseList>.exercise .exercise-carousel-nav{
+ display:grid;grid-template-columns:1fr 1.35fr;gap:9px;
+ margin-top:16px;padding-top:14px;border-top:1px solid rgba(216,201,168,.18);
+}
+#exerciseList>.exercise .exercise-carousel-nav button{
+ min-height:48px;border-radius:12px;padding:10px 8px;
+ font-size:10px;letter-spacing:.045em;white-space:normal;
+}
+#exerciseList>.exercise .exercise-carousel-nav button[data-carousel="next"]{
+ background:linear-gradient(135deg,#e3d2b2,#a99576);color:#19140f;border-color:#d8c9a8;
+}
+#exerciseList>.exercise .exercise-carousel-nav button:disabled{
+ opacity:.35;filter:saturate(.45);cursor:default;transform:none;
+}
+@media(max-width:380px){
+ #exerciseList{gap:9px}
+ #exerciseList>.exercise{min-height:calc(100svh - 225px);max-height:calc(100svh - 225px);padding:11px}
+ #exerciseList>.exercise .exercise-carousel-nav button{min-height:45px;font-size:9px}
+}
+@media(min-width:700px){
+ #exerciseList>.exercise{min-height:620px;max-height:760px}
+}
+@media(prefers-reduced-motion:reduce){#exerciseList{scroll-behavior:auto}}
+</style>
 </head><body><main class="wrap"><header class="hero"><img class="profile-avatar" src="./assets/569FEEA4-0FBF-4EDF-BADD-3FD5338B8540.jpeg" alt="Foto de perfil"><div class="eyebrow">PERSONAL TRAINING JOURNAL</div><div class="brand">MY TRAINING</div><div class="sub">Treino, consistência e evolução — um dia de cada vez.</div></header>
 <section class="panel"><div class="toolbar"><b>DIAS CONCLUÍDOS</b><strong id="progressText" style="color:var(--gold)">0 de 6 dias</strong></div><div class="progressline"><span id="progressBar"></span></div><nav class="days" id="days"></nav></section>
 
@@ -1919,5 +1966,65 @@ body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 @media(prefers-reduced-motion:reduce){#exerciseList .set-entry .complete-set{animation:none}}
 </style>
 
+
+<script id="my-training-exercise-carousel">
+(()=>{
+ const host=document.getElementById('exerciseList');
+ if(!host||host.dataset.carouselReady)return;
+ host.dataset.carouselReady='1';
+ let currentIndex=0;
+ const getCards=()=>[...host.querySelectorAll(':scope > .exercise')];
+ const goTo=index=>{
+  const cards=getCards();if(!cards.length)return;
+  currentIndex=Math.max(0,Math.min(cards.length-1,index));
+  host.scrollTo({left:cards[currentIndex].offsetLeft-cards[0].offsetLeft,behavior:'smooth'});
+ };
+ const decorate=()=>{
+  const cards=getCards();
+  if(!cards.length)return;
+  cards.forEach((card,index)=>{
+   if(card.querySelector('.exercise-carousel-nav'))return;
+   const step=document.createElement('div');
+   step.className='exercise-step';
+   step.innerHTML='<span>SEU TREINO · EXERCÍCIO</span><strong>'+String(index+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0')+'</strong>';
+   card.insertBefore(step,card.firstChild);
+   const nav=document.createElement('div');
+   nav.className='exercise-carousel-nav';
+   nav.innerHTML='<button type="button" data-carousel="prev">← ANTERIOR</button><button type="button" data-carousel="next">'+(index===cards.length-1?'FIM DO TREINO':'PRÓXIMO EXERCÍCIO →')+'</button>';
+   const prev=nav.querySelector('[data-carousel="prev"]');
+   const next=nav.querySelector('[data-carousel="next"]');
+   prev.disabled=index===0;
+   next.disabled=index===cards.length-1;
+   card.appendChild(nav);
+  });
+  const target=Math.min(currentIndex,cards.length-1);
+  host.scrollLeft=cards[target].offsetLeft-cards[0].offsetLeft;
+  currentIndex=target;
+ };
+ host.addEventListener('click',event=>{
+  const button=event.target.closest('[data-carousel]');
+  if(!button||!host.contains(button)||button.disabled)return;
+  const cards=getCards(),card=button.closest('.exercise');
+  const index=cards.indexOf(card);
+  if(index<0)return;
+  goTo(index+(button.dataset.carousel==='next'?1:-1));
+ });
+ host.addEventListener('scroll',()=>{
+  const cards=getCards();if(!cards.length)return;
+  const center=host.scrollLeft+host.clientWidth/2;
+  let best=0,distance=Infinity;
+  cards.forEach((card,index)=>{
+   const middle=card.offsetLeft-cards[0].offsetLeft+card.offsetWidth/2;
+   const delta=Math.abs(middle-center);if(delta<distance){distance=delta;best=index;}
+  });
+  currentIndex=best;
+ },{passive:true});
+ const days=document.getElementById('days');
+ if(days)days.addEventListener('click',()=>{currentIndex=0;host.scrollTo({left:0,behavior:'auto'});},true);
+ const observer=new MutationObserver(()=>decorate());
+ observer.observe(host,{childList:true});
+ decorate();
+})();
+</script>
 </body></html>
 
