@@ -1,0 +1,87 @@
+/* MY TRAINING — CLEAN REBUILD / CHOCOLATE & CHAMPAGNE */
+:root{
+ --bg:#100c09;--surface:#1d1712;--surface-2:#282018;--line:rgba(220,196,157,.18);
+ --champagne:#d8c39b;--gold:#b99a6b;--text:#f3ecdf;--muted:#b5a894;--green:#a9bd91;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth}
+body{
+ margin:0!important;padding:0 0 112px!important;color:var(--text)!important;
+ background:radial-gradient(ellipse at 50% -12%,rgba(139,101,61,.25),transparent 42%),linear-gradient(180deg,#17110d,#0e0b09 72%)!important;
+ font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+}
+.wrap{width:min(100%,760px)!important;margin:0 auto!important;isolation:isolate}
+.hero{padding:25px 20px 20px!important;text-align:center!important;border:0!important;background:transparent!important}
+.profile-avatar{width:76px!important;height:76px!important;margin:0 auto 12px!important;border:1px solid var(--champagne)!important;padding:3px!important;box-shadow:0 8px 24px #0008!important}
+.eyebrow{font-size:8px!important;letter-spacing:.3em!important;color:var(--gold)!important}
+.brand{font:500 clamp(29px,8vw,39px) Georgia,serif!important;letter-spacing:.14em!important;margin:7px 0 4px!important;color:var(--text)!important;text-shadow:none!important}
+.sub{font-size:11px!important;color:var(--muted)!important;letter-spacing:.02em}
+#mainHub{
+ position:fixed!important;z-index:50!important;left:50%!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;
+ transform:translateX(-50%)!important;width:min(calc(100% - 24px),520px)!important;
+ display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:6px!important;
+ padding:8px!important;border:1px solid rgba(220,196,157,.2)!important;border-radius:19px!important;
+ background:rgba(24,18,13,.94)!important;backdrop-filter:blur(18px)!important;box-shadow:0 12px 38px #0009!important
+}
+#mainHub .hub-choice{min-width:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:3px!important;
+ padding:7px 3px!important;border:0!important;border-radius:12px!important;background:transparent!important;box-shadow:none!important;color:var(--muted)!important}
+#mainHub .hub-choice[aria-current="page"],#mainHub .hub-choice.active{background:rgba(216,195,155,.12)!important;color:var(--champagne)!important}
+#mainHub .hub-icon{font-size:17px!important;line-height:1.1}
+#mainHub strong{font-size:8px!important;letter-spacing:.13em!important}
+#mainHub small{font-size:8px!important;color:var(--muted)!important}
+#hubSubnav{margin:0 14px 10px!important;padding:8px 0!important;color:var(--champagne)!important}
+.panel{margin:12px 12px 16px!important;padding:16px!important;border:1px solid var(--line)!important;border-radius:19px!important;
+ background:linear-gradient(145deg,rgba(43,33,25,.96),rgba(24,18,14,.98))!important;
+ box-shadow:0 12px 30px rgba(0,0,0,.24)!important;backdrop-filter:none!important}
+.toolbar{gap:10px!important}
+.toolbar b,.weight-kicker,.evolution-subtitle{font-size:9px!important;letter-spacing:.18em!important;color:var(--champagne)!important}
+.toolbar strong{font-size:15px!important;color:var(--text)!important}
+.progressline{height:4px!important;margin-top:10px!important;background:#41352a!important;border:0!important}
+.progressline span{background:linear-gradient(90deg,#9f8055,var(--champagne))!important;box-shadow:none!important;animation:none!important}
+.days{display:flex!important;gap:6px!important;margin-top:13px!important;overflow-x:auto!important;padding:2px 1px 5px!important;scrollbar-width:none!important}
+.days::-webkit-scrollbar{display:none}
+.daybtn{flex:0 0 auto!important;min-width:54px!important;min-height:43px!important;padding:9px 10px!important;border:1px solid var(--line)!important;border-radius:11px!important;
+ background:#211a14!important;color:var(--muted)!important;font-size:10px!important;letter-spacing:.08em!important;box-shadow:none!important}
+.daybtn:before{display:none!important}
+.daybtn small{display:none!important}
+.daybtn.active{background:var(--champagne)!important;color:#1b150f!important;border-color:var(--champagne)!important;box-shadow:0 4px 12px #0004!important}
+.sectionhead{font:500 27px Georgia,serif!important;color:var(--text)!important;margin:5px 0 6px!important}
+#dayLabel{font-size:8px!important;letter-spacing:.2em!important;color:var(--gold)!important}
+#dayFocus{font-size:12px!important;color:var(--muted)!important;line-height:1.5}
+#exerciseList{display:grid!important;gap:12px!important}
+#exerciseList .exercise{margin:0!important;padding:13px!important;border:1px solid var(--line)!important;border-radius:17px!important;
+ background:linear-gradient(145deg,#2b2119,#1b1510)!important;box-shadow:0 8px 20px #0003!important}
+#exerciseList .exercise-visual{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;
+ margin:0 0 12px!important;padding:0!important;border:0!important;border-radius:12px!important;background:transparent!important;min-height:0!important}
+#exerciseList .exercise-visual img{width:100%!important;height:auto!important;max-height:260px!important;aspect-ratio:16/10!important;object-fit:cover!important;
+ border:1px solid var(--line)!important;border-radius:12px!important;filter:none!important}
+#exerciseList .exercise-visual .visual-copy{display:none!important}
+#exerciseList .exrow{display:flex!important;align-items:center!important;gap:10px!important;padding:0 1px 2px!important}
+#exerciseList .exname{font-size:15px!important;font-weight:650!important;line-height:1.35!important;color:var(--text)!important}
+#exerciseList .meta{font-size:11px!important;color:var(--champagne)!important;line-height:1.5!important}
+#exerciseList .muscle{font-size:8px!important;letter-spacing:.16em!important;color:var(--muted)!important}
+#exerciseList .details{margin-top:10px!important;padding:12px!important;border:1px solid rgba(220,196,157,.12)!important;border-radius:12px!important;
+ background:#15100c!important;color:#d5c9b7!important;font-size:12px!important;line-height:1.6!important}
+#exerciseList .details b{color:var(--champagne)!important}
+#exerciseList .fields{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;margin-top:12px!important}
+#exerciseList .fields label{font-size:8px!important;letter-spacing:.12em!important;min-height:0!important;color:var(--muted)!important}
+#exerciseList .fields input,input,textarea{width:100%!important;min-width:0!important;border:1px solid var(--line)!important;border-radius:10px!important;background:#120e0b!important;color:var(--text)!important;padding:11px!important;font:inherit!important}
+#exerciseList .fields input{min-height:44px!important;font-size:14px!important}
+input:focus,textarea:focus{outline:none!important;border-color:var(--champagne)!important;box-shadow:0 0 0 2px rgba(216,195,155,.12)!important}
+button{border:1px solid var(--line)!important;border-radius:11px!important;background:#2a2119!important;color:var(--text)!important;box-shadow:none!important;font-size:11px!important}
+button.primary,#completeDay,.actions .primary{background:linear-gradient(135deg,#e1d1b2,#b99a6b)!important;color:#1b150f!important;border-color:#d8c39b!important}
+.actions{display:flex!important;gap:8px!important;flex-wrap:wrap!important;margin-top:12px!important}
+.actions button{flex:1 1 120px!important;min-height:43px!important}
+.note{min-height:72px!important}
+.weight-card{padding:16px!important;border:1px solid var(--line)!important;border-radius:16px!important;background:linear-gradient(145deg,#30251b,#1a1410)!important}
+.weight-main{color:var(--text)!important}
+.weight-main #currentWeight{font:500 42px Georgia,serif!important}
+.weight-unit,.weight-lb,.weight-date{color:var(--muted)!important}
+.evolution-subtitle{margin:20px 0 9px!important}
+.photo-grid{gap:8px!important}
+.photo-slot{border:1px dashed var(--line)!important;border-radius:12px!important;background:#211a14!important;color:var(--champagne)!important}
+#historyRecordsPanel .warning{border-color:var(--line)!important;background:#2a2119!important;color:#d6c7b1!important}
+.foot{padding:18px 12px 30px!important;color:#8e7d68!important;font-size:8px!important;letter-spacing:.22em!important}
+@media(min-width:600px){.hero{padding-top:32px!important}.panel{margin:16px auto!important;width:calc(100% - 32px)!important}.profile-avatar{width:84px!important;height:84px!important}}
+@media(max-width:380px){.panel{margin:10px 9px 13px!important;padding:13px!important}.brand{font-size:30px!important}#exerciseList .exercise{padding:10px!important}#exerciseList .exercise-visual img{max-height:220px!important}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
