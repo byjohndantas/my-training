@@ -2618,6 +2618,24 @@ body.workout-focus-active {
 #exerciseList .exercise-visual{border:1px solid rgba(221,199,163,.3);border-radius:17px;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.16)}
 #exerciseList .workout-focus-top .workout-back{border-radius:11px!important;border:1px solid rgba(222,199,160,.28)!important;background:linear-gradient(145deg,#3a2e23,#17110d)!important;color:#e5d2af!important;box-shadow:inset 0 1px rgba(255,255,255,.12),0 5px 13px #0008!important}
 @media(prefers-reduced-motion:reduce){#exerciseList .workout-focus-top .workout-start{animation:none!important}}
+
+/* LAST-CASCADE-FIX-DEC04: authoritative focus visual layout */
+#exerciseList.workout-focus-mode .exercise-visual{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ width:100%!important;min-width:0!important;gap:9px!important;
+ grid-template-columns:none!important;padding:8px!important;
+}
+#exerciseList.workout-focus-mode .exercise-visual img{
+ display:block!important;width:100%!important;max-width:100%!important;
+ height:clamp(190px,56vw,280px)!important;min-height:190px!important;
+ aspect-ratio:16/10!important;object-fit:cover!important;object-position:center 42%!important;
+}
+#exerciseList.workout-focus-mode .exercise-visual .visual-copy{
+ display:flex!important;flex-direction:column!important;width:100%!important;
+ padding:3px 5px 4px!important;font-size:10px!important;line-height:1.4!important;
+}
+#exerciseList.workout-focus-mode .exercise-visual .visual-copy strong{font-size:9px!important;margin:0 0 3px!important}
+#exerciseList.workout-focus-mode .exercise-visual .visual-copy span{font-size:11px!important;line-height:1.4!important}
 </style>
 
 
