@@ -1368,6 +1368,60 @@ body::before{
 }
 </style>
 
+<style id="workout-focus-visual-fix-dec04">
+/* Final override for the active workout-focus layout. Earlier focus-mode rules
+   forced the exercise image and its caption into a narrow two-column grid. */
+#exerciseList.workout-focus-mode .exercise-visual{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  gap:9px!important;
+  margin:0 0 10px!important;
+  padding:8px!important;
+  grid-template-columns:none!important;
+}
+#exerciseList.workout-focus-mode .exercise-visual img{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  height:clamp(190px,56vw,280px)!important;
+  min-height:0!important;
+  aspect-ratio:16/10!important;
+  object-fit:cover!important;
+  object-position:center 42%!important;
+}
+#exerciseList.workout-focus-mode .exercise-visual .visual-copy{
+  display:flex!important;
+  flex-direction:column!important;
+  width:100%!important;
+  padding:3px 5px 4px!important;
+  font-size:9px!important;
+  line-height:1.4!important;
+}
+#exerciseList.workout-focus-mode .exercise-visual .visual-copy strong{
+  font-size:9px!important;
+  margin:0 0 3px!important;
+}
+#exerciseList.workout-focus-mode .exercise-visual .visual-copy span{
+  font-size:11px!important;
+  line-height:1.4!important;
+}
+#exerciseList.workout-focus-mode .workout-focus-day{
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  line-height:1.2!important;
+}
+@media(max-width:380px){
+  #exerciseList.workout-focus-mode .exercise-visual img{
+    height:185px!important;
+  }
+}
+</style>
 </head><body><main class="wrap"><header class="hero"><img class="profile-avatar" src="./assets/569FEEA4-0FBF-4EDF-BADD-3FD5338B8540.jpeg" alt="Foto de perfil"><div class="eyebrow">PERSONAL TRAINING JOURNAL</div><div class="brand">MY TRAINING</div><div class="sub">Treino, consistência e evolução — um dia de cada vez.</div></header>
 <nav id="mainHub" aria-label="Menu principal">
  <button type="button" class="hub-choice" data-hub="training"><span class="hub-icon">✦</span><strong>TRAINING</strong><small>Treino do dia</small></button>
@@ -2567,57 +2621,4 @@ body.workout-focus-active {
 </style>
 
 
-<style id="workout-focus-visual-fix-dec04">
-/* Final override for the active workout-focus layout. Earlier focus-mode rules
-   forced the exercise image and its caption into a narrow two-column grid. */
-#exerciseList.workout-focus-mode .exercise-visual{
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:stretch!important;
-  justify-content:flex-start!important;
-  width:100%!important;
-  min-width:0!important;
-  min-height:0!important;
-  gap:9px!important;
-  margin:0 0 10px!important;
-  padding:8px!important;
-  grid-template-columns:none!important;
-}
-#exerciseList.workout-focus-mode .exercise-visual img{
-  display:block!important;
-  width:100%!important;
-  max-width:100%!important;
-  height:clamp(190px,56vw,280px)!important;
-  min-height:0!important;
-  aspect-ratio:16/10!important;
-  object-fit:cover!important;
-  object-position:center 42%!important;
-}
-#exerciseList.workout-focus-mode .exercise-visual .visual-copy{
-  display:flex!important;
-  flex-direction:column!important;
-  width:100%!important;
-  padding:3px 5px 4px!important;
-  font-size:9px!important;
-  line-height:1.4!important;
-}
-#exerciseList.workout-focus-mode .exercise-visual .visual-copy strong{
-  font-size:9px!important;
-  margin:0 0 3px!important;
-}
-#exerciseList.workout-focus-mode .exercise-visual .visual-copy span{
-  font-size:11px!important;
-  line-height:1.4!important;
-}
-#exerciseList.workout-focus-mode .workout-focus-day{
-  white-space:normal!important;
-  overflow:visible!important;
-  text-overflow:clip!important;
-  line-height:1.2!important;
-}
-@media(max-width:380px){
-  #exerciseList.workout-focus-mode .exercise-visual img{
-    height:185px!important;
-  }
-}
-</style>
+
