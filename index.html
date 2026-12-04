@@ -1554,8 +1554,8 @@ document.getElementById('notes').onchange=e=>{state.notes[WORKOUTS[selected].id]
    e.preventDefault();
    const card=complete.closest('.exercise'),key=complete.dataset.key,index=Number(complete.dataset.set),total=Number(complete.dataset.total);
    const log=state.logs[key]||{},set=log.sets?.[index]||{};
-   if(!set.reps || (card.querySelector('[data-field="weight"][data-set="'+index+'"]') && !set.weight)){
-    const status=card.querySelector('.set-entry-title');if(status)status.textContent='PREENCHA CARGA E REPETIÇÕES PARA CONTINUAR';return;
+   if(card.querySelector('[data-field="weight"][data-set="'+index+'"]') && !set.weight){
+    const status=card.querySelector('.set-entry-title');if(status)status.textContent='INFORME A CARGA PARA CONFIRMAR A SÉRIE';return;
    }
    
    state.logs[key]=log;save();stop();activeCard=card;remaining=duration(card);totalDuration=remaining;timerOf(card).classList.remove('finished');timerOf(card).classList.add('is-active');start(card);return;
