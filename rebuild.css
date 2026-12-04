@@ -85,3 +85,16 @@ button.primary,#completeDay,.actions .primary{background:linear-gradient(135deg,
 @media(min-width:600px){.hero{padding-top:32px!important}.panel{margin:16px auto!important;width:calc(100% - 32px)!important}.profile-avatar{width:84px!important;height:84px!important}}
 @media(max-width:380px){.panel{margin:10px 9px 13px!important;padding:13px!important}.brand{font-size:30px!important}#exerciseList .exercise{padding:10px!important}#exerciseList .exercise-visual img{max-height:220px!important}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* Final override for the active workout focus view */
+#exerciseList.workout-focus-mode .exercise-visual{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ width:100%!important;min-width:0!important;gap:0!important;margin:0 0 12px!important;
+ padding:0!important;border:0!important;background:transparent!important;
+}
+#exerciseList.workout-focus-mode .exercise-visual img{
+ display:block!important;width:100%!important;max-width:100%!important;height:auto!important;
+ max-height:260px!important;min-height:0!important;aspect-ratio:16/10!important;
+ object-fit:cover!important;object-position:center!important;border:1px solid var(--line)!important;border-radius:12px!important;
+}
+#exerciseList.workout-focus-mode .exercise-visual .visual-copy{display:none!important}
