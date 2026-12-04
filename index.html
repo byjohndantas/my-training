@@ -853,7 +853,72 @@ input:focus,textarea:focus{
 #radioDock{position:fixed;z-index:10000;left:0;right:0;bottom:0;min-height:calc(48px + env(safe-area-inset-bottom));padding:5px 16px calc(5px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:14px;background:rgba(13,10,8,.97);border-top:1px solid rgba(217,180,119,.22);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:#e9dcc8}#radioDock .radio-station-name{flex:1;min-width:0;font-size:12px;font-weight:650;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#d8c4a6}#radioDock button{width:34px;height:34px;min-width:34px;padding:0;border:0;border-radius:50%;background:transparent;color:#d8c4a6;font-size:18px;display:grid;place-items:center}#radioDock button:active{background:rgba(217,180,119,.16)}#radioDock .radio-toggle{width:38px;height:38px;border:1px solid rgba(217,180,119,.28);background:rgba(217,180,119,.08);font-size:16px}
 #radioDock button{color:#d8c9a8!important}#radioDock button svg{width:19px;height:19px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#radioDock .radio-toggle{color:#e9ddc8!important;background:rgba(216,201,168,.1);border:1px solid rgba(216,201,168,.28)}#radioDock .radio-skip{background:transparent;border:0;box-shadow:none}
 html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;overscroll-behavior-x:none}button,a,input,textarea,select,[role="button"]{touch-action:manipulation}
-</style><style>
+
+<style id="my-training-embossed-icon-controls-v2">
+/* Small embossed metal icon medallions: tactile, compact and readable on mobile */
+#exerciseList .workout-focus-top .workout-start,
+#exerciseList .workout-focus-bottom button,
+#exerciseList .set-entry .complete-set,
+#exerciseList .rest-actions button{
+  transition:transform .16s ease,filter .16s ease,box-shadow .16s ease!important;
+  -webkit-tap-highlight-color:transparent;
+}
+#exerciseList .workout-focus-top .workout-start{padding-left:42px!important;text-align:center!important}
+#exerciseList .workout-focus-top .workout-start:after{
+  content:"▶";position:absolute;left:12px;top:50%;transform:translateY(-50%);
+  width:22px;height:22px;display:grid;place-items:center;border-radius:50%;
+  font-size:9px;color:#f7e8cc;text-shadow:0 1px 2px #382515;
+  background:radial-gradient(circle at 34% 25%,#fff0d4 0%,#c5a574 24%,#6e5335 67%,#24190f 100%);
+  border:1px solid rgba(255,242,214,.82);
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.7),inset 0 -2px 3px rgba(25,14,6,.8),0 2px 5px #0009;
+}
+#exerciseList .workout-focus-bottom button{
+  background:linear-gradient(145deg,#46382a,#20170f 62%,#100c09)!important;
+  border:1px solid rgba(226,202,162,.5)!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.16),inset 0 -3px 5px #080604,0 5px 12px #0009!important;
+  color:#ead8b8!important;
+}
+#exerciseList .set-entry .complete-set{padding-right:48px!important}
+#exerciseList .set-entry .complete-set:after{
+  content:"✓";position:absolute;right:13px;top:50%;transform:translateY(-50%);
+  width:23px;height:23px;display:grid;place-items:center;border-radius:50%;
+  color:#f8ecd5;font-size:13px;font-weight:900;
+  background:radial-gradient(circle at 32% 22%,#fff0d4,#b8945d 34%,#5c4329 78%,#21160d);
+  border:1px solid rgba(255,244,220,.8);
+  box-shadow:inset 0 1px 2px #fff9,inset 0 -2px 3px #241607,0 2px 5px #0009;
+}
+#exerciseList .rest-actions button{
+  background:linear-gradient(145deg,#3b3025,#1b140e 65%,#100c09)!important;
+  border:1px solid rgba(222,198,157,.45)!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.15),inset 0 -2px 4px #080604,0 4px 10px #0008!important;
+  color:#e9d5b2!important;
+}
+#exerciseList .rest-actions .rest-play:after,#exerciseList .rest-actions .rest-pause:after{
+  display:inline-grid;place-items:center;margin-left:8px;width:20px;height:20px;border-radius:50%;
+  color:#f7e8cc;font-size:9px;vertical-align:middle;
+  background:radial-gradient(circle at 32% 22%,#fff0d4,#b8945d 35%,#5c4329 78%,#21160d);
+  border:1px solid rgba(255,244,220,.72);
+  box-shadow:inset 0 1px 2px #fff9,inset 0 -2px 3px #241607,0 2px 5px #0009;
+}
+#exerciseList .rest-actions .rest-play:after{content:"▶"}
+#exerciseList .rest-actions .rest-pause:after{content:"Ⅱ"}
+#exerciseList .workout-focus-top .workout-back{
+  box-shadow:inset 0 1px rgba(255,255,255,.15),inset 0 -2px 4px #080604,0 4px 10px #0008!important;
+}
+@media(hover:hover){
+ #exerciseList .workout-focus-top .workout-start:hover,#exerciseList .workout-focus-bottom button:hover,
+ #exerciseList .set-entry .complete-set:hover,#exerciseList .rest-actions button:hover{filter:brightness(1.12);transform:translateY(-1px)}
+}
+#exerciseList .workout-focus-top .workout-start:active,#exerciseList .workout-focus-bottom button:active,
+#exerciseList .set-entry .complete-set:active,#exerciseList .rest-actions button:active{
+ transform:translateY(2px) scale(.985)!important;filter:brightness(.94);
+ box-shadow:inset 0 2px 5px rgba(25,14,6,.55),0 1px 3px #0009!important;
+}
+@media(prefers-reduced-motion:reduce){
+ #exerciseList .workout-focus-top .workout-start,#exerciseList .workout-focus-bottom button,
+ #exerciseList .set-entry .complete-set,#exerciseList .rest-actions button{transition:none!important}
+}
+</style></style><style>
 .rest-timer{margin-top:13px;padding:13px;border:1px solid rgba(216,201,168,.28);border-radius:14px;background:radial-gradient(ellipse at 100% 0%,rgba(216,201,168,.10),transparent 55%),linear-gradient(145deg,#211a15,#120e0b)}
 .rest-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .rest-top span{font-size:9px;letter-spacing:.2em;color:#bdae98}
