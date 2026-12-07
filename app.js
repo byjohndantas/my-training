@@ -709,6 +709,7 @@ function openSheet(i){
   renderSheet();
   $('exerciseSheet').hidden = false;
   document.body.classList.add('sheet-open');
+  timer.syncIdle();
   $('exerciseSheet').scrollTop = 0;
 }
 function closeSheet(){
@@ -863,6 +864,9 @@ const timer = (() => {
     card.classList.toggle('running', !!interval);
     card.classList.toggle('finished', remaining === 0 && !!endAt && !interval);
     $('timerToggle').setAttribute('aria-label', interval ? 'Pausar' : 'Iniciar');
+    /* Só aparece dentro de um exercício, ou enquanto um descanso está em andamento/pausado */
+    const resting = !!interval || (!!endAt && remaining > 0);
+    document.body.classList.toggle('timer-visible', view === 'home' && (sheetIndex !== null || resting));
   }
   function stop(){ if (interval){ clearInterval(interval); interval = null; } }
   function tick(){
@@ -1042,6 +1046,7 @@ function go(v){
   if (v === 'progress') renderProgress();
   if (v === 'history') renderHistory();
   if (v === 'home') renderHome();
+  timer.syncIdle();
   window.scrollTo(0, 0);
 }
 document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { if (!$('exerciseSheet').hidden) closeSheet(); go(b.dataset.go); }));
