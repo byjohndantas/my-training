@@ -98,3 +98,55 @@ button.primary,#completeDay,.actions .primary{background:linear-gradient(135deg,
  object-fit:cover!important;object-position:center!important;border:1px solid var(--line)!important;border-radius:12px!important;
 }
 #exerciseList.workout-focus-mode .exercise-visual .visual-copy{display:none!important}
+
+/* MY TRAINING — DARK LUXURY UI LAYER
+   Interface-only. Existing exercise images, workout data and timer logic are preserved. */
+:root{--ui-ink:#100b08;--ui-panel:#211811;--ui-champagne:#dfc99f;--ui-cream:#f3eadb;--ui-stroke:rgba(223,201,159,.24)}
+html,body{background-color:var(--ui-ink)!important}
+body{background:radial-gradient(ellipse at 50% -8%,rgba(143,100,58,.28),transparent 42%),linear-gradient(180deg,#17100b,#100b08 58%,#0c0806)!important;color:var(--ui-cream)!important}
+.hero{position:relative!important;isolation:isolate!important;padding:34px 20px 27px!important;text-align:center!important;border-bottom:1px solid var(--ui-stroke)!important;background:linear-gradient(180deg,rgba(45,31,20,.55),rgba(16,11,8,.08))!important}
+.hero:after{content:"";position:absolute;z-index:-1;inset:0 12% auto;height:1px;background:linear-gradient(90deg,transparent,var(--ui-champagne),transparent);opacity:.48}
+.profile-avatar{width:82px!important;height:82px!important;margin:0 auto 15px!important;border:1px solid var(--ui-champagne)!important;padding:3px!important;background:linear-gradient(135deg,#f0dfbb,#8f6c43)!important;box-shadow:0 0 0 5px rgba(223,201,159,.07),0 12px 32px #0009!important}
+.eyebrow{font-size:8px!important;letter-spacing:.34em!important;color:#c8a979!important}
+.brand{font:500 clamp(33px,8.6vw,45px) Georgia,"Times New Roman",serif!important;letter-spacing:.16em!important;color:#f2e7d5!important;text-shadow:0 3px 24px rgba(0,0,0,.7)!important;margin:10px 0 7px!important}
+.sub{font-size:11px!important;letter-spacing:.045em!important;color:#c2ae94!important}
+#mainHub{background:linear-gradient(145deg,rgba(42,30,21,.97),rgba(17,12,9,.98))!important;border:1px solid rgba(223,201,159,.28)!important;box-shadow:0 16px 42px rgba(0,0,0,.58),inset 0 1px rgba(255,245,225,.07)!important;backdrop-filter:blur(20px)!important}
+#mainHub .hub-choice{position:relative!important;min-height:66px!important;gap:6px!important}
+#mainHub .hub-choice.active,#mainHub .hub-choice[aria-current="page"]{background:linear-gradient(145deg,rgba(223,201,159,.16),rgba(156,117,72,.08))!important;box-shadow:inset 0 0 0 1px rgba(223,201,159,.19)!important}
+#mainHub .hub-icon{display:block!important;width:25px!important;height:25px!important;font-size:0!important;line-height:0!important;border:1px solid rgba(223,201,159,.4)!important;border-radius:50%!important;background:rgba(223,201,159,.08)!important;position:relative!important}
+#mainHub .hub-icon:before{content:"";position:absolute;inset:5px;background:var(--ui-champagne);-webkit-mask:var(--hub-icon) center/contain no-repeat;mask:var(--hub-icon) center/contain no-repeat}
+#mainHub [data-hub="training"] .hub-icon{--hub-icon:url("./assets/ui-dumbbell.svg")}
+#mainHub [data-hub="progress"] .hub-icon{--hub-icon:url("./assets/ui-chart.svg")}
+#mainHub [data-hub="history"] .hub-icon{--hub-icon:url("./assets/ui-history.svg")}
+#mainHub strong{font-size:8px!important;letter-spacing:.16em!important;color:#e8ddcc!important}
+#mainHub small{font-size:8px!important;color:#a9957c!important}
+#hubSubnav{color:var(--ui-champagne)!important}
+.panel{border:1px solid var(--ui-stroke)!important;background:linear-gradient(145deg,rgba(48,35,24,.97),rgba(24,17,12,.985))!important;box-shadow:0 16px 38px rgba(0,0,0,.32),inset 0 1px rgba(255,245,225,.045)!important}
+.toolbar b,.weight-kicker,.evolution-subtitle{color:#d4bd94!important;letter-spacing:.2em!important}
+.toolbar strong{color:#f0e5d4!important}
+.progressline{height:5px!important;background:#49382a!important;border:1px solid rgba(223,201,159,.12)!important}
+.progressline span{background:linear-gradient(90deg,#9c7548,#e7d5b4 58%,#b28b5b)!important;box-shadow:0 0 13px rgba(223,201,159,.2)!important}
+.daybtn{border:1px solid rgba(223,201,159,.22)!important;background:linear-gradient(145deg,#302319,#1b130e)!important;color:#d9c9b1!important}
+.daybtn.active{background:linear-gradient(135deg,#e5d4b2,#b29365)!important;color:#21170f!important;border-color:#e8d8b9!important;box-shadow:0 6px 18px rgba(185,145,91,.22)!important}
+.sectionhead{color:#f1e7d9!important}#dayLabel{color:#c6a477!important}#dayFocus{color:#bdab95!important}
+#exerciseList .exercise{border:1px solid rgba(223,201,159,.19)!important;background:linear-gradient(145deg,rgba(51,37,25,.96),rgba(25,18,13,.99))!important;box-shadow:0 12px 28px rgba(0,0,0,.3),inset 0 1px rgba(255,245,225,.035)!important}
+#exerciseList .exname{color:#f3eadc!important}#exerciseList .meta,#exerciseList .details b{color:#dfc99f!important}
+#exerciseList .details,#exerciseList .set-entry{border:1px solid rgba(223,201,159,.14)!important;background:linear-gradient(145deg,#19120d,#110c09)!important;color:#d8c9b6!important}
+#exerciseList .fields input,input,textarea{border-color:rgba(223,201,159,.25)!important;background:#120d09!important;color:#f3eadb!important}
+button,.actions button{border-color:rgba(223,201,159,.25)!important;background:linear-gradient(145deg,#302319,#1b130e)!important;color:#eee3d2!important;box-shadow:inset 0 1px rgba(255,245,225,.04)!important}
+button.primary,#completeDay,.actions .primary,.complete-set{background:linear-gradient(135deg,#e3d1ae,#ad895a)!important;color:#21170f!important;border-color:#e3d1ae!important;box-shadow:0 6px 18px rgba(156,117,72,.2),inset 0 1px rgba(255,255,255,.3)!important}
+#exerciseList .rest-timer{border:1px solid rgba(223,201,159,.24)!important;background:radial-gradient(ellipse at 50% 0%,rgba(223,201,159,.1),transparent 65%),linear-gradient(145deg,#2c2118,#130e0a)!important;box-shadow:inset 0 1px rgba(255,245,225,.05),0 10px 25px #0005!important}
+#exerciseList .rest-clock{filter:drop-shadow(0 0 10px rgba(223,201,159,.14))}
+#exerciseList .rest-ring-track{stroke:rgba(223,201,159,.18)!important}#exerciseList .rest-ring-progress{stroke:#dfc99f!important}#exerciseList .rest-count{color:#f0dfbf!important}
+#exerciseList .rest-actions button{min-height:43px!important}
+#exerciseList .rest-actions .rest-play:after,#exerciseList .rest-actions .rest-pause:after{content:""!important;width:17px!important;height:17px!important;background:#f5e7cb!important;border:0!important;box-shadow:none!important}
+#exerciseList .rest-actions .rest-play:after{-webkit-mask:url("./assets/ui-play.svg") center/contain no-repeat!important;mask:url("./assets/ui-play.svg") center/contain no-repeat!important}
+#exerciseList .rest-actions .rest-pause:after{-webkit-mask:url("./assets/ui-pause.svg") center/contain no-repeat!important;mask:url("./assets/ui-pause.svg") center/contain no-repeat!important}
+#myRadioDock{border:1px solid rgba(223,201,159,.28)!important;background:linear-gradient(145deg,rgba(47,34,23,.97),rgba(16,11,8,.99))!important;box-shadow:0 14px 38px rgba(0,0,0,.5),inset 0 1px rgba(255,245,225,.06)!important;backdrop-filter:blur(18px)!important;border-radius:18px!important}
+#myRadioDock .mr-station{color:#e7d6b9!important;letter-spacing:.12em!important}
+#myRadioDock .mr-control{border:1px solid rgba(223,201,159,.28)!important;background:linear-gradient(145deg,#3a2b1d,#21170f)!important;color:#f0dfbf!important}
+#myRadioDock .mr-play{background:linear-gradient(135deg,#e3d1ae,#ad895a)!important;color:#21170f!important}
+#myRadioMenu{border:1px solid var(--ui-stroke)!important;background:linear-gradient(145deg,#302319,#130e0a)!important;color:var(--ui-cream)!important}
+#myRadioMenu .mr-heading{color:var(--ui-champagne)!important;letter-spacing:.2em!important}
+#hubCurrentLabel{font:500 18px Georgia,serif!important;color:#e9d8bb!important}
+@media(max-width:380px){.hero{padding:28px 16px 22px!important}.profile-avatar{width:72px!important;height:72px!important}.brand{letter-spacing:.12em!important}}
