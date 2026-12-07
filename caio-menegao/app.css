@@ -459,3 +459,35 @@ body.rest-open{overflow:hidden}
 .rest-focus:not(.running) .rf-p .i-pause{display:none}
 .rf-skip{margin-top:22px;font-size:14px;color:var(--muted);text-decoration:underline}
 #timerRing,.timer-text{cursor:pointer}
+
+/* ---------- treino de hoje (opção 3) ---------- */
+.today-intro{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding:calc(var(--safe-t) + 26px) 22px calc(var(--safe-b) + 30px);
+  background:radial-gradient(55% 45% at 50% 45%,rgba(220,140,60,.35),transparent 70%),var(--bg);transition:opacity .5s ease,transform .5s ease}
+.today-intro.hide{opacity:0;transform:scale(1.03);pointer-events:none}
+.ti-kick{font-size:11px;letter-spacing:.3em;color:var(--gold);font-weight:700}
+.ti-title{margin:8px 0 0;font:600 30px/1.15 var(--serif)}
+.ti-title em{font-style:normal;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ti-visual{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0}
+.ti-body{height:100%;max-height:420px;border-radius:20px;mask-image:radial-gradient(ellipse at center,#000 55%,transparent 78%);-webkit-mask-image:radial-gradient(ellipse at center,#000 55%,transparent 78%);animation:tiBody 1s ease-out}
+.ti-parts{display:flex;flex-direction:column;gap:10px}
+.ti-parts img{width:92px;height:112px;object-fit:cover;border-radius:14px;border:1px solid var(--line-strong);opacity:0;animation:splashUp .8s ease-out forwards}
+.ti-parts img:nth-child(2){animation-delay:.2s}
+.ti-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:10px}
+.ti-chips span{padding:7px 12px;border-radius:20px;border:1px solid var(--line-strong);font-size:12.5px;background:rgba(0,0,0,.35)}
+.ti-chips b{color:var(--gold)}
+.ti-go{width:100%;max-width:420px;margin-top:12px;padding:17px;border-radius:40px;background:var(--gold-grad);color:#25160a;font-weight:800;letter-spacing:.2em;font-size:15px;
+  animation:ctaGlow 1.6s 1s ease-in-out infinite}
+.ti-go b{display:inline-block;margin-left:6px;animation:ctaArrow 1.6s 1s ease-in-out infinite}
+@keyframes tiBody{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+/* músculos do treino de hoje: pulsam, brilham e giram de leve (efeito 3D) */
+.ti-visual{perspective:900px}
+.ti-parts img{animation:splashUp .8s ease-out forwards,tiPulse 2.4s 1s ease-in-out infinite;transform-origin:center}
+.ti-parts img:nth-child(2){animation-delay:.2s,2.2s}
+.ti-body{animation:tiBody 1s ease-out,tiBreathe 4.8s 1s ease-in-out infinite}
+@keyframes tiPulse{
+  0%,100%{transform:scale(1) rotateY(0deg);filter:brightness(1) saturate(1);box-shadow:0 0 0 rgba(232,140,60,0);border-color:var(--line-strong)}
+  50%{transform:scale(1.08) rotateY(-10deg);filter:brightness(1.3) saturate(1.35);box-shadow:0 0 26px rgba(240,150,60,.75),0 0 60px rgba(240,150,60,.35);border-color:var(--gold)}
+}
+@keyframes tiBreathe{0%,100%{transform:scale(1) rotateY(0deg);filter:drop-shadow(0 0 0 rgba(240,150,60,0))}50%{transform:scale(1.025) rotateY(4deg);filter:drop-shadow(0 0 24px rgba(240,150,60,.45))}}
+@media (prefers-reduced-motion:reduce){.ti-parts img,.ti-body{animation:none;opacity:1}}

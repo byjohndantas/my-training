@@ -61,7 +61,7 @@ const EN = {
  'Tocar rádio':'Play radio','Pausar rádio':'Pause radio','Toque para tentar de novo':'Tap to try again','Estação indisponível':'Station unavailable',
  'Marcar {x} como feito':'Mark {x} as done','Peitoral':'Chest','Ombros':'Shoulders','Bíceps':'Biceps','Tríceps':'Triceps','Abdômen':'Abs','Oblíquos':'Obliques',
  'Trapézio':'Traps','Costas':'Back','Glúteos':'Glutes','Quadríceps':'Quads','Posteriores':'Hamstrings','Panturrilhas':'Calves','Condicionamento':'Conditioning',
- 'Nenhum peso registrado ainda':'No weight logged yet','Qual peso você usou?':'What weight did you use?','Descanso':'Rest','Minimizar':'Minimize','Menos 15 segundos':'15 seconds less','Mais 15 segundos':'15 seconds more','Pular descanso':'Skip rest','Série {a} de {b} concluída':'Set {a} of {b} done','PRÓXIMA SÉRIE!':'NEXT SET!','DESCANSANDO':'RESTING','PAUSADO':'PAUSED','Continuar':'Resume','Registrar e iniciar descanso':'Log and start rest','Descansar sem registrar':'Rest without logging',
+ 'Nenhum peso registrado ainda':'No weight logged yet','Qual peso você usou?':'What weight did you use?','Deltoide posterior':'Rear delts','TREINO DE HOJE':'TODAY’S WORKOUT','Hoje é dia de':'Today is','COMEÇAR TREINO':'START WORKOUT','Descanso':'Rest','Minimizar':'Minimize','Menos 15 segundos':'15 seconds less','Mais 15 segundos':'15 seconds more','Pular descanso':'Skip rest','Série {a} de {b} concluída':'Set {a} of {b} done','PRÓXIMA SÉRIE!':'NEXT SET!','DESCANSANDO':'RESTING','PAUSADO':'PAUSED','Continuar':'Resume','Registrar e iniciar descanso':'Log and start rest','Descansar sem registrar':'Rest without logging',
  'BACKUP NA NUVEM':'CLOUD BACKUP','Seus treinos são salvos automaticamente. Guarde este código: ele traz tudo de volta se você trocar de celular.':'Your workouts are saved automatically. Keep this code: it brings everything back if you switch phones.',
  'Trocou de celular? Restaurar com um código':'New phone? Restore with a code','CÓDIGO DE RECUPERAÇÃO':'RECOVERY CODE','Restaurar':'Restore',
  'Digite o código de recuperação completo.':'Enter the full recovery code.','Código não encontrado. Confira e tente de novo.':'Code not found. Check it and try again.',
@@ -75,6 +75,7 @@ const tr = (s, vars) => { let out = (LANG === 'en' && EN[s] !== undefined) ? EN[
 
 const MUSCLE_GROUPS = [
   {id:'chest',name:'Peitoral',file:'chest.jpg',terms:['peito','peitoral','chest']},
+  {id:'reardelts',name:'Deltoide posterior',file:'deltoid-rear.jpg',terms:['deltoide posterior','rear delt']},
   {id:'shoulders',name:'Ombros',file:'deltoid-front.jpg',terms:['ombro','deltoide','shoulder','delt']},
   {id:'biceps',name:'Bíceps',file:'biceps.jpg',terms:['biceps']},
   {id:'triceps',name:'Tríceps',file:'triceps.jpg',terms:['triceps']},
@@ -1075,6 +1076,62 @@ function toast(msg){
 })();
 
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(() => {});
+
+/* ================================================================
+   TREINO DE HOJE (opção 3, Músculos) — aparece depois do BORA TREINAR
+   Mostra o corpo, os músculos trabalhados e os números do treino do dia.
+   ================================================================ */
+const todayIntro = (() => {
+  const BACK = ['lats','reardelts','traps','glutes','hams','calves'];
+  const el = document.createElement('section');
+  el.id = 'todayIntro'; el.className = 'today-intro';
+  document.body.appendChild(el);
+  function render(){
+    const day = WORKOUTS[selected]; if (!day) { el.remove(); return; }
+    const ex = day.exercises;
+    const sets = ex.reduce((n, e) => n + (parseInt(e.sets,10) || 0), 0);
+    const mins = Math.max(5, Math.round(ex.reduce((n, e) => n + (parseInt(e.sets,10) || 1) * ((parseInt(e.rest,10) || 0) + 40), 0) / 300) * 5);
+    const byMuscle = {}, byGroup = {};
+    ex.forEach(e => {
+      const n = parseInt(e.sets,10) || 1;
+      byMuscle[e.muscle] = (byMuscle[e.muscle] || 0) + n;
+      const m = norm(e.muscle), g = MUSCLE_GROUPS.find(g => g.terms.some(t => m.includes(t)));
+      if (g && g.id !== 'cardio') byGroup[g.id] = (byGroup[g.id] || 0) + n;
+    });
+    const muscles = Object.entries(byMuscle).sort((a,b) => b[1]-a[1]).slice(0,3).map(x => x[0]);
+    const groups = Object.entries(byGroup).sort((a,b) => b[1]-a[1]).slice(0,2).map(x => MUSCLE_GROUPS.find(g => g.id === x[0]));
+    const body = groups.length && BACK.includes(groups[0].id) ? 'body-back.jpg' : 'body-front.jpg';
+    el.innerHTML = `
+      <div class="ti-kick">${tr('TREINO DE HOJE')}</div>
+      <h1 class="ti-title">${tr('Hoje é dia de')} <em>${esc(day.name)}</em></h1>
+      <div class="ti-visual">
+        <img class="ti-body" src="${ASSETS}${body}" alt="">
+        <div class="ti-parts">${groups.map(g => `<img src="${ASSETS}${g.file}" alt="${esc(tr(g.name))}">`).join('')}</div>
+      </div>
+      <div class="ti-chips">${muscles.map(m => `<span>🔥 ${esc(m)}</span>`).join('')}</div>
+      <div class="ti-chips">
+        <span><b>${ex.length}</b> ${tr('exercícios')}</span><span><b>${sets}</b> ${tr('séries')}</span><span>≈ <b>${mins}</b> min</span>
+      </div>
+      <button type="button" class="ti-go" id="tiGo">${tr('COMEÇAR TREINO')} <b>→</b></button>`;
+    $('tiGo').addEventListener('click', hide);
+  }
+  function hide(){ el.classList.add('hide'); setTimeout(() => el.remove(), 600); }
+  render();
+  return {render, hide};
+})();
+
+/* O app sempre abre no treino do dia. Se ficou aberto de um dia para o
+   outro, volta sozinho para o dia de hoje quando a pessoa retorna. */
+(() => {
+  let openedOn = todayKey();
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible' || todayKey() === openedOn) return;
+    openedOn = todayKey();
+    selected = Math.min((new Date().getDay()+6)%7, 5);
+    if (!$('exerciseSheet').hidden) closeSheet();
+    timer.reset(); go('home');
+  });
+})();
 
 /* Tela de boas-vindas: um toque em qualquer lugar abre o treino */
 (() => {
