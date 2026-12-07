@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -14,13 +14,13 @@
 </head>
 <body data-view="home">
 
-<div id="splash" role="button" tabindex="0" aria-label="Start workout">
+<div id="splash" role="button" tabindex="0" aria-label="Começar o treino">
   <div class="splash-inner">
     <h1>MY TRAINING</h1>
     <p>YOUR FITNESS JOURNEY</p>
     <div class="splash-photo"><img src="./caio-menegao-profile.jpg" alt=""></div>
-    <div class="splash-hi">Welcome back, <span>Caio</span></div>
-    <span class="splash-cta">LET’S TRAIN <b>→</b></span>
+    <div class="splash-hi">Bem-vindo de volta, <span>Caio</span></div>
+    <span class="splash-cta">BORA TREINAR <b>→</b></span>
   </div>
 </div>
 
@@ -30,7 +30,7 @@
     <h1>MY TRAINING</h1>
     <p>YOUR FITNESS JOURNEY</p>
   </div>
-  <button type="button" class="avatar" data-go="progress" aria-label="My profile and progress">
+  <button type="button" class="avatar" data-go="progress" aria-label="Meu perfil e evolução">
     <img src="./caio-menegao-profile.jpg" alt="">
   </button>
 </header>
@@ -38,7 +38,7 @@
 <main>
   <!-- HOME -->
   <section class="view" id="view-home">
-    <nav class="days" id="days" aria-label="Training days"></nav>
+    <nav class="days" id="days" aria-label="Dias de treino"></nav>
 
     <article class="hero">
       <div class="hero-text">
@@ -64,57 +64,57 @@
     <div id="exerciseList" class="exercise-list"></div>
 
     <section class="card">
-      <label class="label" for="notes">WORKOUT NOTES</label>
-      <textarea id="notes" placeholder="Energy, notes, progress..."></textarea>
+      <label class="label" for="notes">ANOTAÇÕES DO TREINO</label>
+      <textarea id="notes" placeholder="Energia, observações, evolução..."></textarea>
       <div class="btn-row">
-        <button type="button" class="btn primary" id="completeDay">Mark day as complete</button>
-        <button type="button" class="btn" id="resetDay">Clear day’s marks</button>
+        <button type="button" class="btn primary" id="completeDay">Marcar dia como concluído</button>
+        <button type="button" class="btn" id="resetDay">Limpar marcações do dia</button>
       </div>
     </section>
   </section>
 
   <!-- PROGRESS -->
   <section class="view" id="view-progress" hidden>
-    <div class="page-head"><span class="label gold">MY PROGRESS</span><h2>My progress</h2></div>
+    <div class="page-head"><span class="label gold">MY PROGRESS</span><h2>Minha evolução</h2></div>
 
     <section class="card weight-card">
-      <span class="label">CURRENT WEIGHT</span>
+      <span class="label">PESO ATUAL</span>
       <div class="weight-main"><strong id="currentWeight">70</strong><span>kg</span><em id="currentHeight"></em></div>
       <p class="muted" id="weightMeta"></p>
     </section>
 
     <section class="card">
-      <span class="label">UPDATE WEIGHT</span>
+      <span class="label">ATUALIZAR PESO</span>
       <div class="fields">
-        <label>WEIGHT (KG)<input id="weightInput" type="number" min="1" max="400" step="0.1" inputmode="decimal"></label>
-        <label>DATE<input id="weightDateInput" type="date"></label>
+        <label>PESO (KG)<input id="weightInput" type="number" min="1" max="400" step="0.1" inputmode="decimal"></label>
+        <label>DATA<input id="weightDateInput" type="date"></label>
       </div>
-      <button type="button" class="btn primary full" id="saveWeight">Save weight</button>
-      <span class="label spaced">HEIGHT</span>
+      <button type="button" class="btn primary full" id="saveWeight">Salvar peso</button>
+      <span class="label spaced">ALTURA</span>
       <div class="fields one">
-        <label>HEIGHT (CM)<input id="heightInput" type="number" min="80" max="250" step="0.5" inputmode="decimal" placeholder="e.g. 175"></label>
-        <button type="button" class="btn" id="saveHeight">Save height</button>
+        <label>ALTURA (CM)<input id="heightInput" type="number" min="80" max="250" step="0.5" inputmode="decimal" placeholder="Ex.: 175"></label>
+        <button type="button" class="btn" id="saveHeight">Salvar altura</button>
       </div>
     </section>
 
     <section class="card">
-      <span class="label">WEIGHT HISTORY</span>
+      <span class="label">HISTÓRICO DE PESO</span>
       <div id="weightHistory" class="list-rows"></div>
     </section>
 
     <section class="card">
-      <span class="label">PROGRESS PHOTOS</span>
-      <p class="muted">Front, side and back. Photos are saved on this device.</p>
+      <span class="label">FOTOS DE EVOLUÇÃO</span>
+      <p class="muted">Frente, lado e costas. As fotos ficam salvas neste aparelho.</p>
       <div class="photo-grid">
-        <label class="photo-slot"><span>+</span>FRONT<input type="file" accept="image/*" data-photo="Frente"></label>
-        <label class="photo-slot"><span>+</span>SIDE<input type="file" accept="image/*" data-photo="Lado"></label>
-        <label class="photo-slot"><span>+</span>BACK<input type="file" accept="image/*" data-photo="Costas"></label>
+        <label class="photo-slot"><span>+</span>FRENTE<input type="file" accept="image/*" data-photo="Frente"></label>
+        <label class="photo-slot"><span>+</span>LADO<input type="file" accept="image/*" data-photo="Lado"></label>
+        <label class="photo-slot"><span>+</span>COSTAS<input type="file" accept="image/*" data-photo="Costas"></label>
       </div>
       <div id="photoHistory" class="photo-history"></div>
     </section>
 
     <section class="card">
-      <span class="label">MUSCLE MAP · WEEKLY PLAN</span>
+      <span class="label">MAPA MUSCULAR · TREINO SEMANAL</span>
       <div id="muscleChips" class="muscle-chips"></div>
       <div id="muscleDetail" class="muscle-detail" aria-live="polite"></div>
     </section>
@@ -122,32 +122,32 @@
 
   <!-- HISTORY -->
   <section class="view" id="view-history" hidden>
-    <div class="page-head"><span class="label gold">HISTORY</span><h2>Your history</h2></div>
+    <div class="page-head"><span class="label gold">HISTORY</span><h2>Seu histórico</h2></div>
     <div id="historyDashboard"></div>
     <section class="card cloud-card" id="cloudCard">
-      <div class="row-between"><span class="label">CLOUD BACKUP</span><span class="cloud-dot" aria-hidden="true"></span></div>
+      <div class="row-between"><span class="label">BACKUP NA NUVEM</span><span class="cloud-dot" aria-hidden="true"></span></div>
       <p class="cloud-status" id="cloudStatus" aria-live="polite"></p>
       <div id="cloudSetup">
-        <p class="muted">Saves your workouts automatically to a <b>private</b> repository on your GitHub. Set it up once and you’re done.</p>
-        <label class="field">REPOSITORY<input id="cloudRepo" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="user/my-training-data"></label>
-        <label class="field">ACCESS KEY<input id="cloudToken" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="github_pat_..."></label>
-        <button type="button" class="btn primary full" id="cloudConnect">Turn on automatic backup</button>
+        <p class="muted">Salva seus treinos automaticamente num repositório <b>privado</b> do seu GitHub. Configure uma vez e pronto.</p>
+        <label class="field">REPOSITÓRIO<input id="cloudRepo" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="usuario/my-training-dados"></label>
+        <label class="field">CHAVE DE ACESSO<input id="cloudToken" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="github_pat_..."></label>
+        <button type="button" class="btn primary full" id="cloudConnect">Ativar backup automático</button>
       </div>
       <div id="cloudConnected" hidden>
-        <p class="muted">Saving to <b id="cloudRepoName"></b> every time you log something.</p>
+        <p class="muted">Salvando em <b id="cloudRepoName"></b> sempre que você registra algo.</p>
         <div class="btn-row">
-          <button type="button" class="btn" id="cloudNow">Save now</button>
-          <button type="button" class="btn" id="cloudRestore">Restore from cloud</button>
+          <button type="button" class="btn" id="cloudNow">Salvar agora</button>
+          <button type="button" class="btn" id="cloudRestore">Restaurar da nuvem</button>
         </div>
-        <button type="button" class="link-btn" id="cloudOff">Turn off on this iPhone</button>
+        <button type="button" class="link-btn" id="cloudOff">Desligar neste iPhone</button>
       </div>
     </section>
     <section class="card">
       <span class="label">BACKUP</span>
-      <p class="muted">Your records are saved on this device. Clearing Safari data or switching iPhones can erase them, so export a backup now and then.</p>
+      <p class="muted">Seus registros ficam salvos neste aparelho. Limpar os dados do Safari ou trocar de iPhone pode apagá-los, então exporte um backup de vez em quando.</p>
       <div class="btn-row">
-        <button type="button" class="btn" id="exportBtn">Export backup</button>
-        <button type="button" class="btn" id="importBtn">Import backup</button>
+        <button type="button" class="btn" id="exportBtn">Exportar backup</button>
+        <button type="button" class="btn" id="importBtn">Importar backup</button>
       </div>
       <input id="importFile" type="file" accept="application/json" hidden>
     </section>
@@ -157,13 +157,13 @@
 <!-- EXERCISE SCREEN -->
 <section id="exerciseSheet" class="sheet" hidden aria-modal="true" role="dialog" aria-labelledby="sheetName">
   <div class="sheet-bar">
-    <button type="button" class="icon-btn" id="sheetClose" aria-label="Close">
+    <button type="button" class="icon-btn" id="sheetClose" aria-label="Fechar">
       <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
     <span id="sheetCount" class="label"></span>
     <span class="sheet-nav">
-      <button type="button" class="icon-btn" id="sheetPrev" aria-label="Previous exercise"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <button type="button" class="icon-btn" id="sheetNext" aria-label="Next exercise"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button type="button" class="icon-btn" id="sheetPrev" aria-label="Exercício anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="icon-btn" id="sheetNext" aria-label="Próximo exercício"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     </span>
   </div>
   <div class="sheet-body" id="sheetBody"></div>
@@ -178,10 +178,10 @@
       <span id="timerSub">Set 1 of 4</span>
     </div>
     <div class="timer-ring" id="timerRing"><span id="timerTime">01:30</span></div>
-    <button type="button" class="round ghost" id="timerReset" aria-label="Reset timer">
+    <button type="button" class="round ghost" id="timerReset" aria-label="Reiniciar cronômetro">
       <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg>
     </button>
-    <button type="button" class="round solid" id="timerToggle" aria-label="Start rest">
+    <button type="button" class="round solid" id="timerToggle" aria-label="Iniciar descanso">
       <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg>
       <svg class="i-pause" viewBox="0 0 24 24"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg>
     </button>
@@ -191,20 +191,20 @@
     <div class="radio-art" aria-hidden="true">
       <svg viewBox="0 0 48 48"><circle cx="24" cy="30" r="9" fill="#ffcf7a" opacity=".95"/><path d="M0 36h48v12H0z" fill="#3a1a0a"/><path d="M27 40c0-9 1-17 5-24M32 16c-5-2-9 0-11 3M32 16c3-4 8-4 11-2M32 16c-1-4 1-7 4-9M32 16c4 0 7 2 8 6M32 16c-4 1-6 4-6 8" fill="none" stroke="#2a1206" stroke-width="2" stroke-linecap="round"/></svg>
     </div>
-    <button type="button" class="radio-text" id="radioStation" aria-label="Choose station">
+    <button type="button" class="radio-text" id="radioStation" aria-label="Escolher estação">
       <strong>MY RADIO</strong>
       <span id="radioName">K-POP Workout</span>
     </button>
-    <button type="button" class="plain" id="radioPrev" aria-label="Previous station"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 5L9 12l10 7z"/></svg></button>
-    <button type="button" class="round outline" id="radioPlay" aria-label="Play radio">
+    <button type="button" class="plain" id="radioPrev" aria-label="Estação anterior"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 5L9 12l10 7z"/></svg></button>
+    <button type="button" class="round outline" id="radioPlay" aria-label="Tocar rádio">
       <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg>
       <svg class="i-pause" viewBox="0 0 24 24"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg>
     </button>
-    <button type="button" class="plain" id="radioNext" aria-label="Next station"><svg viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7-10 7z"/></svg></button>
-    <button type="button" class="plain" id="radioMenuBtn" aria-label="Station list"><svg viewBox="0 0 24 24" class="stroke"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg></button>
+    <button type="button" class="plain" id="radioNext" aria-label="Próxima estação"><svg viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7-10 7z"/></svg></button>
+    <button type="button" class="plain" id="radioMenuBtn" aria-label="Lista de estações"><svg viewBox="0 0 24 24" class="stroke"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg></button>
   </section>
 
-  <nav class="tabbar" aria-label="Main menu">
+  <nav class="tabbar" aria-label="Menu principal">
     <button type="button" data-go="home" class="active"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5.5v-5.5h-5V20H4z"/></svg>Home</button>
     <button type="button" data-go="progress"><svg viewBox="0 0 24 24" class="stroke"><path d="M6 20v-6M12 20V6M18 20v-10"/></svg>Progress</button>
     <button type="button" data-go="history"><svg viewBox="0 0 24 24" class="stroke"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6L3.5 8.5"/><path d="M3.5 3.5v5h5M12 8v4.5l3 2"/></svg>History</button>
@@ -212,13 +212,13 @@
 </div>
 
 <div id="radioMenu" class="popover" hidden>
-  <span class="label">MY RADIO · STATIONS</span>
+  <span class="label">MY RADIO · ESTAÇÕES</span>
   <div id="radioStations" class="stations"></div>
   <label class="label volume">VOLUME <input id="radioVolume" type="range" min="0" max="1" step=".05" value=".75"></label>
 </div>
 <audio id="radioAudio" preload="none" playsinline></audio>
 
 <script src="./config.js?v=1"></script>
-<script src="./app.js?v=10"></script>
+<script src="./app.js?v=12"></script>
 </body>
 </html>

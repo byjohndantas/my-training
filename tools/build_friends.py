@@ -17,10 +17,11 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 FRIENDS = {
     "john-nail": {
         "name": "John Nail", "firstName": "John", "photo": "./john-nail-profile.png", "codePrefix": "NAIL",
-        "storageKey": "jd_my_training_john_nail_v1",
+        "storageKey": "jd_my_training_john_nail_v1", "lang": "en",
     },
     "caio-menegao": {
         "name": "Caio Menegão", "firstName": "Caio", "photo": "./caio-menegao-profile.jpg", "codePrefix": "CAIO",
+        "lang": "pt",  # Caio é brasileiro: app em português, com o mesmo plano do John
         "storageKey": "jd_my_training_caio_menegao_v1",
     },
 }
@@ -112,11 +113,18 @@ def read_existing_plan(folder):
     return workouts, images
 
 
+def root_plan():
+    txt = (ROOT / "config.js").read_text(encoding="utf-8")
+    data = json.loads(txt[txt.index("{"):txt.rindex("}") + 1])
+    return data["workouts"], data["images"]
+
+
 def build(slug, f):
     folder = ROOT / slug
-    workouts, images = read_existing_plan(folder)
+    lang = f.get("lang", "en")
+    workouts, images = root_plan() if lang == "pt" else read_existing_plan(folder)
     cfg = {
-        "lang": "en", "slug": slug, "name": f["name"], "firstName": f["firstName"], "codePrefix": f["codePrefix"],
+        "lang": lang, "slug": slug, "name": f["name"], "firstName": f["firstName"], "codePrefix": f["codePrefix"],
         "firebase": FIREBASE,
         "storageKey": f["storageKey"], "cloudKey": f["storageKey"] + "_cloud",
         "backupFile": f"backup-{slug}.json", "backupName": f"my-training-{slug}-backup",
@@ -128,9 +136,12 @@ def build(slug, f):
         f"window.APP_CONFIG = {json.dumps(cfg, ensure_ascii=False, indent=1)};\n", encoding="utf-8")
 
     html = (ROOT / "index.html").read_text(encoding="utf-8")
-    for pt, en in HTML_EN:
-        assert pt in html, f"Texto não encontrado no index.html: {pt}"
-        html = html.replace(pt, en.replace("{first}", f["firstName"]))
+    if lang == "en":
+        for pt, en in HTML_EN:
+            assert pt in html, f"Texto não encontrado no index.html: {pt}"
+            html = html.replace(pt, en.replace("{first}", f["firstName"]))
+    else:
+        html = html.replace("Bem-vindo de volta, <span>John</span>", f"Bem-vindo de volta, <span>{f['firstName']}</span>")
     html = html.replace(ROOT_PHOTO, f["photo"])
     html = html.replace("<title>John Dantas — My Training</title>", f"<title>{f['name']} — My Training</title>")
     html = html.replace('href="./assets/', 'href="../assets/')
@@ -143,7 +154,7 @@ def build(slug, f):
     (folder / "sw.js").write_text(SW.format(name=f["name"]), encoding="utf-8")
     (folder / "manifest.webmanifest").write_text(json.dumps({
         "name": f"{f['name']} — My Training", "short_name": "My Training", "start_url": "./", "scope": "./",
-        "display": "standalone", "background_color": "#0c0907", "theme_color": "#0c0907", "lang": "en",
+        "display": "standalone", "background_color": "#0c0907", "theme_color": "#0c0907", "lang": "pt-BR" if lang == "pt" else "en",
         "icons": [{"src": f["photo"], "sizes": "512x512"}],
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     old_progress = folder / "progress.js"
