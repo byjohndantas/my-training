@@ -551,7 +551,7 @@ function normalizeState(){
 normalizeState();
 
 function persist(){
-  try { localStorage.setItem(KEY, JSON.stringify(state)); return true; }
+  try { localStorage.setItem(KEY, JSON.stringify(state)); window.cloudSchedule && window.cloudSchedule(); return true; }
   catch(e){ alert('Não foi possível salvar. O armazenamento do aparelho pode estar cheio.'); return false; }
 }
 
@@ -1036,6 +1036,130 @@ $('importFile').addEventListener('change', async e => {
 });
 
 /* ================================================================
+   BACKUP NA NUVEM (repositório privado no GitHub)
+   A chave fica só neste aparelho, separada dos dados do treino.
+   ================================================================ */
+const cloud = (() => {
+  const CFG_KEY = 'jd_my_training_cloud';
+  const FILE = 'backup.json';
+  let cfg; try { cfg = JSON.parse(localStorage.getItem(CFG_KEY) || '{}'); } catch(e){ cfg = {}; }
+  let sha = null, timer = null, busy = false, again = false, lastSent = null;
+  const saveCfg = () => { try { localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); } catch(e){} };
+  const on = () => !!(cfg.repo && cfg.token && cfg.ready);
+  const api = (path, opts = {}) => fetch('https://api.github.com/repos/' + cfg.repo + '/contents/' + path, {
+    ...opts, cache: 'no-store',
+    headers: {'Authorization': 'Bearer ' + cfg.token, 'Accept': opts.raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(opts.body ? {'Content-Type':'application/json'} : {})}
+  });
+  const b64 = str => { const bytes = new TextEncoder().encode(str); let bin = ''; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(bin); };
+  const fmtTime = t => t ? new Date(t).toLocaleString('pt-BR', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'}) : '—';
+
+  function status(msg, kind){
+    const el = $('cloudStatus'); if (!el) return;
+    el.textContent = msg; el.dataset.kind = kind || '';
+  }
+  function drawCard(){
+    const connected = on();
+    $('cloudSetup').hidden = connected;
+    $('cloudConnected').hidden = !connected;
+    $('cloudRepoName').textContent = cfg.repo || '';
+    if (connected) status(cfg.lastSync ? 'Último backup: ' + fmtTime(cfg.lastSync) : 'Conectado. O primeiro backup sai já já.', 'ok');
+    else status(cfg.repo ? 'Desconectado' : 'Ainda não configurado', '');
+    $('cloudRepo').value = cfg.repo || 'byjohndantas/my-training-dados';
+  }
+
+  async function fetchRemote(){
+    const meta = await api(FILE);
+    if (meta.status === 404) return null;
+    if (meta.status === 401 || meta.status === 403) throw new Error('auth');
+    if (!meta.ok) throw new Error('http ' + meta.status);
+    const info = await meta.json(); sha = info.sha;
+    const raw = await api(FILE, {raw: true});
+    if (!raw.ok) throw new Error('http ' + raw.status);
+    return {data: JSON.parse(await raw.text()), sha: info.sha};
+  }
+
+  async function upload(){
+    if (!on()) return;
+    if (busy){ again = true; return; }
+    const body = JSON.stringify(state);
+    if (body === lastSent) return;
+    busy = true; status('Salvando na nuvem…', 'busy');
+    try {
+      for (let attempt = 0; attempt < 2; attempt++){
+        if (!sha){ const m = await api(FILE); if (m.ok) sha = (await m.json()).sha; else if (m.status === 401 || m.status === 403) throw new Error('auth'); }
+        const now = new Date();
+        const r = await api(FILE, {method:'PUT', body: JSON.stringify({message: 'Backup ' + now.toLocaleString('pt-BR'), content: b64(JSON.stringify(state, null, 1)), ...(sha ? {sha} : {})})});
+        if (r.ok){ sha = (await r.json()).content.sha; lastSent = body; cfg.lastSync = Date.now(); saveCfg(); status('Último backup: ' + fmtTime(cfg.lastSync), 'ok'); break; }
+        if (r.status === 401 || r.status === 403) throw new Error('auth');
+        if ((r.status === 409 || r.status === 422) && attempt === 0){ sha = null; continue; }
+        throw new Error('http ' + r.status);
+      }
+    } catch(e){
+      status(e.message === 'auth' ? 'A chave do GitHub não funcionou. Confira a configuração.' : (navigator.onLine === false ? 'Sem internet. O backup sai quando a conexão voltar.' : 'Não foi possível salvar agora. Vou tentar de novo.'), 'err');
+      clearTimeout(timer); timer = setTimeout(upload, 60000);
+    }
+    busy = false;
+    if (again){ again = false; schedule(); }
+  }
+  function schedule(){ if (!on()) return; clearTimeout(timer); timer = setTimeout(upload, 3000); }
+
+  async function connect(){
+    const repo = $('cloudRepo').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\.git$/,'').replace(/\/$/,'');
+    const token = $('cloudToken').value.trim();
+    if (!/^[\w.-]+\/[\w.-]+$/.test(repo)){ status('Escreva o repositório assim: usuario/nome-do-repositorio', 'err'); return; }
+    if (!token){ status('Cole a chave de acesso do GitHub.', 'err'); return; }
+    cfg = {repo, token, ready:false}; sha = null; lastSent = null;
+    status('Conectando…', 'busy');
+    try {
+      const check = await fetch('https://api.github.com/repos/' + repo, {headers:{'Authorization':'Bearer ' + token, 'Accept':'application/vnd.github+json'}});
+      if (check.status === 401) throw new Error('auth');
+      if (check.status === 404) throw new Error('notfound');
+      if (!check.ok) throw new Error('http ' + check.status);
+      const info = await check.json();
+      if (!info.private && !confirm('Atenção: esse repositório é PÚBLICO, qualquer pessoa veria seus dados. Continuar mesmo assim?')){ cfg = {}; status('Use um repositório privado.', 'err'); return; }
+      const remote = await fetchRemote();
+      if (remote && remote.data && remote.data.logs && confirm('Encontrei um backup na nuvem. Quer trazer esses dados para este iPhone?\n\nOK = usar o backup da nuvem\nCancelar = manter os dados deste iPhone')){
+        state = remote.data; normalizeState(); localStorage.setItem(KEY, JSON.stringify(state)); lastSent = JSON.stringify(state);
+      }
+      cfg.ready = true; saveCfg(); $('cloudToken').value = '';
+      drawCard(); renderAll(); upload();
+      toast('Backup na nuvem ativado');
+    } catch(e){
+      cfg = {}; saveCfg();
+      status(e.message === 'auth' ? 'Chave inválida. Gere uma nova no GitHub e cole de novo.' : e.message === 'notfound' ? 'Repositório não encontrado, ou a chave não tem acesso a ele.' : 'Não consegui conectar. Confira a internet e tente de novo.', 'err');
+    }
+  }
+
+  async function restore(){
+    if (!on()) return;
+    status('Buscando backup…', 'busy');
+    try {
+      const remote = await fetchRemote();
+      if (!remote){ status('Ainda não há backup na nuvem.', 'err'); return; }
+      if (!confirm('Substituir os dados deste iPhone pelo backup da nuvem?')){ drawCard(); return; }
+      state = remote.data; normalizeState(); localStorage.setItem(KEY, JSON.stringify(state)); lastSent = JSON.stringify(state);
+      renderAll(); drawCard(); toast('Dados restaurados da nuvem');
+    } catch(e){ status(e.message === 'auth' ? 'A chave do GitHub não funcionou.' : 'Não consegui buscar o backup agora.', 'err'); }
+  }
+
+  function disconnect(){
+    if (!confirm('Desligar o backup automático neste iPhone? Os backups que já estão no GitHub continuam lá.')) return;
+    cfg = {repo: cfg.repo}; saveCfg(); drawCard();
+  }
+
+  $('cloudConnect').addEventListener('click', connect);
+  $('cloudNow').addEventListener('click', () => { lastSent = null; upload(); });
+  $('cloudRestore').addEventListener('click', restore);
+  $('cloudOff').addEventListener('click', disconnect);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && timer){ clearTimeout(timer); upload(); } });
+  window.addEventListener('online', () => schedule());
+  window.cloudSchedule = schedule;
+  drawCard();
+  if (on()) schedule();
+  return {drawCard, get on(){ return on(); }};
+})();
+
+/* ================================================================
    NAVEGAÇÃO
    ================================================================ */
 function go(v){
@@ -1044,7 +1168,7 @@ function go(v){
   ['home','progress','history'].forEach(x => $('view-'+x).hidden = x !== v);
   document.querySelectorAll('.tabbar [data-go]').forEach(b => b.classList.toggle('active', b.dataset.go === v));
   if (v === 'progress') renderProgress();
-  if (v === 'history') renderHistory();
+  if (v === 'history'){ renderHistory(); cloud.drawCard(); }
   if (v === 'home') renderHome();
   timer.syncIdle();
   window.scrollTo(0, 0);

@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="./assets/569FEEA4-0FBF-4EDF-BADD-3FD5338B8540.jpeg">
 <title>John Dantas — My Training</title>
-<link rel="stylesheet" href="./app.css?v=5">
+<link rel="stylesheet" href="./app.css?v=6">
 </head>
 <body data-view="home">
 
@@ -124,6 +124,24 @@
   <section class="view" id="view-history" hidden>
     <div class="page-head"><span class="label gold">HISTORY</span><h2>Seu histórico</h2></div>
     <div id="historyDashboard"></div>
+    <section class="card cloud-card" id="cloudCard">
+      <div class="row-between"><span class="label">BACKUP NA NUVEM</span><span class="cloud-dot" aria-hidden="true"></span></div>
+      <p class="cloud-status" id="cloudStatus" aria-live="polite"></p>
+      <div id="cloudSetup">
+        <p class="muted">Salva seus treinos automaticamente num repositório <b>privado</b> do seu GitHub. Configure uma vez e pronto.</p>
+        <label class="field">REPOSITÓRIO<input id="cloudRepo" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="usuario/my-training-dados"></label>
+        <label class="field">CHAVE DE ACESSO<input id="cloudToken" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="github_pat_..."></label>
+        <button type="button" class="btn primary full" id="cloudConnect">Ativar backup automático</button>
+      </div>
+      <div id="cloudConnected" hidden>
+        <p class="muted">Salvando em <b id="cloudRepoName"></b> sempre que você registra algo.</p>
+        <div class="btn-row">
+          <button type="button" class="btn" id="cloudNow">Salvar agora</button>
+          <button type="button" class="btn" id="cloudRestore">Restaurar da nuvem</button>
+        </div>
+        <button type="button" class="link-btn" id="cloudOff">Desligar neste iPhone</button>
+      </div>
+    </section>
     <section class="card">
       <span class="label">BACKUP</span>
       <p class="muted">Seus registros ficam salvos neste aparelho. Limpar os dados do Safari ou trocar de iPhone pode apagá-los, então exporte um backup de vez em quando.</p>
@@ -200,6 +218,6 @@
 </div>
 <audio id="radioAudio" preload="none" playsinline></audio>
 
-<script src="./app.js?v=5"></script>
+<script src="./app.js?v=6"></script>
 </body>
 </html>

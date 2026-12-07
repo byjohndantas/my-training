@@ -374,3 +374,15 @@ summary small{color:var(--gold);white-space:nowrap}
   50%{box-shadow:0 0 0 14px rgba(232,173,99,0),0 0 40px rgba(246,211,154,.75);filter:brightness(1.18)}
 }
 @keyframes ctaArrow{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+
+/* ---------- backup na nuvem ---------- */
+.cloud-card .field{display:block;margin-top:12px;font-size:11px;letter-spacing:.12em;color:var(--muted);font-weight:600}
+.cloud-card input[type=text],.cloud-card input[type=password]{display:block;width:100%;height:50px;margin-top:6px;padding:0 14px;border-radius:13px;background:rgba(0,0,0,.32);border:1px solid var(--line);color:var(--text);font-size:16px;letter-spacing:0;-webkit-appearance:none;appearance:none}
+.cloud-status{margin:6px 0 0;font-size:14px;font-weight:600;color:var(--muted)}
+.cloud-status[data-kind=ok]{color:#9bd88a}
+.cloud-status[data-kind=err]{color:#f19a7a}
+.cloud-status[data-kind=busy]{color:var(--gold)}
+.cloud-dot{width:10px;height:10px;border-radius:50%;background:var(--dim)}
+.cloud-card:has(.cloud-status[data-kind=ok]) .cloud-dot{background:#7fc070;box-shadow:0 0 10px #7fc070}
+.cloud-card:has(.cloud-status[data-kind=err]) .cloud-dot{background:#e0785a}
+.link-btn{display:block;margin:14px auto 0;font-size:13px;color:var(--dim);text-decoration:underline}
