@@ -1,6 +1,6 @@
 /* My Training — safe service worker
    No precache/fetch interception: let Safari load the app and assets normally. */
-const CACHE='my-training-v75-compact-days';
+const CACHE='my-training-v76-clean-rebuild';
 
 self.addEventListener('install', event => {
   event.waitUntil(self.skipWaiting());
