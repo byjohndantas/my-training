@@ -4,8 +4,13 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#17110d",
-  "theme_color": "#17110d",
+  "background_color": "#0c0907",
+  "theme_color": "#0c0907",
   "lang": "en",
-  "icons": []
+  "icons": [
+    {
+      "src": "./caio-menegao-profile.jpg",
+      "sizes": "512x512"
+    }
+  ]
 }

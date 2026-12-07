@@ -1,0 +1,16 @@
+{
+  "name": "John Nail — My Training",
+  "short_name": "My Training",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0c0907",
+  "theme_color": "#0c0907",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "./john-nail-profile.png",
+      "sizes": "512x512"
+    }
+  ]
+}

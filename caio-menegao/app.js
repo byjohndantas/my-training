@@ -1,0 +1,827 @@
+/* ================================================================
+   MY TRAINING — app (o mesmo código para todos os apps)
+   Os dados de cada pessoa (nome, foto, treinos, idioma) vêm do config.js
+   ================================================================ */
+const APP = window.APP_CONFIG || {};
+const LANG = APP.lang || 'pt';
+const LOCALE = LANG === 'en' ? 'en-US' : 'pt-BR';
+const ASSETS = APP.assets || './assets/';
+const WORKOUTS = APP.workouts || [];
+const EXERCISE_IMAGES = APP.images || {};
+const EN = {
+ 'Não foi possível salvar. O armazenamento do aparelho pode estar cheio.':'Could not save. The device storage may be full.',
+ 'Dia concluído. Bom trabalho!':'Day completed. Great work!',
+ 'Limpar as marcações e cargas deste dia?':'Clear this day’s check marks and weights?',
+ 'Série {n}':'Set {n}','feita':'done','peso corporal':'bodyweight',
+ '✓ Todas as séries concluídas':'✓ All sets completed',
+ 'SÉRIE {a} DE {b}':'SET {a} OF {b}',
+ 'Segure a posição por {r}. O cronômetro conta {d} segundos.':'Hold the position for {r}. The timer counts {d} seconds.',
+ '▶ Iniciar série cronometrada':'▶ Start timed set',
+ 'Peso corporal · sem carga externa':'Bodyweight · no external load',
+ 'CARGA (LB)':'WEIGHT (LB)','Digite o peso':'Enter weight',
+ 'Registrar série e iniciar descanso':'Log set and start rest','Registrar e finalizar exercício':'Log and finish exercise',
+ 'REGISTRO DE SÉRIES':'SET LOG','COMO FAZER':'HOW TO DO IT','Execução:':'Execution:','Atenção:':'Watch out:',
+ 'ÚLTIMO TREINO':'LAST WORKOUT','Ainda não há um treino anterior registrado para comparação.':'No previous workout logged yet for comparison.',
+ 'Desmarcar exercício':'Unmark exercise','Marcar exercício como feito':'Mark exercise as done',
+ 'descanso':'rest',
+ 'Informe a carga para registrar a série.':'Enter the weight to log this set.',
+ 'Exercício concluído!':'Exercise completed!','Hora da próxima série!':'Time for the next set!',
+ 'Pausar':'Pause','Iniciar':'Start','Foto':'Photo','Apagar foto':'Delete photo',
+ 'séries':'sets','{s} séries por semana · {n} exercícios':'{s} sets per week · {n} exercises',
+ 'Nenhum exercício para este grupo no plano atual.':'No exercises for this group in the current plan.',
+ 'Informe um peso válido e a data.':'Enter a valid weight and date.','Peso salvo':'Weight saved',
+ 'Informe uma altura válida entre 80 e 250 cm.':'Enter a valid height between 80 and 250 cm.','Altura salva':'Height saved',
+ 'Apagar esta foto?':'Delete this photo?',
+ 'TREINOS<br>CONCLUÍDOS':'WORKOUTS<br>COMPLETED','EXERCÍCIOS<br>REGISTRADOS':'EXERCISES<br>LOGGED','SÉRIES<br>SALVAS':'SETS<br>SAVED',
+ 'ESTA SEMANA':'THIS WEEK','ÚLTIMOS TREINOS':'RECENT WORKOUTS','exercício':'exercise','exercícios':'exercises','série':'set',
+ 'Sem cargas salvas.':'No weights saved.',
+ 'Quando você registrar as séries durante o treino, cada sessão aparece aqui.':'When you log sets during your workout, each session shows up here.',
+ 'MELHORES CARGAS':'BEST LIFTS','As melhores cargas aparecem aqui conforme você registra os pesos.':'Your best lifts show up here as you log weights.',
+ 'Substituir os dados deste aparelho pelo backup?':'Replace this device’s data with the backup?','Backup importado':'Backup imported',
+ 'Não foi possível ler esse backup.':'Could not read this backup.',
+ 'Último backup: ':'Last backup: ','Conectado. O primeiro backup sai já já.':'Connected. The first backup is on its way.',
+ 'Desconectado':'Disconnected','Ainda não configurado':'Not set up yet','Salvando na nuvem…':'Saving to the cloud…',
+ 'A chave do GitHub não funcionou. Confira a configuração.':'The GitHub key didn’t work. Check the setup.',
+ 'Sem internet. O backup sai quando a conexão voltar.':'No internet. The backup will run when you’re back online.',
+ 'Não foi possível salvar agora. Vou tentar de novo.':'Couldn’t save right now. Will try again.',
+ 'Escreva o repositório assim: usuario/nome-do-repositorio':'Write the repository like this: user/repository-name',
+ 'Cole a chave de acesso do GitHub.':'Paste the GitHub access key.','Conectando…':'Connecting…',
+ 'Atenção: esse repositório é PÚBLICO, qualquer pessoa veria seus dados. Continuar mesmo assim?':'Warning: this repository is PUBLIC, anyone could see your data. Continue anyway?',
+ 'Use um repositório privado.':'Use a private repository.',
+ 'Encontrei um backup na nuvem. Quer trazer esses dados para este iPhone?\n\nOK = usar o backup da nuvem\nCancelar = manter os dados deste iPhone':'Found a backup in the cloud. Bring that data to this iPhone?\n\nOK = use the cloud backup\nCancel = keep this iPhone’s data',
+ 'Backup na nuvem ativado':'Cloud backup turned on',
+ 'Chave inválida. Gere uma nova no GitHub e cole de novo.':'Invalid key. Create a new one on GitHub and paste it again.',
+ 'Repositório não encontrado, ou a chave não tem acesso a ele.':'Repository not found, or the key has no access to it.',
+ 'Não consegui conectar. Confira a internet e tente de novo.':'Couldn’t connect. Check your internet and try again.',
+ 'Buscando backup…':'Fetching backup…','Ainda não há backup na nuvem.':'There’s no cloud backup yet.',
+ 'Substituir os dados deste iPhone pelo backup da nuvem?':'Replace this iPhone’s data with the cloud backup?',
+ 'Dados restaurados da nuvem':'Data restored from the cloud','A chave do GitHub não funcionou.':'The GitHub key didn’t work.',
+ 'Não consegui buscar o backup agora.':'Couldn’t fetch the backup right now.',
+ 'Desligar o backup automático neste iPhone? Os backups que já estão no GitHub continuam lá.':'Turn off automatic backup on this iPhone? Backups already on GitHub stay there.',
+ 'Tocar rádio':'Play radio','Pausar rádio':'Pause radio','Toque para tentar de novo':'Tap to try again','Estação indisponível':'Station unavailable',
+ 'Marcar {x} como feito':'Mark {x} as done','Peitoral':'Chest','Ombros':'Shoulders','Bíceps':'Biceps','Tríceps':'Triceps','Abdômen':'Abs','Oblíquos':'Obliques',
+ 'Trapézio':'Traps','Costas':'Back','Glúteos':'Glutes','Quadríceps':'Quads','Posteriores':'Hamstrings','Panturrilhas':'Calves','Condicionamento':'Conditioning',
+ 'Nenhum peso registrado ainda':'No weight logged yet'
+};
+const tr = (s, vars) => { let out = (LANG === 'en' && EN[s] !== undefined) ? EN[s] : s; if (vars) out = out.replace(/\{(\w+)\}/g, (_, k) => vars[k]); return out; };
+
+/* ================================================================
+   IMAGENS E MÚSCULOS
+   ================================================================ */
+
+const MUSCLE_GROUPS = [
+  {id:'chest',name:'Peitoral',file:'chest.jpg',terms:['peito','peitoral','chest']},
+  {id:'shoulders',name:'Ombros',file:'deltoid-front.jpg',terms:['ombro','deltoide','shoulder','delt']},
+  {id:'biceps',name:'Bíceps',file:'biceps.jpg',terms:['biceps']},
+  {id:'triceps',name:'Tríceps',file:'triceps.jpg',terms:['triceps']},
+  {id:'abs',name:'Abdômen',file:'abs.jpg',terms:['abdomen','core','abs']},
+  {id:'obliques',name:'Oblíquos',file:'obliques.jpg',terms:['obliquo','oblique']},
+  {id:'traps',name:'Trapézio',file:'trapezius.jpg',terms:['trapezio','trap']},
+  {id:'lats',name:'Costas',file:'latissimus.jpg',terms:['costas','dorsal','back']},
+  {id:'glutes',name:'Glúteos',file:'glutes.jpg',terms:['gluteo','glute']},
+  {id:'quads',name:'Quadríceps',file:'quadriceps.jpg',terms:['quadriceps','quad']},
+  {id:'hams',name:'Posteriores',file:'hamstrings.jpg',terms:['posterior','hamstring']},
+  {id:'calves',name:'Panturrilhas',file:'calves.jpg',terms:['panturrilha','soleo','calves','calf']},
+  {id:'cardio',name:'Condicionamento',file:'body-front.jpg',terms:['condicionamento','conditioning']}
+];
+
+const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+
+function imageFor(ex){ return ASSETS + (EXERCISE_IMAGES[ex.name] || ('exercise-' + String(ex.photoIndex || 1).padStart(2,'0') + '.webp')); }
+function muscleFileFor(ex){
+  const m = norm(ex.muscle);
+  const g = MUSCLE_GROUPS.find(g => g.terms.some(t => m.includes(t)));
+  return ASSETS + (g ? g.file : 'body-front.jpg');
+}
+
+/* ================================================================
+   ESTADO (mesma chave e formato de antes — nada se perde)
+   ================================================================ */
+const KEY = APP.storageKey || 'jd_my_training_v1';
+let state;
+try { state = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e) { state = null; }
+if (!state || typeof state !== 'object') state = {};
+function normalizeState(){
+  state.logs = state.logs || {};
+  state.notes = state.notes || {};
+  if (!Array.isArray(state.completedDays)) state.completedDays = [];
+  if (!Array.isArray(state.completedDayDates)) state.completedDayDates = [];
+  if (!Array.isArray(state.exerciseHistory)) state.exerciseHistory = [];
+  if (!Array.isArray(state.weightHistory)) state.weightHistory = APP.defaultWeight ? [APP.defaultWeight] : [];
+  state.weightHistory = state.weightHistory.filter(Boolean).map(x => (x.kg == null && x.lb != null) ? {kg: Number(x.lb)/2.2046226218, date: x.date} : x);
+  if (!Array.isArray(state.progressPhotos)) state.progressPhotos = [];
+  if (state.heightCm === undefined) state.heightCm = APP.defaultHeight ?? null;
+}
+normalizeState();
+
+function persist(){
+  try { localStorage.setItem(KEY, JSON.stringify(state)); window.cloudSchedule && window.cloudSchedule(); return true; }
+  catch(e){ alert(tr('Não foi possível salvar. O armazenamento do aparelho pode estar cheio.')); return false; }
+}
+
+const pad = n => String(n).padStart(2,'0');
+const dateKey = d => d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate());
+const todayKey = () => dateKey(new Date());
+function weekStart(){ const d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate() - ((d.getDay()+6)%7)); return d; }
+
+let selected = Math.min((new Date().getDay()+6)%7, 5);
+let view = 'home';
+
+/* Prepara o registro do exercício para a sessão de hoje.
+   Se havia séries de outro dia, elas vão para o histórico antes de zerar. */
+function sessionLog(dayId, i, ex){
+  const k = dayId + '_' + i;
+  const l = state.logs[k] || {};
+  const setCount = Math.max(1, parseInt(ex.sets,10) || 1);
+  const today = todayKey();
+  if (!Array.isArray(l.sets)) l.sets = Array.from({length:setCount}, (_,n) => ({weight: n===0 ? (l.weight||'') : '', reps: n===0 ? (l.reps||'') : ''}));
+  if (l.sessionDate !== today){
+    const old = l.sets.filter(Boolean);
+    if (old.some(x => x.weight || x.reps)){
+      if (l.sessionDate){
+        let a = state.exerciseHistory.find(x => x && x.key === k && x.date === l.sessionDate);
+        if (!a){ a = {key:k, date:l.sessionDate, exercise:ex.name, sets:[]}; state.exerciseHistory.push(a); }
+        a.exercise = ex.name; a.sets = JSON.parse(JSON.stringify(l.sets));
+      } else {
+        state.legacyExerciseLogs = state.legacyExerciseLogs || {};
+        state.legacyExerciseLogs[k] = JSON.parse(JSON.stringify(l.sets));
+      }
+    }
+    l.sets = Array.from({length:setCount}, () => ({weight:'', reps:''}));
+    l.weight = ''; l.reps = ''; l.activeSetIndex = 0;
+    if (l.sessionDate) l.done = false;
+    l.sessionDate = today;
+  }
+  while (l.sets.length < setCount) l.sets.push({weight:'', reps:''});
+  state.logs[k] = l;
+  return l;
+}
+
+function previousSets(k){
+  const today = todayKey();
+  const prev = state.exerciseHistory.filter(x => x && x.key === k && x.date && x.date < today).sort((a,b) => b.date.localeCompare(a.date))[0];
+  if (prev && Array.isArray(prev.sets)) return {sets: prev.sets, date: prev.date};
+  const legacy = state.legacyExerciseLogs && state.legacyExerciseLogs[k];
+  return Array.isArray(legacy) ? {sets: legacy, date: null} : null;
+}
+
+function metaText(ex){
+  if (ex.type === 'timed') return ex.sets + ' sets × ' + ex.reps;
+  return ex.sets + ' sets × ' + ex.reps + ' reps';
+}
+
+/* ================================================================
+   HOME
+   ================================================================ */
+const DAY_SHORT = LANG === 'en' ? ['MON','TUE','WED','THU','FRI','SAT'] : ['SEG','TER','QUA','QUI','SEX','SÁB'];
+const EN_DAYS = ['SUNDAY','MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY'];
+const EN_MONTHS = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+
+function completedThisWeek(){
+  const start = dateKey(weekStart());
+  return new Set(state.completedDayDates.filter(x => x && x.date >= start).map(x => x.dayId));
+}
+
+function renderHome(){
+  const day = WORKOUTS[selected];
+  const doneWeek = completedThisWeek();
+  $('days').innerHTML = WORKOUTS.map((w,i) =>
+    `<button type="button" class="day ${i===selected?'active':''} ${doneWeek.has(w.id)?'done':''}" data-i="${i}" aria-pressed="${i===selected}">${DAY_SHORT[i]}${doneWeek.has(w.id)?'<i>✓</i>':''}</button>`).join('');
+
+  const d = new Date(weekStart()); d.setDate(d.getDate() + selected);
+  $('heroDate').textContent = EN_DAYS[d.getDay()] + ', ' + EN_MONTHS[d.getMonth()] + ' ' + d.getDate();
+  $('dayTitle').textContent = day.name;
+  $('dayFocus').textContent = day.focus;
+  $('notes').value = state.notes[day.id] || '';
+  $('exerciseTotal').textContent = day.exercises.length + ' EXERCISES';
+
+  let doneCount = 0;
+  $('exerciseList').innerHTML = day.exercises.map((ex,i) => {
+    const l = sessionLog(day.id, i, ex);
+    if (l.done) doneCount++;
+    return `<button type="button" class="ex-card ${l.done?'is-done':''}" data-i="${i}">
+      <span class="ex-img"><img src="${imageFor(ex)}" alt="" loading="lazy"></span>
+      <span class="ex-info">
+        <span class="ex-num">${pad(i+1)}</span>
+        <span class="ex-name">${esc(ex.name)}</span>
+        <span class="ex-meta">${esc(metaText(ex))}</span>
+      </span>
+      <span class="ex-muscle"><img src="${muscleFileFor(ex)}" alt="${esc(ex.muscle)}" loading="lazy"></span>
+      <span class="ex-check" data-check="${i}" role="checkbox" aria-checked="${!!l.done}" aria-label="${tr('Marcar {x} como feito',{x:esc(ex.name)})}"><svg viewBox="0 0 24 24"><path d="M7 12.5l3.2 3.2L17 9"/></svg></span>
+    </button>`;
+  }).join('');
+  persist();
+
+  const total = day.exercises.length;
+  const pct = total ? Math.round(doneCount / total * 100) : 0;
+  $('workoutPct').textContent = pct + '%';
+  $('workoutBar').style.width = pct + '%';
+  $('workoutCount').textContent = doneCount + ' of ' + total + ' exercises completed';
+  timer.syncIdle();
+}
+
+$('days').addEventListener('click', e => {
+  const b = e.target.closest('.day'); if (!b) return;
+  selected = +b.dataset.i; timer.reset(); renderHome();
+});
+
+$('exerciseList').addEventListener('click', e => {
+  const check = e.target.closest('[data-check]');
+  const card = e.target.closest('.ex-card');
+  if (!card) return;
+  const i = +card.dataset.i;
+  if (check){
+    e.stopPropagation();
+    const k = WORKOUTS[selected].id + '_' + i;
+    const l = state.logs[k] || {}; l.done = !l.done; state.logs[k] = l;
+    persist(); renderHome(); return;
+  }
+  openSheet(i);
+});
+
+$('notes').addEventListener('change', e => { state.notes[WORKOUTS[selected].id] = e.target.value; persist(); });
+
+$('completeDay').addEventListener('click', () => {
+  const day = WORKOUTS[selected], date = todayKey();
+  if (!state.completedDays.includes(day.id)) state.completedDays.push(day.id);
+  if (!state.completedDayDates.some(x => x.date === date && x.dayId === day.id)) state.completedDayDates.push({date, dayId:day.id, day:day.name});
+  day.exercises.forEach((ex,i) => { const k = day.id+'_'+i; state.logs[k] = state.logs[k] || {}; state.logs[k].done = true; });
+  persist(); renderHome(); toast(tr('Dia concluído. Bom trabalho!'));
+});
+
+$('resetDay').addEventListener('click', () => {
+  if (!confirm(tr('Limpar as marcações e cargas deste dia?'))) return;
+  const day = WORKOUTS[selected], today = todayKey();
+  state.completedDays = state.completedDays.filter(id => id !== day.id);
+  state.completedDayDates = state.completedDayDates.filter(x => !(x.dayId === day.id && x.date === today));
+  day.exercises.forEach((ex,i) => {
+    const k = day.id+'_'+i;
+    delete state.logs[k];
+    state.exerciseHistory = state.exerciseHistory.filter(x => !(x.key === k && x.date === today));
+  });
+  timer.reset(); persist(); renderHome();
+});
+
+/* ================================================================
+   TELA DO EXERCÍCIO
+   ================================================================ */
+let sheetIndex = null;
+
+function openSheet(i){
+  sheetIndex = i;
+  timer.focus(i);
+  renderSheet();
+  $('exerciseSheet').hidden = false;
+  document.body.classList.add('sheet-open');
+  timer.syncIdle();
+  $('exerciseSheet').scrollTop = 0;
+}
+function closeSheet(){
+  $('exerciseSheet').hidden = true;
+  document.body.classList.remove('sheet-open');
+  sheetIndex = null;
+  renderHome();
+}
+
+function renderSheet(){
+  if (sheetIndex === null) return;
+  const day = WORKOUTS[selected], ex = day.exercises[sheetIndex], k = day.id + '_' + sheetIndex;
+  const l = sessionLog(day.id, sheetIndex, ex);
+  const total = Math.max(1, parseInt(ex.sets,10) || 1);
+  const current = Math.min(total, Math.max(0, Number(l.activeSetIndex) || 0));
+  const finished = current >= total;
+  const prev = previousSets(k);
+
+  $('sheetCount').textContent = 'EXERCISE ' + pad(sheetIndex+1) + ' / ' + pad(day.exercises.length);
+  $('sheetPrev').disabled = sheetIndex === 0;
+  $('sheetNext').disabled = sheetIndex === day.exercises.length - 1;
+
+  const setsDone = l.sets.slice(0, current).map((s,n) =>
+    `<li><span>${tr('Série {n}',{n:n+1})}</span><strong>${ex.type==='timed' ? tr('feita') : ex.type==='bodyweight' ? tr('peso corporal') : esc(s.weight||'—') + ' lb'}</strong></li>`).join('');
+
+  let entry;
+  if (finished){
+    entry = `<div class="set-finished">${tr('✓ Todas as séries concluídas')}</div>`;
+  } else if (ex.type === 'timed'){
+    entry = `<div class="set-title">${tr('SÉRIE {a} DE {b}',{a:current+1,b:total})}</div>
+      <p class="muted">${tr('Segure a posição por {r}. O cronômetro conta {d} segundos.',{r:esc(ex.reps),d:ex.duration||45})}</p>
+      <button type="button" class="btn primary full" id="registerSet">${tr('▶ Iniciar série cronometrada')}</button>`;
+  } else {
+    const input = ex.type === 'bodyweight'
+      ? `<p class="muted">${tr('Peso corporal · sem carga externa')}</p>`
+      : `<label class="weight-input">${tr('CARGA (LB)')}<input id="setWeight" inputmode="decimal" placeholder="${tr('Digite o peso')}" value="${esc(l.sets[current]?.weight || '')}"></label>`;
+    entry = `<div class="set-title">${tr('SÉRIE {a} DE {b}',{a:current+1,b:total})}</div>${input}
+      <button type="button" class="btn primary full" id="registerSet">${current+1 < total ? tr('Registrar série e iniciar descanso') : tr('Registrar e finalizar exercício')}</button>`;
+  }
+
+  $('sheetBody').innerHTML = `
+    <div class="sheet-img"><img src="${imageFor(ex)}" alt="${esc(ex.name)}"></div>
+    <div class="sheet-title">
+      <span class="ex-num">${pad(sheetIndex+1)}</span>
+      <h2 id="sheetName">${esc(ex.name)}</h2>
+      <p class="muted">${esc(metaText(ex))} · ${tr('descanso')} ${esc(ex.rest)} · ${esc(ex.muscle)}</p>
+    </div>
+    <section class="card set-card">
+      <div class="row-between"><span class="label">${tr('REGISTRO DE SÉRIES')}</span><strong class="gold">${current}/${total}</strong></div>
+      <div class="dots">${Array.from({length:total},(_,n)=>`<i class="${n<current?'on':''}"></i>`).join('')}</div>
+      ${setsDone ? `<ul class="sets-done">${setsDone}</ul>` : ''}
+      ${entry}
+      <p class="set-hint" id="setHint"></p>
+    </section>
+    <section class="card">
+      <span class="label">${tr('COMO FAZER')}</span>
+      <p><b>${tr('Execução:')}</b> ${esc(ex.how)}</p>
+      <p><b>${tr('Atenção:')}</b> ${esc(ex.avoid)}</p>
+    </section>
+    <section class="card">
+      <span class="label">${tr('ÚLTIMO TREINO')}${prev && prev.date ? ' · ' + new Date(prev.date+'T12:00:00').toLocaleDateString(LOCALE) : ''}</span>
+      <p class="muted">${prev ? prev.sets.map((x,n) => 'S'+(n+1)+': '+esc(x.weight||'—')+(x.reps?' × '+esc(x.reps):'')).join(' · ') : tr('Ainda não há um treino anterior registrado para comparação.')}</p>
+    </section>
+    <button type="button" class="btn full" id="toggleDone">${l.done ? tr('Desmarcar exercício') : tr('Marcar exercício como feito')}</button>`;
+
+  const w = $('setWeight');
+  if (w) w.addEventListener('input', () => { l.sets[current].weight = w.value.trim(); persist(); });
+  const reg = $('registerSet');
+  if (reg) reg.addEventListener('click', () => registerSet(k, ex, l, current, total));
+  $('toggleDone').addEventListener('click', () => { l.done = !l.done; persist(); renderSheet(); });
+}
+
+function recordHistory(k, ex, l){
+  const date = todayKey();
+  let s = state.exerciseHistory.find(x => x.key === k && x.date === date);
+  if (!s){ s = {key:k, date, exercise:ex.name, sets:[]}; state.exerciseHistory.push(s); }
+  s.exercise = ex.name;
+  s.sets = JSON.parse(JSON.stringify(l.sets));
+  l.weight = l.sets.map(x => x.weight).filter(Boolean).join(' / ');
+}
+
+function registerSet(k, ex, l, current, total){
+  if (ex.type === 'timed'){
+    timer.startTimed(sheetIndex, ex, () => advanceSet(k, ex, l, current, total));
+    return;
+  }
+  if (ex.type !== 'bodyweight'){
+    const v = ($('setWeight')?.value || '').trim();
+    if (!v){ $('setHint').textContent = tr('Informe a carga para registrar a série.'); $('setWeight').focus(); return; }
+    l.sets[current].weight = v;
+  } else {
+    l.sets[current].weight = l.sets[current].weight || 'PC';
+  }
+  advanceSet(k, ex, l, current, total);
+  if (current + 1 < total) timer.startRest(sheetIndex, true);
+}
+
+function advanceSet(k, ex, l, current, total){
+  if (ex.type === 'timed') l.sets[current].reps = (ex.duration || 45) + ' s';
+  l.activeSetIndex = Math.min(total, current + 1);
+  if (l.activeSetIndex >= total) l.done = true;
+  recordHistory(k, ex, l);
+  persist();
+  if (sheetIndex !== null) renderSheet();
+  timer.syncIdle();
+  if (l.done) toast(tr('Exercício concluído!'));
+}
+
+$('sheetClose').addEventListener('click', closeSheet);
+$('sheetPrev').addEventListener('click', () => { if (sheetIndex > 0){ sheetIndex--; timer.focus(sheetIndex); renderSheet(); $('exerciseSheet').scrollTop = 0; } });
+$('sheetNext').addEventListener('click', () => { if (sheetIndex < WORKOUTS[selected].exercises.length-1){ sheetIndex++; timer.focus(sheetIndex); renderSheet(); $('exerciseSheet').scrollTop = 0; } });
+
+/* ================================================================
+   CRONÔMETRO DE DESCANSO
+   ================================================================ */
+const timer = (() => {
+  let idx = null, total = 90, remaining = 90, endAt = 0, interval = null, mode = 'rest', onDone = null, lastBeep = 6, ctx = null;
+  const ring = $('timerRing'), card = $('timerCard');
+  const fmt = n => pad(Math.floor(n/60)) + ':' + pad(n%60);
+  const restOf = ex => Math.max(1, parseInt(ex.rest,10) || 60);
+
+  function audio(){
+    try { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; if (!ctx) ctx = new A(); if (ctx.state !== 'running') ctx.resume().catch(()=>{}); return ctx; } catch(e){ return null; }
+  }
+  function beep(final){
+    const c = audio(); if (!c || c.state !== 'running') return;
+    try {
+      const o = c.createOscillator(), g = c.createGain(), t = c.currentTime;
+      o.type = 'sine'; o.frequency.setValueAtTime(final ? 1480 : 920, t);
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(final ? .9 : .7, t+.015); g.gain.exponentialRampToValueAtTime(.0001, t+.2);
+      o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+.21);
+    } catch(e){}
+  }
+  function currentEx(){
+    const day = WORKOUTS[selected];
+    if (idx === null || !day.exercises[idx]){
+      const first = day.exercises.findIndex((ex,i) => !(state.logs[day.id+'_'+i] || {}).done);
+      idx = first < 0 ? 0 : first;
+    }
+    return day.exercises[idx];
+  }
+  function draw(){
+    const ex = currentEx(), day = WORKOUTS[selected];
+    const l = state.logs[day.id+'_'+idx] || {};
+    const sets = Math.max(1, parseInt(ex.sets,10) || 1);
+    const busy = !!interval || (endAt && remaining > 0);
+    const setNo = Math.min(sets, Math.max(1, (Number(l.activeSetIndex) || 0) + (mode === 'rest' && busy ? 0 : 1)));
+    $('timerLabel').textContent = mode === 'timed' ? 'EXECUTION TIMER' : 'REST TIMER';
+    $('timerSub').textContent = (remaining === 0 && !interval && endAt) ? tr('Hora da próxima série!') : 'Set ' + setNo + ' of ' + sets;
+    $('timerTime').textContent = fmt(remaining);
+    ring.style.setProperty('--p', (total ? (1 - remaining/total) * 100 : 0) + '%');
+    card.classList.toggle('running', !!interval);
+    card.classList.toggle('finished', remaining === 0 && !!endAt && !interval);
+    $('timerToggle').setAttribute('aria-label', interval ? tr('Pausar') : tr('Iniciar'));
+    /* Só aparece dentro de um exercício, ou enquanto um descanso está em andamento/pausado */
+    const resting = !!interval || (!!endAt && remaining > 0);
+    document.body.classList.toggle('timer-visible', view === 'home' && (sheetIndex !== null || resting));
+  }
+  function stop(){ if (interval){ clearInterval(interval); interval = null; } }
+  function tick(){
+    remaining = Math.max(0, Math.ceil((endAt - Date.now())/1000));
+    if (remaining > 0 && remaining <= 5 && remaining !== lastBeep){ lastBeep = remaining; beep(remaining === 1); }
+    if (!remaining){
+      stop(); beep(true);
+      try { navigator.vibrate && navigator.vibrate([140,90,140,90,140]); } catch(e){}
+      const cb = onDone; onDone = null; mode = 'rest';
+      if (cb) cb();
+    }
+    draw();
+  }
+  function run(){ audio(); stop(); endAt = Date.now() + remaining*1000; lastBeep = 6; interval = setInterval(tick, 200); draw(); }
+
+  return {
+    focus(i){ if (interval) return; idx = i; mode = 'rest'; total = remaining = restOf(currentEx()); endAt = 0; draw(); },
+    syncIdle(){ if (interval || endAt) { draw(); return; } if (sheetIndex === null) idx = null; const ex = currentEx(); total = remaining = restOf(ex); draw(); },
+    startRest(i){ idx = i; mode = 'rest'; onDone = null; total = remaining = restOf(currentEx()); run(); },
+    startTimed(i, ex, cb){ idx = i; mode = 'timed'; onDone = cb; total = remaining = Math.max(1, ex.duration || 45); run(); },
+    toggle(){
+      if (interval){ remaining = Math.max(0, Math.ceil((endAt - Date.now())/1000)); stop(); draw(); return; }
+      if (remaining <= 0){ total = remaining = restOf(currentEx()); mode = 'rest'; }
+      run();
+    },
+    reset(){ stop(); onDone = null; mode = 'rest'; endAt = 0; idx = null; const ex = currentEx(); total = remaining = restOf(ex); draw(); },
+    get index(){ return idx; }
+  };
+})();
+$('timerToggle').addEventListener('click', () => timer.toggle());
+$('timerReset').addEventListener('click', () => { const i = timer.index; timer.reset(); if (i !== null) timer.focus(i); });
+
+/* ================================================================
+   MY PROGRESS
+   ================================================================ */
+function renderProgress(){
+  const hist = [...state.weightHistory].sort((a,b) => b.date.localeCompare(a.date));
+  const latest = hist[0] || null;
+  $('currentWeight').textContent = latest ? Number(latest.kg).toLocaleString(LOCALE, {maximumFractionDigits:1}) : '—';
+  $('weightMeta').textContent = latest ? (Number(latest.kg) * 2.2046226218).toFixed(1) + ' lb · ' + new Date(latest.date + 'T12:00:00').toLocaleDateString(LOCALE) : tr('Nenhum peso registrado ainda');
+  $('currentHeight').textContent = state.heightCm ? (Number(state.heightCm)/100).toFixed(2) + ' m' : '';
+  $('weightInput').value = latest ? Number(latest.kg.toFixed ? latest.kg.toFixed(1) : latest.kg) : '';
+  $('heightInput').value = state.heightCm || '';
+  $('weightDateInput').value = todayKey();
+  $('weightHistory').innerHTML = hist.map(x => `<div class="list-row"><span>${new Date(x.date+'T12:00:00').toLocaleDateString(LOCALE)}</span><strong>${esc(Math.round(x.kg*10)/10)} kg <small>${(x.kg*2.2046226218).toFixed(1)} lb</small></strong></div>`).join('');
+  $('photoHistory').innerHTML = state.progressPhotos.map((p,i) => ({p,i})).reverse().map(({p,i}) =>
+    `<figure><img src="${p.data}" alt="${tr('Foto')} ${esc(p.position)}"><figcaption>${esc(p.position)} · ${new Date(p.date+'T12:00:00').toLocaleDateString(LOCALE)}</figcaption><button type="button" data-del-photo="${i}" aria-label="${tr('Apagar foto')}">×</button></figure>`).join('');
+  renderMuscles();
+}
+
+let muscleSel = 'lats';
+function muscleStats(g){
+  let sets = 0; const items = [];
+  WORKOUTS.forEach(day => day.exercises.forEach(ex => {
+    const m = norm(ex.muscle);
+    if (g.terms.some(t => m.includes(t))){ sets += parseInt(ex.sets,10) || 0; items.push(ex.name + ' (' + day.day.split('-')[0] + ')'); }
+  }));
+  return {sets, items};
+}
+function renderMuscles(){
+  $('muscleChips').innerHTML = MUSCLE_GROUPS.map(g => `<button type="button" class="${g.id===muscleSel?'active':''}" data-muscle="${g.id}">${tr(g.name)}<small>${muscleStats(g).sets} ${tr('séries')}</small></button>`).join('');
+  const g = MUSCLE_GROUPS.find(x => x.id === muscleSel), s = muscleStats(g);
+  $('muscleDetail').innerHTML = `<img src="${ASSETS}${g.file}" alt="${tr(g.name)}"><div><h4>${tr(g.name)}</h4><p class="gold">${tr('{s} séries por semana · {n} exercícios',{s:s.sets,n:s.items.length})}</p><p class="muted">${s.items.length ? s.items.map(esc).join(' · ') : tr('Nenhum exercício para este grupo no plano atual.')}</p></div>`;
+}
+$('muscleChips').addEventListener('click', e => { const b = e.target.closest('[data-muscle]'); if (b){ muscleSel = b.dataset.muscle; renderMuscles(); } });
+
+$('saveWeight').addEventListener('click', () => {
+  const kg = Number($('weightInput').value), date = $('weightDateInput').value;
+  if (!kg || kg <= 0 || !date){ alert(tr('Informe um peso válido e a data.')); return; }
+  state.weightHistory = state.weightHistory.filter(x => x.date !== date);
+  state.weightHistory.push({kg, date}); persist(); renderProgress(); toast(tr('Peso salvo'));
+});
+$('saveHeight').addEventListener('click', () => {
+  const cm = Number($('heightInput').value);
+  if (!cm || cm < 80 || cm > 250){ alert(tr('Informe uma altura válida entre 80 e 250 cm.')); return; }
+  state.heightCm = cm; persist(); renderProgress(); toast(tr('Altura salva'));
+});
+document.querySelectorAll('[data-photo]').forEach(input => input.addEventListener('change', async () => {
+  const file = input.files[0]; if (!file) return;
+  const data = await shrinkImage(file);
+  state.progressPhotos.push({position: input.dataset.photo, date: todayKey(), data});
+  if (!persist()) state.progressPhotos.pop();
+  input.value = ''; renderProgress();
+}));
+$('photoHistory').addEventListener('click', e => {
+  const b = e.target.closest('[data-del-photo]'); if (!b) return;
+  if (!confirm(tr('Apagar esta foto?'))) return;
+  state.progressPhotos.splice(+b.dataset.delPhoto, 1); persist(); renderProgress();
+});
+/* Reduz a foto para não lotar o armazenamento do Safari */
+function shrinkImage(file){
+  return new Promise(resolve => {
+    const r = new FileReader();
+    r.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const max = 900, s = Math.min(1, max / Math.max(img.width, img.height));
+        const c = document.createElement('canvas'); c.width = Math.round(img.width*s); c.height = Math.round(img.height*s);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        resolve(c.toDataURL('image/jpeg', .82));
+      };
+      img.onerror = () => resolve(r.result);
+      img.src = r.result;
+    };
+    r.readAsDataURL(file);
+  });
+}
+
+/* ================================================================
+   HISTORY
+   ================================================================ */
+function renderHistory(){
+  const host = $('historyDashboard');
+  const sessions = state.exerciseHistory.filter(x => x && x.date);
+  const completedDates = [...new Set(state.completedDayDates.map(x => x.date).filter(Boolean))];
+  const totalSets = sessions.reduce((n,x) => n + (x.sets||[]).filter(s => s && (s.weight || s.reps)).length, 0);
+  const grouped = {};
+  sessions.forEach(x => (grouped[x.date] = grouped[x.date] || []).push(x));
+  const dates = Object.keys(grouped).sort((a,b) => b.localeCompare(a));
+  const names = LANG === 'en' ? ['SUN','MON','TUE','WED','THU','FRI','SAT'] : ['DOM','SEG','TER','QUA','QUI','SEX','SÁB'];
+  const ws = weekStart();
+  const week = Array.from({length:7}, (_,i) => { const d = new Date(ws); d.setDate(d.getDate()+i); const k = dateKey(d); return {label:names[d.getDay()], done: completedDates.includes(k), today: k === todayKey()}; });
+  const fmt = d => new Date(d+'T12:00:00').toLocaleDateString(LOCALE, {day:'2-digit', month:'short', year:'numeric'});
+  const records = {};
+  sessions.forEach(x => {
+    const v = (x.sets||[]).map(s => Number(String(s.weight||'').replace(',','.'))).filter(n => Number.isFinite(n) && n > 0);
+    if (!v.length) return; const best = Math.max(...v);
+    if (!records[x.exercise] || best > records[x.exercise].best) records[x.exercise] = {best, date:x.date};
+  });
+  const top = Object.entries(records).sort((a,b) => b[1].best - a[1].best).slice(0,5);
+
+  host.innerHTML = `
+    <section class="stats">
+      <div class="card"><strong>${completedDates.length}</strong><span>${tr('TREINOS<br>CONCLUÍDOS')}</span></div>
+      <div class="card"><strong>${sessions.length}</strong><span>${tr('EXERCÍCIOS<br>REGISTRADOS')}</span></div>
+      <div class="card"><strong>${totalSets}</strong><span>${tr('SÉRIES<br>SALVAS')}</span></div>
+    </section>
+    <section class="card">
+      <div class="row-between"><span class="label">${tr('ESTA SEMANA')}</span><strong class="gold">${week.filter(x=>x.done).length}/6</strong></div>
+      <div class="week">${week.map(x => `<div class="${x.done?'done':''} ${x.today?'today':''}"><i>${x.done?'✓':''}</i><span>${x.label}</span></div>`).join('')}</div>
+    </section>
+    <section class="card">
+      <span class="label">${tr('ÚLTIMOS TREINOS')}</span>
+      ${dates.length ? dates.slice(0,10).map(date => `<div class="session"><div class="session-date"><b>${fmt(date)}</b><small>${grouped[date].length} ${grouped[date].length===1?tr('exercício'):tr('exercícios')}</small></div>${grouped[date].map(x => `<details><summary><span>${esc(x.exercise)}</span><small>${(()=>{const n=(x.sets||[]).filter(s=>s&&(s.weight||s.reps)).length;return n+' '+(n===1?tr('série'):tr('séries'))})()}</small></summary><div class="set-lines">${(x.sets||[]).map((s,i) => (s && (s.weight||s.reps)) ? `<div><span>${tr('Série {n}',{n:i+1})}</span><strong>${esc(s.weight||'—')}${s.weight && s.weight!=='PC' && !String(s.weight).includes('lb') ? ' lb' : ''}</strong>${s.reps?`<strong>${esc(s.reps)}</strong>`:''}</div>` : '').join('') || '<p class="muted">'+tr('Sem cargas salvas.')+'</p>'}</div></details>`).join('')}</div>`).join('') : '<p class="muted empty">'+tr('Quando você registrar as séries durante o treino, cada sessão aparece aqui.')+'</p>'}
+    </section>
+    <section class="card">
+      <span class="label">${tr('MELHORES CARGAS')}</span>
+      ${top.length ? top.map(([n,r]) => `<div class="list-row"><span>${esc(n)}<small>${fmt(r.date)}</small></span><strong>${r.best.toLocaleString(LOCALE)} <small>LB</small></strong></div>`).join('') : '<p class="muted empty">'+tr('As melhores cargas aparecem aqui conforme você registra os pesos.')+'</p>'}
+    </section>`;
+}
+
+$('exportBtn').addEventListener('click', () => {
+  const a = document.createElement('a'), u = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], {type:'application/json'}));
+  a.href = u; a.download = (APP.backupName || 'my-training-backup') + '-' + todayKey() + '.json'; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 1000);
+});
+$('importBtn').addEventListener('click', () => $('importFile').click());
+$('importFile').addEventListener('change', async e => {
+  try {
+    const data = JSON.parse(await e.target.files[0].text());
+    if (!data || typeof data !== 'object' || !data.logs) throw 0;
+    if (!confirm(tr('Substituir os dados deste aparelho pelo backup?'))) return;
+    state = data; normalizeState(); persist(); renderAll(); toast(tr('Backup importado'));
+  } catch(err){ alert(tr('Não foi possível ler esse backup.')); }
+  e.target.value = '';
+});
+
+/* ================================================================
+   BACKUP NA NUVEM (repositório privado no GitHub)
+   A chave fica só neste aparelho, separada dos dados do treino.
+   ================================================================ */
+const cloud = (() => {
+  const CFG_KEY = APP.cloudKey || 'jd_my_training_cloud';
+  const FILE = APP.backupFile || 'backup.json';
+  let cfg; try { cfg = JSON.parse(localStorage.getItem(CFG_KEY) || '{}'); } catch(e){ cfg = {}; }
+  let sha = null, timer = null, busy = false, again = false, lastSent = null;
+  const saveCfg = () => { try { localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); } catch(e){} };
+  const on = () => !!(cfg.repo && cfg.token && cfg.ready);
+  const api = (path, opts = {}) => fetch('https://api.github.com/repos/' + cfg.repo + '/contents/' + path, {
+    ...opts, cache: 'no-store',
+    headers: {'Authorization': 'Bearer ' + cfg.token, 'Accept': opts.raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(opts.body ? {'Content-Type':'application/json'} : {})}
+  });
+  const b64 = str => { const bytes = new TextEncoder().encode(str); let bin = ''; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(bin); };
+  const fmtTime = t => t ? new Date(t).toLocaleString(LOCALE, {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'}) : '—';
+
+  function status(msg, kind){
+    const el = $('cloudStatus'); if (!el) return;
+    el.textContent = msg; el.dataset.kind = kind || '';
+  }
+  function drawCard(){
+    const connected = on();
+    $('cloudSetup').hidden = connected;
+    $('cloudConnected').hidden = !connected;
+    $('cloudRepoName').textContent = cfg.repo || '';
+    if (connected) status(cfg.lastSync ? tr('Último backup: ') + fmtTime(cfg.lastSync) : tr('Conectado. O primeiro backup sai já já.'), 'ok');
+    else status(cfg.repo ? tr('Desconectado') : tr('Ainda não configurado'), '');
+    $('cloudRepo').value = cfg.repo || APP.defaultRepo || '';
+  }
+
+  async function fetchRemote(){
+    const meta = await api(FILE);
+    if (meta.status === 404) return null;
+    if (meta.status === 401 || meta.status === 403) throw new Error('auth');
+    if (!meta.ok) throw new Error('http ' + meta.status);
+    const info = await meta.json(); sha = info.sha;
+    const raw = await api(FILE, {raw: true});
+    if (!raw.ok) throw new Error('http ' + raw.status);
+    return {data: JSON.parse(await raw.text()), sha: info.sha};
+  }
+
+  async function upload(){
+    if (!on()) return;
+    if (busy){ again = true; return; }
+    const body = JSON.stringify(state);
+    if (body === lastSent) return;
+    busy = true; status(tr('Salvando na nuvem…'), 'busy');
+    try {
+      for (let attempt = 0; attempt < 2; attempt++){
+        if (!sha){ const m = await api(FILE); if (m.ok) sha = (await m.json()).sha; else if (m.status === 401 || m.status === 403) throw new Error('auth'); }
+        const now = new Date();
+        const r = await api(FILE, {method:'PUT', body: JSON.stringify({message: 'Backup ' + now.toLocaleString(LOCALE), content: b64(JSON.stringify(state, null, 1)), ...(sha ? {sha} : {})})});
+        if (r.ok){ sha = (await r.json()).content.sha; lastSent = body; cfg.lastSync = Date.now(); saveCfg(); status(tr('Último backup: ') + fmtTime(cfg.lastSync), 'ok'); break; }
+        if (r.status === 401 || r.status === 403) throw new Error('auth');
+        if ((r.status === 409 || r.status === 422) && attempt === 0){ sha = null; continue; }
+        throw new Error('http ' + r.status);
+      }
+    } catch(e){
+      status(e.message === 'auth' ? tr('A chave do GitHub não funcionou. Confira a configuração.') : (navigator.onLine === false ? tr('Sem internet. O backup sai quando a conexão voltar.') : tr('Não foi possível salvar agora. Vou tentar de novo.')), 'err');
+      clearTimeout(timer); timer = setTimeout(upload, 60000);
+    }
+    busy = false;
+    if (again){ again = false; schedule(); }
+  }
+  function schedule(){ if (!on()) return; clearTimeout(timer); timer = setTimeout(upload, 3000); }
+
+  async function connect(){
+    const repo = $('cloudRepo').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\.git$/,'').replace(/\/$/,'');
+    const token = $('cloudToken').value.trim();
+    if (!/^[\w.-]+\/[\w.-]+$/.test(repo)){ status(tr('Escreva o repositório assim: usuario/nome-do-repositorio'), 'err'); return; }
+    if (!token){ status(tr('Cole a chave de acesso do GitHub.'), 'err'); return; }
+    cfg = {repo, token, ready:false}; sha = null; lastSent = null;
+    status(tr('Conectando…'), 'busy');
+    try {
+      const check = await fetch('https://api.github.com/repos/' + repo, {headers:{'Authorization':'Bearer ' + token, 'Accept':'application/vnd.github+json'}});
+      if (check.status === 401) throw new Error('auth');
+      if (check.status === 404) throw new Error('notfound');
+      if (!check.ok) throw new Error('http ' + check.status);
+      const info = await check.json();
+      if (!info.private && !confirm(tr('Atenção: esse repositório é PÚBLICO, qualquer pessoa veria seus dados. Continuar mesmo assim?'))){ cfg = {}; status(tr('Use um repositório privado.'), 'err'); return; }
+      const remote = await fetchRemote();
+      if (remote && remote.data && remote.data.logs && confirm(tr('Encontrei um backup na nuvem. Quer trazer esses dados para este iPhone?\n\nOK = usar o backup da nuvem\nCancelar = manter os dados deste iPhone'))){
+        state = remote.data; normalizeState(); localStorage.setItem(KEY, JSON.stringify(state)); lastSent = JSON.stringify(state);
+      }
+      cfg.ready = true; saveCfg(); $('cloudToken').value = '';
+      drawCard(); renderAll(); upload();
+      toast(tr('Backup na nuvem ativado'));
+    } catch(e){
+      cfg = {}; saveCfg();
+      status(e.message === 'auth' ? tr('Chave inválida. Gere uma nova no GitHub e cole de novo.') : e.message === 'notfound' ? tr('Repositório não encontrado, ou a chave não tem acesso a ele.') : tr('Não consegui conectar. Confira a internet e tente de novo.'), 'err');
+    }
+  }
+
+  async function restore(){
+    if (!on()) return;
+    status(tr('Buscando backup…'), 'busy');
+    try {
+      const remote = await fetchRemote();
+      if (!remote){ status(tr('Ainda não há backup na nuvem.'), 'err'); return; }
+      if (!confirm(tr('Substituir os dados deste iPhone pelo backup da nuvem?'))){ drawCard(); return; }
+      state = remote.data; normalizeState(); localStorage.setItem(KEY, JSON.stringify(state)); lastSent = JSON.stringify(state);
+      renderAll(); drawCard(); toast(tr('Dados restaurados da nuvem'));
+    } catch(e){ status(e.message === 'auth' ? tr('A chave do GitHub não funcionou.') : tr('Não consegui buscar o backup agora.'), 'err'); }
+  }
+
+  function disconnect(){
+    if (!confirm(tr('Desligar o backup automático neste iPhone? Os backups que já estão no GitHub continuam lá.'))) return;
+    cfg = {repo: cfg.repo}; saveCfg(); drawCard();
+  }
+
+  $('cloudConnect').addEventListener('click', connect);
+  $('cloudNow').addEventListener('click', () => { lastSent = null; upload(); });
+  $('cloudRestore').addEventListener('click', restore);
+  $('cloudOff').addEventListener('click', disconnect);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && timer){ clearTimeout(timer); upload(); } });
+  window.addEventListener('online', () => schedule());
+  window.cloudSchedule = schedule;
+  drawCard();
+  if (on()) schedule();
+  return {drawCard, get on(){ return on(); }};
+})();
+
+/* ================================================================
+   NAVEGAÇÃO
+   ================================================================ */
+function go(v){
+  view = v;
+  document.body.dataset.view = v;
+  ['home','progress','history'].forEach(x => $('view-'+x).hidden = x !== v);
+  document.querySelectorAll('.tabbar [data-go]').forEach(b => b.classList.toggle('active', b.dataset.go === v));
+  if (v === 'progress') renderProgress();
+  if (v === 'history'){ renderHistory(); cloud.drawCard(); }
+  if (v === 'home') renderHome();
+  timer.syncIdle();
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { if (!$('exerciseSheet').hidden) closeSheet(); go(b.dataset.go); }));
+
+function renderAll(){ renderHome(); if (view === 'progress') renderProgress(); if (view === 'history') renderHistory(); }
+
+let toastTimer;
+function toast(msg){
+  let t = $('toast'); if (!t){ t = document.createElement('div'); t.id = 'toast'; document.body.appendChild(t); }
+  t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+/* ================================================================
+   MY RADIO
+   ================================================================ */
+(() => {
+  const stations = [
+    {name:'K-POP Workout', url:'https://stream.revma.ihrhls.com/zc9003/hls.m3u8'},
+    {name:'Cardio Mix', url:'https://stream.revma.ihrhls.com/zc7250/hls.m3u8'},
+    {name:'Lost 80s', url:'https://stream.revma.ihrhls.com/zc7934/hls.m3u8'},
+    {name:'iHeart80s', url:'https://stream.revma.ihrhls.com/zc5060/hls.m3u8'},
+    {name:'Hip Hop Workout', url:'https://stream.revma.ihrhls.com/zc7785/hls.m3u8'},
+    {name:'iHeart2000s', url:'https://stream.revma.ihrhls.com/zc6850/hls.m3u8'}
+  ];
+  const audioEl = $('radioAudio'), menu = $('radioMenu'), card = $('radioCard');
+  let current = 0, hls = null, loaded = false;
+  const draw = () => {
+    $('radioName').textContent = stations[current].name;
+    card.classList.toggle('playing', !audioEl.paused);
+    $('radioPlay').setAttribute('aria-label', audioEl.paused ? tr('Tocar rádio') : tr('Pausar rádio'));
+    [...$('radioStations').children].forEach((b,i) => b.classList.toggle('active', i === current));
+  };
+  const loadHls = () => new Promise((res, rej) => {
+    if (window.Hls) return res();
+    const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js'; s.onload = res; s.onerror = rej; document.head.appendChild(s);
+  });
+  async function load(i){
+    current = (i + stations.length) % stations.length;
+    if (hls){ hls.destroy(); hls = null; }
+    audioEl.pause();
+    const url = stations[current].url;
+    if (audioEl.canPlayType('application/vnd.apple.mpegurl')) audioEl.src = url;
+    else {
+      try { await loadHls(); if (window.Hls && window.Hls.isSupported()){ hls = new window.Hls(); hls.loadSource(url); hls.attachMedia(audioEl); } else audioEl.src = url; }
+      catch(e){ audioEl.src = url; }
+    }
+    loaded = true; draw();
+  }
+  async function play(){
+    try { if (!loaded) await load(current); await audioEl.play(); }
+    catch(e){ $('radioName').textContent = tr('Toque para tentar de novo'); }
+    draw();
+  }
+  stations.forEach((s,i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = s.name; b.addEventListener('click', async () => { menu.hidden = true; const was = !audioEl.paused; await load(i); if (was) play(); }); $('radioStations').appendChild(b); });
+  $('radioPlay').addEventListener('click', () => audioEl.paused ? play() : (audioEl.pause(), draw()));
+  $('radioPrev').addEventListener('click', async () => { const was = !audioEl.paused; await load(current-1); if (was) play(); });
+  $('radioNext').addEventListener('click', async () => { const was = !audioEl.paused; await load(current+1); if (was) play(); });
+  const toggleMenu = e => { e.stopPropagation(); menu.hidden = !menu.hidden; };
+  $('radioMenuBtn').addEventListener('click', toggleMenu);
+  $('radioStation').addEventListener('click', toggleMenu);
+  document.addEventListener('click', e => { if (!menu.hidden && !menu.contains(e.target)) menu.hidden = true; });
+  $('radioVolume').addEventListener('input', e => audioEl.volume = Number(e.target.value));
+  audioEl.volume = .75;
+  audioEl.addEventListener('play', draw); audioEl.addEventListener('pause', draw);
+  audioEl.addEventListener('error', () => { if (loaded) $('radioName').textContent = tr('Estação indisponível'); });
+  draw();
+})();
+
+/* ================================================================
+   iPhone: evita zoom acidental com dois dedos
+   ================================================================ */
+(() => {
+  const stop = e => { if (e.cancelable) e.preventDefault(); };
+  document.addEventListener('gesturestart', stop, {passive:false});
+  document.addEventListener('gesturechange', stop, {passive:false});
+  document.addEventListener('touchmove', e => { if (e.touches && e.touches.length > 1) stop(e); }, {passive:false});
+})();
+
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(() => {});
+
+/* Tela de boas-vindas: um toque em qualquer lugar abre o treino */
+(() => {
+  const s = $('splash'); if (!s) return;
+  const hide = () => { s.classList.add('hide'); setTimeout(() => s.remove(), 800); };
+  s.addEventListener('click', hide);
+  s.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') hide(); });
+})();
+
+go('home');
