@@ -1098,6 +1098,7 @@ const todayIntro = (() => {
       const m = norm(e.muscle), g = MUSCLE_GROUPS.find(g => g.terms.some(t => m.includes(t)));
       if (g && g.id !== 'cardio') byGroup[g.id] = (byGroup[g.id] || 0) + n;
     });
+    if (byGroup.shoulders && byGroup.reardelts){ byGroup.shoulders += byGroup.reardelts; delete byGroup.reardelts; }
     const muscles = Object.entries(byMuscle).sort((a,b) => b[1]-a[1]).slice(0,3).map(x => x[0]);
     const groups = Object.entries(byGroup).sort((a,b) => b[1]-a[1]).slice(0,2).map(x => MUSCLE_GROUPS.find(g => g.id === x[0]));
     const body = groups.length && BACK.includes(groups[0].id) ? 'body-back.jpg' : 'body-front.jpg';
