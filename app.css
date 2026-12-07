@@ -389,3 +389,37 @@ summary small{color:var(--gold);white-space:nowrap}
 .recovery-code{margin-top:12px;padding:14px;border-radius:14px;text-align:center;font:700 19px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.08em;color:var(--gold-hi);background:rgba(0,0,0,.3);border:1px dashed var(--line-strong);user-select:all;-webkit-user-select:all}
 .ac-restore{margin-top:12px;background:none}
 .ac-restore summary{padding:10px 0;color:var(--muted);font-size:14px;text-decoration:underline}
+
+/* ================================================================
+   TAMANHO COMPACTO (aprovado em 07/12): tudo ~15% menor
+   ================================================================ */
+body{font-size:14px}
+body:not(.timer-visible){--dock-h:128px}
+body.timer-visible{--dock-h:196px}
+.top{padding:2px 16px 10px;grid-template-columns:38px 1fr 38px}
+.logo{width:34px;height:30px}.avatar{width:38px;height:38px}
+.brand h1{font-size:22px}.brand p{font-size:9px;margin-top:3px}
+.days{gap:5px;margin-bottom:8px}.day{height:30px;font-size:11px;border-radius:9px}
+.hero{min-height:96px;padding:10px 16px;margin-bottom:8px}
+.hero h2{font-size:24px;margin:2px 0}.hero p{font-size:13px}.hero-date{font-size:11px}
+.card{padding:12px 14px;margin-bottom:10px;border-radius:15px}
+.progress-card .label{font-size:11px}.progress-card strong{font-size:16px}
+.bar{height:8px;margin:8px 0 6px}.progress-card .muted{font-size:12.5px;margin:0}
+.section-head{margin:14px 4px 8px}.section-head h3{font-size:15px}.section-head span{font-size:11px}
+.exercise-list{gap:8px}
+.ex-card{min-height:88px;grid-template-columns:38% 1fr 40px;border-radius:15px}
+.ex-num{font-size:14px}.ex-name{font-size:14.5px;margin:1px 0 2px}.ex-meta{font-size:12px}
+.ex-muscle img{width:32px;height:44px}.ex-check{width:24px;height:24px;top:8px;right:8px}.ex-check svg{width:14px;height:14px}
+.dock{padding-top:8px}
+.radio-card{min-height:52px;padding:5px 8px 5px 5px;border-radius:16px;margin-bottom:6px}
+.radio-art{width:40px;height:40px;border-radius:9px}.radio-text strong{font-size:12.5px}.radio-text span{font-size:11.5px}
+.round.outline{width:38px;height:38px}.plain{width:30px}
+.timer-card{min-height:60px;padding:6px 10px;border-radius:16px;margin-bottom:6px}
+.timer-ring{width:54px;height:54px}.timer-ring span{font-size:14px}.round.solid{width:42px;height:42px}.round.ghost{width:36px;height:36px}
+.tabbar{padding:5px 12px calc(var(--safe-b) + 4px);border-radius:20px 20px 0 0}
+.tabbar svg{width:22px;height:22px}.tabbar button{font-size:11px;gap:2px}
+.page-head{padding:2px 4px 10px}.page-head h2{font-size:24px}
+.sheet-title{padding:12px 4px 8px}.sheet-title h2{font-size:22px}.set-title{font-size:17px;margin-top:10px}
+.btn{min-height:44px;padding:10px 14px;font-size:14px;border-radius:13px}
+.weight-main strong{font-size:44px}.stats strong{font-size:26px}
+.popover{bottom:calc(132px + var(--safe-b))!important}
