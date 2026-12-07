@@ -61,7 +61,11 @@ const EN = {
  'Tocar rádio':'Play radio','Pausar rádio':'Pause radio','Toque para tentar de novo':'Tap to try again','Estação indisponível':'Station unavailable',
  'Marcar {x} como feito':'Mark {x} as done','Peitoral':'Chest','Ombros':'Shoulders','Bíceps':'Biceps','Tríceps':'Triceps','Abdômen':'Abs','Oblíquos':'Obliques',
  'Trapézio':'Traps','Costas':'Back','Glúteos':'Glutes','Quadríceps':'Quads','Posteriores':'Hamstrings','Panturrilhas':'Calves','Condicionamento':'Conditioning',
- 'Nenhum peso registrado ainda':'No weight logged yet'
+ 'Nenhum peso registrado ainda':'No weight logged yet',
+ 'BACKUP NA NUVEM':'CLOUD BACKUP','Seus treinos são salvos automaticamente. Guarde este código: ele traz tudo de volta se você trocar de celular.':'Your workouts are saved automatically. Keep this code: it brings everything back if you switch phones.',
+ 'Trocou de celular? Restaurar com um código':'New phone? Restore with a code','CÓDIGO DE RECUPERAÇÃO':'RECOVERY CODE','Restaurar':'Restore',
+ 'Digite o código de recuperação completo.':'Enter the full recovery code.','Código não encontrado. Confira e tente de novo.':'Code not found. Check it and try again.',
+ 'Substituir os dados deste iPhone pelo backup desse código?':'Replace this iPhone’s data with the backup for this code?','Preparando o primeiro backup…':'Getting the first backup ready…'
 };
 const tr = (s, vars) => { let out = (LANG === 'en' && EN[s] !== undefined) ? EN[s] : s; if (vars) out = out.replace(/\{(\w+)\}/g, (_, k) => vars[k]); return out; };
 
@@ -725,6 +729,136 @@ const cloud = (() => {
 })();
 
 /* ================================================================
+   BACKUP AUTOMÁTICO (Firebase) — sem nenhuma configuração para quem usa
+   Liga sozinho quando o config.js tem "firebase". Cada aparelho recebe um
+   código de recuperação; os dados ficam em backups/{código} no Firestore.
+   ================================================================ */
+const autoCloud = (() => {
+  const FB = APP.firebase;
+  if (!FB || !FB.apiKey) return {draw(){}};
+  const SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
+  const CODE_KEY = KEY + '_recovery_code';
+  const SYNC_KEY = KEY + '_autocloud';
+  const ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const makeCode = () => { const r = new Uint32Array(12); crypto.getRandomValues(r); let c = ''; for (let i = 0; i < 12; i++){ c += ABC[r[i] % 32]; if (i % 4 === 3 && i < 11) c += '-'; } return (APP.codePrefix || 'MT') + '-' + c; };
+  const cleanCode = s => String(s || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').trim();
+  let code = localStorage.getItem(CODE_KEY);
+  if (!code){ code = makeCode(); try { localStorage.setItem(CODE_KEY, code); } catch(e){} }
+  let meta; try { meta = JSON.parse(localStorage.getItem(SYNC_KEY) || '{}'); } catch(e){ meta = {}; }
+  meta.photos = meta.photos || {};
+  const saveMeta = () => { try { localStorage.setItem(SYNC_KEY, JSON.stringify(meta)); } catch(e){} };
+  let fbp = null, timer = null, busy = false, again = false, lastSent = null, lastError = '';
+
+  function ready(){
+    if (fbp) return fbp;
+    fbp = (async () => {
+      const [{initializeApp}, auth, fs] = await Promise.all([import(SDK + 'firebase-app.js'), import(SDK + 'firebase-auth.js'), import(SDK + 'firebase-firestore.js')]);
+      const app = initializeApp(FB);
+      const a = auth.getAuth(app);
+      if (!a.currentUser) await auth.signInAnonymously(a);
+      return {fs, db: fs.getFirestore(app)};
+    })();
+    fbp.catch(() => { fbp = null; });
+    return fbp;
+  }
+  /* fotos vão em documentos separados (limite de tamanho do Firestore) */
+  function ensurePhotoIds(){
+    let changed = false;
+    state.progressPhotos.forEach(p => { if (p && !p.id){ p.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8); changed = true; } });
+    if (changed) localStorage.setItem(KEY, JSON.stringify(state));
+  }
+  function slimState(){
+    const copy = JSON.parse(JSON.stringify(state));
+    copy.progressPhotos = (copy.progressPhotos || []).map(p => ({id:p.id, position:p.position, date:p.date}));
+    return JSON.stringify(copy);
+  }
+  async function upload(){
+    if (busy){ again = true; return; }
+    ensurePhotoIds();
+    const body = slimState();
+    const photoIds = state.progressPhotos.map(p => p.id);
+    const photosPending = photoIds.some(id => !meta.photos[id]) || Object.keys(meta.photos).some(id => !photoIds.includes(id));
+    if (body === lastSent && !photosPending) return;
+    busy = true; draw();
+    try {
+      const {fs, db} = await ready();
+      const ref = fs.doc(db, 'backups', code);
+      for (const p of state.progressPhotos){
+        if (meta.photos[p.id]) continue;
+        await fs.setDoc(fs.doc(db, 'backups', code, 'photos', p.id), {position:p.position, date:p.date, data:p.data});
+        meta.photos[p.id] = 1; saveMeta();
+      }
+      for (const id of Object.keys(meta.photos)){
+        if (photoIds.includes(id)) continue;
+        await fs.deleteDoc(fs.doc(db, 'backups', code, 'photos', id));
+        delete meta.photos[id]; saveMeta();
+      }
+      await fs.setDoc(ref, {app: APP.slug || '', name: APP.name || '', updatedAt: fs.serverTimestamp(), state: body});
+      lastSent = body; meta.last = Date.now(); lastError = ''; saveMeta();
+    } catch(e){
+      lastError = navigator.onLine === false ? 'offline' : 'error';
+      clearTimeout(timer); timer = setTimeout(upload, 60000);
+    }
+    busy = false; draw();
+    if (again){ again = false; schedule(); }
+  }
+  function schedule(){ clearTimeout(timer); timer = setTimeout(upload, 3000); }
+
+  async function restore(){
+    const input = $('acCodeInput'), other = cleanCode(input && input.value);
+    if (!other || other.length < 10){ acStatus(tr('Digite o código de recuperação completo.'), 'err'); return; }
+    acStatus(tr('Buscando backup…'), 'busy');
+    try {
+      const {fs, db} = await ready();
+      const snap = await fs.getDoc(fs.doc(db, 'backups', other));
+      if (!snap.exists()){ acStatus(tr('Código não encontrado. Confira e tente de novo.'), 'err'); return; }
+      if (!confirm(tr('Substituir os dados deste iPhone pelo backup desse código?'))){ draw(); return; }
+      const data = JSON.parse(snap.data().state);
+      const photos = await fs.getDocs(fs.collection(db, 'backups', other, 'photos'));
+      const byId = {}; photos.forEach(d => byId[d.id] = d.data());
+      data.progressPhotos = (data.progressPhotos || []).filter(p => byId[p.id]).map(p => ({...p, data: byId[p.id].data}));
+      state = data; normalizeState(); localStorage.setItem(KEY, JSON.stringify(state));
+      code = other; localStorage.setItem(CODE_KEY, code);
+      meta = {photos: Object.fromEntries(data.progressPhotos.map(p => [p.id, 1])), last: Date.now()}; saveMeta();
+      lastSent = slimState();
+      renderAll(); draw(); toast(tr('Dados restaurados da nuvem'));
+    } catch(e){ acStatus(tr('Não consegui buscar o backup agora.'), 'err'); }
+  }
+
+  function acStatus(msg, kind){ const el = $('acStatus'); if (el){ el.textContent = msg; el.dataset.kind = kind || ''; } }
+  const fmtTime = t => new Date(t).toLocaleString(LOCALE, {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'});
+  function draw(){
+    let card = $('autoCloudCard');
+    if (!card){
+      const gh = $('cloudCard'); if (gh) gh.hidden = true;
+      card = document.createElement('section'); card.className = 'card cloud-card'; card.id = 'autoCloudCard';
+      card.innerHTML = `<div class="row-between"><span class="label">${tr('BACKUP NA NUVEM')}</span><span class="cloud-dot" aria-hidden="true"></span></div>
+        <p class="cloud-status" id="acStatus" aria-live="polite"></p>
+        <p class="muted">${tr('Seus treinos são salvos automaticamente. Guarde este código: ele traz tudo de volta se você trocar de celular.')}</p>
+        <div class="recovery-code" id="acCode"></div>
+        <details class="ac-restore"><summary>${tr('Trocou de celular? Restaurar com um código')}</summary>
+          <label class="field">${tr('CÓDIGO DE RECUPERAÇÃO')}<input id="acCodeInput" type="text" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="${(APP.codePrefix||'MT')}-XXXX-XXXX-XXXX"></label>
+          <button type="button" class="btn full" id="acRestore">${tr('Restaurar')}</button>
+        </details>`;
+      const host = $('historyDashboard'); host.parentNode.insertBefore(card, host.nextSibling);
+      $('acRestore').addEventListener('click', restore);
+    }
+    $('acCode').textContent = code;
+    if (busy) acStatus(tr('Salvando na nuvem…'), 'busy');
+    else if (lastError === 'offline') acStatus(tr('Sem internet. O backup sai quando a conexão voltar.'), 'err');
+    else if (lastError) acStatus(tr('Não foi possível salvar agora. Vou tentar de novo.'), 'err');
+    else acStatus(meta.last ? tr('Último backup: ') + fmtTime(meta.last) : tr('Preparando o primeiro backup…'), meta.last ? 'ok' : 'busy');
+  }
+
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && timer){ clearTimeout(timer); upload(); } });
+  window.addEventListener('online', schedule);
+  const prev = window.cloudSchedule;
+  window.cloudSchedule = () => { prev && prev(); schedule(); };
+  schedule();
+  return {draw};
+})();
+
+/* ================================================================
    NAVEGAÇÃO
    ================================================================ */
 function go(v){
@@ -733,7 +867,7 @@ function go(v){
   ['home','progress','history'].forEach(x => $('view-'+x).hidden = x !== v);
   document.querySelectorAll('.tabbar [data-go]').forEach(b => b.classList.toggle('active', b.dataset.go === v));
   if (v === 'progress') renderProgress();
-  if (v === 'history'){ renderHistory(); cloud.drawCard(); }
+  if (v === 'history'){ renderHistory(); cloud.drawCard(); autoCloud.draw(); }
   if (v === 'home') renderHome();
   timer.syncIdle();
   window.scrollTo(0, 0);

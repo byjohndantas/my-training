@@ -16,16 +16,21 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 FRIENDS = {
     "john-nail": {
-        "name": "John Nail", "firstName": "John", "photo": "./john-nail-profile.png",
+        "name": "John Nail", "firstName": "John", "photo": "./john-nail-profile.png", "codePrefix": "NAIL",
         "storageKey": "jd_my_training_john_nail_v1",
     },
     "caio-menegao": {
-        "name": "Caio Menegão", "firstName": "Caio", "photo": "./caio-menegao-profile.jpg",
+        "name": "Caio Menegão", "firstName": "Caio", "photo": "./caio-menegao-profile.jpg", "codePrefix": "CAIO",
         "storageKey": "jd_my_training_caio_menegao_v1",
     },
 }
 
 ROOT_PHOTO = "./assets/569FEEA4-0FBF-4EDF-BADD-3FD5338B8540.jpeg"
+
+# Backup automático (Firebase). Esta configuração é pública por natureza:
+# identifica o projeto, não dá acesso sozinha. A proteção está nas regras do Firestore.
+_fb = ROOT / "tools" / "firebase-config.json"
+FIREBASE = json.loads(_fb.read_text()) if _fb.exists() else None
 
 # Textos fixos da página (português -> inglês)
 HTML_EN = [
@@ -111,7 +116,8 @@ def build(slug, f):
     folder = ROOT / slug
     workouts, images = read_existing_plan(folder)
     cfg = {
-        "lang": "en", "name": f["name"], "firstName": f["firstName"],
+        "lang": "en", "slug": slug, "name": f["name"], "firstName": f["firstName"], "codePrefix": f["codePrefix"],
+        "firebase": FIREBASE,
         "storageKey": f["storageKey"], "cloudKey": f["storageKey"] + "_cloud",
         "backupFile": f"backup-{slug}.json", "backupName": f"my-training-{slug}-backup",
         "defaultRepo": "", "assets": "../assets/", "defaultWeight": None, "defaultHeight": None,

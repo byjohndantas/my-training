@@ -1,8 +1,18 @@
 /* My Training — John Nail (language, name, workouts and exercise photos) */
 window.APP_CONFIG = {
  "lang": "en",
+ "slug": "john-nail",
  "name": "John Nail",
  "firstName": "John",
+ "codePrefix": "NAIL",
+ "firebase": {
+  "apiKey": "AIzaSyBm8ISp5TCW0ZCHxTvROughe-XPoyV_WfY",
+  "authDomain": "my-training-15c0d.firebaseapp.com",
+  "projectId": "my-training-15c0d",
+  "storageBucket": "my-training-15c0d.firebasestorage.app",
+  "messagingSenderId": "434256536584",
+  "appId": "1:434256536584:web:16f4aa614160ce77d89dbd"
+ },
  "storageKey": "jd_my_training_john_nail_v1",
  "cloudKey": "jd_my_training_john_nail_v1_cloud",
  "backupFile": "backup-john-nail.json",

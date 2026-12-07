@@ -386,3 +386,6 @@ summary small{color:var(--gold);white-space:nowrap}
 .cloud-card:has(.cloud-status[data-kind=ok]) .cloud-dot{background:#7fc070;box-shadow:0 0 10px #7fc070}
 .cloud-card:has(.cloud-status[data-kind=err]) .cloud-dot{background:#e0785a}
 .link-btn{display:block;margin:14px auto 0;font-size:13px;color:var(--dim);text-decoration:underline}
+.recovery-code{margin-top:12px;padding:14px;border-radius:14px;text-align:center;font:700 19px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.08em;color:var(--gold-hi);background:rgba(0,0,0,.3);border:1px dashed var(--line-strong);user-select:all;-webkit-user-select:all}
+.ac-restore{margin-top:12px;background:none}
+.ac-restore summary{padding:10px 0;color:var(--muted);font-size:14px;text-decoration:underline}
