@@ -1122,4 +1122,12 @@ function toast(msg){
 
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(() => {});
 
+/* Tela de boas-vindas: um toque em qualquer lugar abre o treino */
+(() => {
+  const s = $('splash'); if (!s) return;
+  const hide = () => { s.classList.add('hide'); setTimeout(() => s.remove(), 800); };
+  s.addEventListener('click', hide);
+  s.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') hide(); });
+})();
+
 go('home');

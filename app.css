@@ -344,3 +344,31 @@ summary small{color:var(--gold);white-space:nowrap}
   .round.ghost{display:none}
   .timer-text strong{font-size:13px}
 }
+
+/* ---------- tela de boas-vindas ---------- */
+#splash{
+  position:fixed;inset:0;z-index:100;display:grid;place-items:center;cursor:pointer;
+  background:radial-gradient(60% 40% at 50% 42%,rgba(200,130,60,.24),transparent 70%),var(--bg);
+  transition:opacity .6s ease,visibility .6s;
+}
+#splash.hide{opacity:0;visibility:hidden}
+.splash-inner{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 24px}
+.splash-inner > *{opacity:0;animation:splashUp .9s cubic-bezier(.2,.7,.2,1) forwards}
+#splash h1{margin:0;font:600 36px/1 var(--serif);letter-spacing:.1em;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+#splash p{margin:12px 0 44px;font-size:11px;letter-spacing:.42em;color:var(--muted);animation-delay:.12s}
+.splash-photo{width:150px;height:150px;border-radius:50%;padding:3px;background:var(--gold-grad);box-shadow:0 0 50px rgba(232,173,99,.28);animation-delay:.25s}
+.splash-photo img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--bg)}
+.splash-hi{margin-top:26px;font-size:19px;font-weight:600;animation-delay:.4s}
+.splash-hi span{color:var(--gold)}
+.splash-cta{
+  margin-top:46px;padding:17px 40px;border-radius:40px;
+  font-size:16px;font-weight:800;letter-spacing:.2em;color:#25160a;background:var(--gold-grad);
+  animation:splashUp .9s .6s cubic-bezier(.2,.7,.2,1) forwards,ctaGlow 1.6s 1.5s ease-in-out infinite;
+}
+.splash-cta b{display:inline-block;margin-left:6px;animation:ctaArrow 1.6s 1.5s ease-in-out infinite}
+@keyframes splashUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes ctaGlow{
+  0%,100%{box-shadow:0 0 0 0 rgba(232,173,99,.55),0 0 18px rgba(232,173,99,.35);filter:brightness(1)}
+  50%{box-shadow:0 0 0 14px rgba(232,173,99,0),0 0 40px rgba(246,211,154,.75);filter:brightness(1.18)}
+}
+@keyframes ctaArrow{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
