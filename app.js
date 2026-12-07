@@ -437,6 +437,7 @@ const timer = (() => {
     /* Só aparece dentro de um exercício, ou enquanto um descanso está em andamento/pausado */
     const resting = !!interval || (!!endAt && remaining > 0);
     document.body.classList.toggle('timer-visible', view === 'home' && (sheetIndex !== null || resting));
+    if (window.onTimerDraw) window.onTimerDraw();
   }
   function stop(){ if (interval){ clearInterval(interval); interval = null; } }
   function tick(){
@@ -450,7 +451,7 @@ const timer = (() => {
     }
     draw();
   }
-  function run(){ audio(); stop(); endAt = Date.now() + remaining*1000; lastBeep = 6; interval = setInterval(tick, 200); draw(); }
+  function run(){ audio(); stop(); endAt = Date.now() + remaining*1000; lastBeep = 6; interval = setInterval(tick, 200); if (window.onTimerStart) window.onTimerStart(mode); draw(); }
 
   return {
     focus(i){ if (interval) return; idx = i; mode = 'rest'; total = remaining = restOf(currentEx()); endAt = 0; draw(); },
@@ -465,7 +466,14 @@ const timer = (() => {
     reset(){ stop(); onDone = null; mode = 'rest'; endAt = 0; idx = null; const ex = currentEx(); total = remaining = restOf(ex); draw(); },
     get index(){ return idx; },
     isIdle(){ return !interval && !(endAt && remaining > 0); },
-    exIndex(){ currentEx(); return idx; }
+    exIndex(){ currentEx(); return idx; },
+    info(){ return {idx, total, remaining, mode, running: !!interval, finished: remaining === 0 && !!endAt && !interval, time: fmt(remaining)}; },
+    adjust(d){
+      if (interval){ endAt += d*1000; remaining = Math.max(0, Math.ceil((endAt - Date.now())/1000)); }
+      else remaining = Math.max(0, remaining + d);
+      total = Math.max(total, remaining); draw();
+    },
+    skip(){ stop(); onDone = null; mode = 'rest'; remaining = 0; endAt = 0; idx = null; const ex = currentEx(); total = remaining = restOf(ex); draw(); }
   };
 })();
 $('timerToggle').addEventListener('click', () => {
@@ -516,6 +524,70 @@ function askWeight(i, k, ex, l, current, total){
   $('askSkip').onclick = () => { box.hidden = true; timer.toggle(); };
 }
 $('timerReset').addEventListener('click', () => { const i = timer.index; timer.reset(); if (i !== null) timer.focus(i); });
+
+
+/* ================================================================
+   DESCANSO EM TELA CHEIA (opção 1, aprovada em 07/12)
+   Abre sozinho quando o descanso começa. "Minimizar" volta ao app
+   com o cronômetro pequeno; tocar nele reabre a tela cheia.
+   ================================================================ */
+(() => {
+  let open = false, closeTimer = null;
+  const el = document.createElement('section');
+  el.id = 'restFocus'; el.className = 'rest-focus'; el.hidden = true;
+  el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', tr('Descanso'));
+  el.innerHTML = `
+    <button type="button" class="rf-min" id="rfMin"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>${tr('Minimizar')}</button>
+    <div class="rf-body">
+      <span class="rf-kicker" id="rfKicker">REST TIME</span>
+      <h3 class="rf-ex" id="rfEx"></h3>
+      <span class="rf-sub" id="rfSub"></span>
+      <div class="rf-ring" id="rfRing"><div><b id="rfTime">00:00</b><small id="rfState"></small></div></div>
+      <div class="rf-ctl">
+        <button type="button" class="rf-s" id="rfMinus" aria-label="${tr('Menos 15 segundos')}">−15s</button>
+        <button type="button" class="rf-p" id="rfToggle" aria-label="${tr('Pausar')}">
+          <svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+          <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+        </button>
+        <button type="button" class="rf-s" id="rfPlus" aria-label="${tr('Mais 15 segundos')}">+15s</button>
+      </div>
+      <button type="button" class="rf-skip" id="rfSkip">${tr('Pular descanso')}</button>
+    </div>`;
+  document.body.appendChild(el);
+
+  function show(){ clearTimeout(closeTimer); open = true; el.hidden = false; document.body.classList.add('rest-open'); sync(); }
+  function hide(){ clearTimeout(closeTimer); open = false; el.hidden = true; document.body.classList.remove('rest-open'); }
+
+  function sync(){
+    if (!open) return;
+    const t = timer.info(), day = WORKOUTS[selected], ex = day.exercises[t.idx] || day.exercises[0];
+    const l = state.logs[day.id + '_' + t.idx] || {};
+    const sets = Math.max(1, parseInt(ex.sets,10) || 1), done = Math.min(sets, Number(l.activeSetIndex) || 0);
+    const w = done > 0 && l.sets && l.sets[done-1] ? l.sets[done-1].weight : '';
+    $('rfKicker').textContent = t.mode === 'timed' ? 'EXECUTION' : 'REST TIME';
+    $('rfEx').textContent = ex.name;
+    $('rfSub').textContent = tr('Série {a} de {b} concluída', {a: done, b: sets}) + (w && w !== 'PC' ? ' · ' + w + ' lb' : '');
+    $('rfTime').textContent = t.time;
+    $('rfRing').style.setProperty('--p', (t.total ? (1 - t.remaining/t.total) * 100 : 0) + '%');
+    el.classList.toggle('running', t.running);
+    el.classList.toggle('finished', t.finished);
+    $('rfState').textContent = t.finished ? tr('PRÓXIMA SÉRIE!') : t.running ? tr('DESCANSANDO') : tr('PAUSADO');
+    $('rfToggle').setAttribute('aria-label', t.running ? tr('Pausar') : tr('Continuar'));
+    if (t.finished && !closeTimer) closeTimer = setTimeout(hide, 3500);
+  }
+
+  window.onTimerDraw = sync;
+  window.onTimerStart = mode => { if (mode === 'rest') show(); };
+  $('rfMin').addEventListener('click', hide);
+  $('rfToggle').addEventListener('click', () => timer.toggle());
+  $('rfMinus').addEventListener('click', () => timer.adjust(-15));
+  $('rfPlus').addEventListener('click', () => timer.adjust(15));
+  $('rfSkip').addEventListener('click', () => { timer.skip(); hide(); });
+  el.addEventListener('click', e => { if (el.classList.contains('finished') && !e.target.closest('button')) hide(); });
+  /* tocar no cronômetro pequeno reabre a tela cheia */
+  ['timerRing', 'timerLabel', 'timerSub'].forEach(id => $(id).addEventListener('click', () => { if (!timer.isIdle()) show(); }));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && open) hide(); });
+})();
 
 /* ================================================================
    MY PROGRESS
