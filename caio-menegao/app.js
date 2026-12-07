@@ -61,7 +61,7 @@ const EN = {
  'Tocar rádio':'Play radio','Pausar rádio':'Pause radio','Toque para tentar de novo':'Tap to try again','Estação indisponível':'Station unavailable',
  'Marcar {x} como feito':'Mark {x} as done','Peitoral':'Chest','Ombros':'Shoulders','Bíceps':'Biceps','Tríceps':'Triceps','Abdômen':'Abs','Oblíquos':'Obliques',
  'Trapézio':'Traps','Costas':'Back','Glúteos':'Glutes','Quadríceps':'Quads','Posteriores':'Hamstrings','Panturrilhas':'Calves','Condicionamento':'Conditioning',
- 'Nenhum peso registrado ainda':'No weight logged yet',
+ 'Nenhum peso registrado ainda':'No weight logged yet','Qual peso você usou?':'What weight did you use?','Registrar e iniciar descanso':'Log and start rest','Descansar sem registrar':'Rest without logging',
  'BACKUP NA NUVEM':'CLOUD BACKUP','Seus treinos são salvos automaticamente. Guarde este código: ele traz tudo de volta se você trocar de celular.':'Your workouts are saved automatically. Keep this code: it brings everything back if you switch phones.',
  'Trocou de celular? Restaurar com um código':'New phone? Restore with a code','CÓDIGO DE RECUPERAÇÃO':'RECOVERY CODE','Restaurar':'Restore',
  'Digite o código de recuperação completo.':'Enter the full recovery code.','Código não encontrado. Confira e tente de novo.':'Code not found. Check it and try again.',
@@ -463,10 +463,58 @@ const timer = (() => {
       run();
     },
     reset(){ stop(); onDone = null; mode = 'rest'; endAt = 0; idx = null; const ex = currentEx(); total = remaining = restOf(ex); draw(); },
-    get index(){ return idx; }
+    get index(){ return idx; },
+    isIdle(){ return !interval && !(endAt && remaining > 0); },
+    exIndex(){ currentEx(); return idx; }
   };
 })();
-$('timerToggle').addEventListener('click', () => timer.toggle());
+$('timerToggle').addEventListener('click', () => {
+  /* Antes de descansar, garante que a carga da série foi registrada */
+  if (timer.isIdle()){
+    const i = timer.exIndex(), day = WORKOUTS[selected], ex = day.exercises[i];
+    const k = day.id + '_' + i, l = sessionLog(day.id, i, ex);
+    const total = Math.max(1, parseInt(ex.sets,10) || 1), current = Math.min(total, Number(l.activeSetIndex) || 0);
+    if (current < total && ex.type !== 'timed'){
+      if (ex.type === 'bodyweight'){ l.sets[current].weight = l.sets[current].weight || 'PC'; advanceSet(k, ex, l, current, total); if (current + 1 < total) timer.startRest(i); return; }
+      askWeight(i, k, ex, l, current, total); return;
+    }
+  }
+  timer.toggle();
+});
+
+function askWeight(i, k, ex, l, current, total){
+  let box = $('weightAsk');
+  if (!box){
+    box = document.createElement('div'); box.id = 'weightAsk'; box.className = 'ask-overlay';
+    box.innerHTML = `<div class="ask-card" role="dialog" aria-modal="true" aria-labelledby="askTitle">
+      <span class="label gold" id="askSub"></span>
+      <h3 id="askTitle">${tr('Qual peso você usou?')}</h3>
+      <p class="muted" id="askName"></p>
+      <label class="weight-input">${tr('CARGA (LB)')}<input id="askInput" inputmode="decimal" placeholder="${tr('Digite o peso')}"></label>
+      <p class="set-hint" id="askHint"></p>
+      <button type="button" class="btn primary full" id="askSave">${tr('Registrar e iniciar descanso')}</button>
+      <button type="button" class="link-btn" id="askSkip">${tr('Descansar sem registrar')}</button>
+    </div>`;
+    document.body.appendChild(box);
+    box.addEventListener('click', e => { if (e.target === box) box.hidden = true; });
+  }
+  const prev = previousSets(k);
+  const guess = l.sets[current].weight || (current > 0 && l.sets[current-1].weight) || (prev && prev.sets[current] && prev.sets[current].weight) || '';
+  $('askSub').textContent = tr('SÉRIE {a} DE {b}', {a: current+1, b: total});
+  $('askName').textContent = ex.name;
+  $('askInput').value = guess; $('askHint').textContent = '';
+  box.hidden = false;
+  setTimeout(() => { $('askInput').focus(); $('askInput').select(); }, 50);
+  $('askSave').onclick = () => {
+    const v = $('askInput').value.trim();
+    if (!v){ $('askHint').textContent = tr('Informe a carga para registrar a série.'); $('askInput').focus(); return; }
+    l.sets[current].weight = v; box.hidden = true;
+    advanceSet(k, ex, l, current, total);
+    if (current + 1 < total) timer.startRest(i);
+  };
+  $('askInput').onkeydown = e => { if (e.key === 'Enter') $('askSave').click(); };
+  $('askSkip').onclick = () => { box.hidden = true; timer.toggle(); };
+}
 $('timerReset').addEventListener('click', () => { const i = timer.index; timer.reset(); if (i !== null) timer.focus(i); });
 
 /* ================================================================

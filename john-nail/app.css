@@ -423,3 +423,9 @@ body.timer-visible{--dock-h:196px}
 .btn{min-height:44px;padding:10px 14px;font-size:14px;border-radius:13px}
 .weight-main strong{font-size:44px}.stats strong{font-size:26px}
 .popover{bottom:calc(132px + var(--safe-b))!important}
+
+/* ---------- pergunta do peso antes do descanso ---------- */
+.ask-overlay{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);padding:0 10px calc(var(--safe-b) + 10px)}
+.ask-card{width:100%;max-width:500px;padding:18px 18px 10px;border-radius:22px;background:linear-gradient(160deg,#2a1f17,#17110d);border:1px solid var(--line-strong);box-shadow:0 -10px 40px rgba(0,0,0,.6);animation:sheetIn .22s ease-out}
+.ask-card h3{margin:6px 0 2px;font:600 22px var(--serif)}
+.ask-card .muted{margin:0 0 4px}
