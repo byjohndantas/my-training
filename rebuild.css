@@ -150,3 +150,155 @@ button.primary,#completeDay,.actions .primary,.complete-set{background:linear-gr
 #myRadioMenu .mr-heading{color:var(--ui-champagne)!important;letter-spacing:.2em!important}
 #hubCurrentLabel{font:500 18px Georgia,serif!important;color:#e9d8bb!important}
 @media(max-width:380px){.hero{padding:28px 16px 22px!important}.profile-avatar{width:72px!important;height:72px!important}.brand{letter-spacing:.12em!important}}
+
+
+/* MY TRAINING — APPROVED DARK LUXURY REFERENCE / FINAL VISUAL PASS */
+:root{
+  --ui-black:#0b0806;
+  --ui-chocolate:#21170f;
+  --ui-chocolate-2:#302217;
+  --ui-bronze:#a77d50;
+  --ui-champagne:#e4d2b1;
+  --ui-ivory:#f3eadb;
+  --ui-muted:#b8a58d;
+  --ui-hairline:rgba(228,210,177,.22);
+}
+html,body{background-color:var(--ui-black)!important}
+body{
+  background-image:
+    radial-gradient(ellipse at 50% -12%,rgba(151,111,67,.24),transparent 43%),
+    linear-gradient(180deg,#17100b 0%,#0d0907 72%,#090605 100%)!important;
+  color:var(--ui-ivory)!important;
+}
+.hero{
+  padding:30px 20px 23px!important;
+  border-bottom:1px solid var(--ui-hairline)!important;
+  background:linear-gradient(180deg,rgba(49,35,23,.48),rgba(13,9,7,.04))!important;
+}
+.hero .brand{
+  font:500 clamp(34px,8.5vw,45px) Georgia,"Times New Roman",serif!important;
+  letter-spacing:.17em!important;
+  color:#f4eadb!important;
+}
+.hero .eyebrow{color:#c4a477!important;letter-spacing:.34em!important}
+.hero .sub{color:#c4b197!important}
+.panel{
+  border:1px solid var(--ui-hairline)!important;
+  border-radius:20px!important;
+  background:linear-gradient(145deg,rgba(49,36,25,.97),rgba(24,17,12,.99))!important;
+  box-shadow:0 16px 40px rgba(0,0,0,.34),inset 0 1px rgba(255,246,226,.045)!important;
+}
+.toolbar b,.weight-kicker,.evolution-subtitle{color:var(--ui-champagne)!important}
+.toolbar strong{color:var(--ui-ivory)!important}
+.progressline{height:5px!important;background:#47372a!important;border:1px solid rgba(228,210,177,.13)!important}
+.progressline span{background:linear-gradient(90deg,#987249,#e8d8b9 56%,#b28c5d)!important;box-shadow:0 0 14px rgba(228,210,177,.2)!important}
+.daybtn{
+  border:1px solid var(--ui-hairline)!important;
+  background:linear-gradient(145deg,#332519,#1b130e)!important;
+  color:#e7dac6!important;
+}
+.daybtn.active{
+  background:linear-gradient(135deg,#ead9b8,#b49569)!important;
+  color:#21170f!important;border-color:#ead9b8!important;
+}
+.sectionhead{color:#f4eadb!important}
+#dayLabel{color:#c9a77a!important}
+#dayFocus{color:#c4b197!important}
+#exerciseList .exercise{
+  border:1px solid var(--ui-hairline)!important;
+  border-radius:18px!important;
+  background:linear-gradient(145deg,rgba(54,39,26,.97),rgba(25,18,13,.99))!important;
+  box-shadow:0 12px 30px rgba(0,0,0,.32),inset 0 1px rgba(255,246,226,.04)!important;
+}
+#exerciseList .exercise-visual img{
+  border:1px solid rgba(228,210,177,.25)!important;
+  border-radius:13px!important;
+}
+#exerciseList .exname{color:#f5ecdf!important}
+#exerciseList .meta,#exerciseList .details b{color:var(--ui-champagne)!important}
+#exerciseList .details,#exerciseList .set-entry{
+  border:1px solid rgba(228,210,177,.15)!important;
+  border-radius:13px!important;
+  background:linear-gradient(145deg,#1b140f,#100b08)!important;
+  color:#ded1bf!important;
+}
+#exerciseList .fields input,input,textarea{
+  border-color:var(--ui-hairline)!important;
+  background:#120d09!important;color:var(--ui-ivory)!important;
+}
+button,.actions button{
+  border-color:var(--ui-hairline)!important;
+  background:linear-gradient(145deg,#35271b,#1d150f)!important;
+  color:#f0e5d5!important;
+}
+button.primary,#completeDay,.actions .primary,.complete-set{
+  background:linear-gradient(135deg,#ead9b8,#b49569)!important;
+  border-color:#ead9b8!important;color:#21170f!important;
+}
+#exerciseList .rest-timer{
+  border:1px solid rgba(228,210,177,.3)!important;
+  border-radius:20px!important;
+  background:radial-gradient(ellipse at 50% 0%,rgba(228,210,177,.12),transparent 65%),linear-gradient(145deg,#332519,#130d09)!important;
+  box-shadow:0 12px 30px rgba(0,0,0,.38),inset 0 1px rgba(255,246,226,.06)!important;
+}
+#exerciseList .rest-ring-track{stroke:rgba(228,210,177,.2)!important}
+#exerciseList .rest-ring-progress{stroke:#e4d2b1!important;filter:drop-shadow(0 0 6px rgba(228,210,177,.35))!important}
+#exerciseList .rest-count{color:#f4e5c9!important}
+#myRadioDock{
+  left:50%!important;right:auto!important;
+  bottom:calc(88px + env(safe-area-inset-bottom))!important;
+  width:min(520px,calc(100% - 24px))!important;
+  transform:translateX(-50%)!important;
+  padding:10px 12px!important;
+  border:1px solid rgba(228,210,177,.3)!important;
+  border-radius:18px!important;
+  background:linear-gradient(145deg,rgba(53,39,26,.97),rgba(16,11,8,.99))!important;
+  box-shadow:0 14px 38px rgba(0,0,0,.58),inset 0 1px rgba(255,246,226,.07)!important;
+  backdrop-filter:blur(20px)!important;
+}
+#myRadioDock .mr-station{
+  color:#ead9bb!important;font-size:10px!important;letter-spacing:.15em!important;
+}
+#myRadioDock .mr-control{
+  border:1px solid rgba(228,210,177,.3)!important;
+  background:linear-gradient(145deg,#3a2b1d,#21170f)!important;
+  color:#f2e4cc!important;
+}
+#myRadioDock .mr-play{
+  background:linear-gradient(135deg,#ead9b8,#b49569)!important;
+  color:#21170f!important;
+}
+#myRadioMenu{
+  left:50%!important;right:auto!important;
+  bottom:calc(145px + env(safe-area-inset-bottom))!important;
+  width:min(520px,calc(100% - 24px))!important;
+  transform:translateX(-50%)!important;
+  border:1px solid var(--ui-hairline)!important;
+  background:linear-gradient(145deg,#35271b,#130d09)!important;
+  color:var(--ui-ivory)!important;
+}
+#myRadioMenu .mr-heading{color:var(--ui-champagne)!important;letter-spacing:.2em!important}
+#mainHub{
+  bottom:calc(10px + env(safe-area-inset-bottom))!important;
+  width:min(520px,calc(100% - 24px))!important;
+  border:1px solid rgba(228,210,177,.3)!important;
+  border-radius:19px!important;
+  background:linear-gradient(145deg,rgba(48,35,24,.97),rgba(15,10,8,.99))!important;
+  box-shadow:0 14px 38px rgba(0,0,0,.58),inset 0 1px rgba(255,246,226,.06)!important;
+  backdrop-filter:blur(20px)!important;
+}
+#mainHub .hub-choice{min-height:62px!important}
+#mainHub .hub-choice.active,#mainHub .hub-choice[aria-current="page"]{
+  background:linear-gradient(145deg,rgba(228,210,177,.17),rgba(167,125,80,.08))!important;
+}
+#mainHub strong{color:#eee3d2!important;letter-spacing:.16em!important}
+#mainHub small{color:#b9a58c!important}
+@media(max-width:380px){
+  .hero{padding:25px 15px 20px!important}
+  #myRadioDock{gap:6px!important;padding:8px 9px!important}
+  #myRadioDock .mr-control{width:31px!important;height:31px!important;min-width:31px!important}
+  #myRadioDock .mr-play{width:36px!important;height:36px!important;min-width:36px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #exerciseList .rest-ring-progress{filter:none!important}
+}
