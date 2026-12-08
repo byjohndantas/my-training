@@ -61,7 +61,7 @@ const EN = {
  'Tocar rádio':'Play radio','Pausar rádio':'Pause radio','Toque para tentar de novo':'Tap to try again','Estação indisponível':'Station unavailable',
  'Marcar {x} como feito':'Mark {x} as done','Peitoral':'Chest','Ombros':'Shoulders','Bíceps':'Biceps','Tríceps':'Triceps','Abdômen':'Abs','Oblíquos':'Obliques',
  'Trapézio':'Traps','Costas':'Back','Glúteos':'Glutes','Quadríceps':'Quads','Posteriores':'Hamstrings','Panturrilhas':'Calves','Condicionamento':'Conditioning',
- 'Nenhum peso registrado ainda':'No weight logged yet','Qual peso você usou?':'What weight did you use?',"Pernas":"Legs","Costas":"Back","Peito":"Chest","Sequência de dias":"Streaks","{n} dias seguidos":"{n}-day streak","Treine {n} dias seguidos. O domingo é descanso e não quebra a sequência.":"Train {n} days in a row. Sunday is a rest day and doesn’t break the streak.","Total de treinos":"Total workouts","Primeiro treino":"First workout","{n} treinos":"{n} workouts","Registre o seu primeiro treino.":"Log your first workout.","Complete {n} treinos.":"Complete {n} workouts.","Peso levantado":"Weight lifted","{n} lb levantadas":"{n} lb lifted","1 milhão de":"1 million","Some {n} lb levantadas (peso × repetições).":"Lift a total of {n} lb (weight × reps).","Recordes pessoais":"Personal records","Primeiro recorde":"First record","{n} recordes":"{n} records","Supere a sua melhor carga em um exercício.":"Beat your best weight on an exercise.","Faça isso {n} vezes.":"Do it {n} times.","Treine 16 dias em {m}.":"Train 16 days in {m}.","Desafio do mês":"Monthly challenge","Dias de treino":"Training days","Faça {n} treinos de {m}.":"Do {n} {m} workouts.","Especiais":"Specials","Semana perfeita":"Perfect week","Treine os 6 dias de uma semana, de segunda a sábado.":"Train all 6 days of a week, Monday to Saturday.","Ano completo":"Full year","Treine pelo menos 8 dias em todos os meses de {y}.":"Train at least 8 days in every month of {y}.","Treino cedo":"Early bird","Registre uma série antes das 7h da manhã.":"Log a set before 7 a.m.","Coruja":"Night owl","Registre uma série depois das 21h.":"Log a set after 9 p.m.","De volta!":"Welcome back!","Volte a treinar depois de 2 semanas parado.":"Get back to training after 2 weeks off.","Primeira foto":"First photo","Salve a sua primeira foto de evolução.":"Save your first progress photo.","Fechar":"Close","NOVA CONQUISTA":"NEW AWARD","CONQUISTADA":"EARNED","AINDA NÃO CONQUISTADA":"NOT EARNED YET","Conquistada em {d}":"Earned on {d}","Progresso: {a} de {b}":"Progress: {a} of {b}","INCRÍVEL!":"AWESOME!","ARRASTE PARA GIRAR":"DRAG TO SPIN","de":"of","Treinando desde {d}":"Training since {d}","SOBRE MIM":"ABOUT ME","TREINOS":"WORKOUTS","DIAS SEGUIDOS":"DAY STREAK","MEDALHAS":"AWARDS","encerrado":"ended",'Deltoide posterior':'Rear delts','TREINO DE HOJE':'TODAY’S WORKOUT','Hoje é dia de':'Today is','COMEÇAR TREINO':'START WORKOUT','Descanso':'Rest','Minimizar':'Minimize','Menos 15 segundos':'15 seconds less','Mais 15 segundos':'15 seconds more','Pular descanso':'Skip rest','Série {a} de {b} concluída':'Set {a} of {b} done','PRÓXIMA SÉRIE!':'NEXT SET!','DESCANSANDO':'RESTING','PAUSADO':'PAUSED','Continuar':'Resume','Registrar e iniciar descanso':'Log and start rest','Descansar sem registrar':'Rest without logging',
+ 'Nenhum peso registrado ainda':'No weight logged yet','Qual peso você usou?':'What weight did you use?',"ARRASTE PARA GIRAR · TOQUE PARA VIRAR":"DRAG TO SPIN · TAP TO FLIP","{n} dias seguidos de treino":"{n} days of training in a row","Primeiro treino concluído":"First workout completed","{n} treinos concluídos":"{n} workouts completed","Primeiro recorde pessoal":"First personal record","{n} recordes pessoais batidos":"{n} personal records beaten","16 dias de treino em {m}":"16 training days in {m}","{n} treinos de {m}":"{n} {m} workouts","Todos os meses de {y} treinados":"Trained every month of {y}","{n} semanas de treino completas":"{n} full training weeks","1 semana de treino completa":"1 full week of training","Treinou antes das 7h da manhã":"Trained before 7 a.m.","Treinou depois das 21h":"Trained after 9 p.m.","Voltou a treinar depois de 2 semanas":"Back to training after 2 weeks","Primeira foto de evolução":"First progress photo","Pernas":"Legs","Costas":"Back","Peito":"Chest","Sequência de dias":"Streaks","{n} dias seguidos":"{n}-day streak","Treine {n} dias seguidos. O domingo é descanso e não quebra a sequência.":"Train {n} days in a row. Sunday is a rest day and doesn’t break the streak.","Total de treinos":"Total workouts","Primeiro treino":"First workout","{n} treinos":"{n} workouts","Registre o seu primeiro treino.":"Log your first workout.","Complete {n} treinos.":"Complete {n} workouts.","Peso levantado":"Weight lifted","{n} lb levantadas":"{n} lb lifted","1 milhão de":"1 million","Some {n} lb levantadas (peso × repetições).":"Lift a total of {n} lb (weight × reps).","Recordes pessoais":"Personal records","Primeiro recorde":"First record","{n} recordes":"{n} records","Supere a sua melhor carga em um exercício.":"Beat your best weight on an exercise.","Faça isso {n} vezes.":"Do it {n} times.","Treine 16 dias em {m}.":"Train 16 days in {m}.","Desafio do mês":"Monthly challenge","Dias de treino":"Training days","Faça {n} treinos de {m}.":"Do {n} {m} workouts.","Especiais":"Specials","Semana perfeita":"Perfect week","Treine os 6 dias de uma semana, de segunda a sábado.":"Train all 6 days of a week, Monday to Saturday.","Ano completo":"Full year","Treine pelo menos 8 dias em todos os meses de {y}.":"Train at least 8 days in every month of {y}.","Treino cedo":"Early bird","Registre uma série antes das 7h da manhã.":"Log a set before 7 a.m.","Coruja":"Night owl","Registre uma série depois das 21h.":"Log a set after 9 p.m.","De volta!":"Welcome back!","Volte a treinar depois de 2 semanas parado.":"Get back to training after 2 weeks off.","Primeira foto":"First photo","Salve a sua primeira foto de evolução.":"Save your first progress photo.","Fechar":"Close","NOVA CONQUISTA":"NEW AWARD","CONQUISTADA":"EARNED","AINDA NÃO CONQUISTADA":"NOT EARNED YET","Conquistada em {d}":"Earned on {d}","Progresso: {a} de {b}":"Progress: {a} of {b}","INCRÍVEL!":"AWESOME!","ARRASTE PARA GIRAR":"DRAG TO SPIN","de":"of","Treinando desde {d}":"Training since {d}","SOBRE MIM":"ABOUT ME","TREINOS":"WORKOUTS","DIAS SEGUIDOS":"DAY STREAK","MEDALHAS":"AWARDS","encerrado":"ended",'Deltoide posterior':'Rear delts','TREINO DE HOJE':'TODAY’S WORKOUT','Hoje é dia de':'Today is','COMEÇAR TREINO':'START WORKOUT','Descanso':'Rest','Minimizar':'Minimize','Menos 15 segundos':'15 seconds less','Mais 15 segundos':'15 seconds more','Pular descanso':'Skip rest','Série {a} de {b} concluída':'Set {a} of {b} done','PRÓXIMA SÉRIE!':'NEXT SET!','DESCANSANDO':'RESTING','PAUSADO':'PAUSED','Continuar':'Resume','Registrar e iniciar descanso':'Log and start rest','Descansar sem registrar':'Rest without logging',
  'BACKUP NA NUVEM':'CLOUD BACKUP','Seus treinos são salvos automaticamente. Guarde este código: ele traz tudo de volta se você trocar de celular.':'Your workouts are saved automatically. Keep this code: it brings everything back if you switch phones.',
  'Trocou de celular? Restaurar com um código':'New phone? Restore with a code','CÓDIGO DE RECUPERAÇÃO':'RECOVERY CODE','Restaurar':'Restore',
  'Digite o código de recuperação completo.':'Enter the full recovery code.','Código não encontrado. Confira e tente de novo.':'Code not found. Check it and try again.',
@@ -1184,20 +1184,66 @@ const medals = (() => {
     return () => { alive = false; cancelAnimationFrame(raf); ctx.clearRect(0, 0, W, H); };
   }
 
-  /* -------- medalha 3D (camadas + brilho que segue o dedo) -------- */
-  function coinHTML(src){
+  /* -------- medalha 3D: camadas de espessura, brilho que segue o dedo e verso com informações -------- */
+  function feat(m){
+    const n = (m.id.match(/-(\d+)$/) || [])[1], id = m.id;
+    if (id.startsWith('streak-')) return tr('{n} dias seguidos de treino', {n});
+    if (id.startsWith('total-')) return n === '1' ? tr('Primeiro treino concluído') : tr('{n} treinos concluídos', {n});
+    if (id.startsWith('vol-')) return m.title;
+    if (id.startsWith('pr-')) return n === '1' ? tr('Primeiro recorde pessoal') : tr('{n} recordes pessoais batidos', {n});
+    if (id.startsWith('month-')) return tr('16 dias de treino em {m}', {m: m.title.toLowerCase()});
+    if (/^(legs|back|chest)-/.test(id)) return tr('{n} treinos de {m}', {n, m: MUSCLE_WORD[id.split('-')[0]].toLowerCase()});
+    if (id.startsWith('year-')) return tr('Todos os meses de {y} treinados', {y: id.slice(5)});
+    return {week: (state.medalCounts.week || 1) > 1 ? tr('{n} semanas de treino completas', {n: state.medalCounts.week}) : tr('1 semana de treino completa'),
+      early: tr('Treinou antes das 7h da manhã'), night: tr('Treinou depois das 21h'), comeback: tr('Voltou a treinar depois de 2 semanas'),
+      photo: tr('Primeira foto de evolução')}[id] || m.title;
+  }
+  /* formato do verso de cada medalha (ouro liso, para a frase gravada) */
+  function backShape(id){
+    if (id.startsWith('streak-')) return 'shield';
+    if (id.startsWith('pr-')) return 'trophy';
+    if (id.startsWith('month-')) return 'hexpoint';
+    if (id.startsWith('year-')) return 'star16';
+    if (id === 'week' || id === 'photo') return 'hexflat';
+    if (/^(legs|back|chest)-/.test(id) || id === 'early' || id === 'night') return 'arch';
+    return 'circle';
+  }
+  function coinHTML(src, m, has, when){
     const layers = Array.from({length: 10}, (_, i) => `<img class="coin-layer" src="${src}" alt="" style="transform:translateZ(${-(i+1) * 1.6}px);filter:brightness(${0.55 - i * 0.03}) saturate(.6)">`).join('');
-    return `<div class="coin">${layers}<img class="coin-face" src="${src}" alt=""><div class="coin-glare" style="-webkit-mask-image:url('${src}');mask-image:url('${src}')"></div></div>`;
+    const backText = has
+      ? `<span>MY TRAINING</span><b>${esc(feat(m))}</b>${when ? `<em>${esc(when)}</em>` : ''}<i>${esc(APP.name || 'John Dantas')}</i>`
+      : `<span>MY TRAINING</span><b>${esc(m.title)}</b><em>${esc(tr('Progresso: {a} de {b}', {a: fmtN(Math.min(m.cur, m.goal)), b: fmtN(m.goal)}))}</em>`;
+    return `<div class="coin">${layers}
+      <div class="coin-back shape-${backShape(m.id)}"><img src="${ASSETS}medals/back-${backShape(m.id)}.webp" alt=""><div class="coin-back-text">${backText}</div></div>
+      <img class="coin-face" src="${src}" alt="">
+      <div class="coin-glare" style="-webkit-mask-image:url('${src}');mask-image:url('${src}')"></div></div>`;
   }
   function makeDraggable(stage){
     const coin = stage.querySelector('.coin');
-    let rx = 0, ry = 0, dragging = false, sx = 0, sy = 0, idle = true, t0 = performance.now(), raf;
-    const apply = () => { coin.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`; coin.style.setProperty('--gx', (50 + ry * 1.2) + '%'); coin.style.setProperty('--gy', (40 - rx * 1.2) + '%'); };
-    const loop = now => { if (idle && !dragging){ const k = (now - t0) / 1000; ry = Math.sin(k * 1.1) * 16; rx = Math.sin(k * 0.8) * 6; apply(); } raf = requestAnimationFrame(loop); };
+    let rx = 0, ry = 0, base = 0, dragging = false, moved = 0, sx = 0, sy = 0, startRy = 0, idle = true, t0 = performance.now(), raf;
+    const apply = () => {
+      coin.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+      const f = ((ry % 360) + 540) % 360 - 180; // -180..180, 0 = frente
+      coin.style.setProperty('--gx', (50 + f * 0.9) + '%');
+    };
+    const loop = now => { if (idle && !dragging){ const k = (now - t0) / 1000; ry = base + Math.sin(k * 1.1) * 14; rx = Math.sin(k * 0.8) * 5; apply(); } raf = requestAnimationFrame(loop); };
     raf = requestAnimationFrame(loop);
-    stage.addEventListener('pointerdown', e => { dragging = true; idle = false; sx = e.clientX - ry * 3; sy = e.clientY + rx * 3; stage.setPointerCapture(e.pointerId); coin.style.transition = 'none'; });
-    stage.addEventListener('pointermove', e => { if (!dragging) return; ry = Math.max(-70, Math.min(70, (e.clientX - sx) / 3)); rx = Math.max(-45, Math.min(45, -(e.clientY - sy) / 3)); apply(); });
-    const up = () => { if (!dragging) return; dragging = false; coin.style.transition = 'transform .9s cubic-bezier(.2,1.4,.3,1)'; rx = 0; ry = 0; apply(); setTimeout(() => { coin.style.transition = ''; t0 = performance.now(); idle = true; }, 1600); };
+    const settle = target => {
+      base = target; coin.style.transition = 'transform .9s cubic-bezier(.2,1.3,.3,1)'; rx = 0; ry = target; apply();
+      setTimeout(() => { coin.style.transition = ''; t0 = performance.now() - 0; idle = true; }, 950);
+    };
+    stage.addEventListener('pointerdown', e => { dragging = true; idle = false; moved = 0; sx = e.clientX; sy = e.clientY; startRy = ry; stage.setPointerCapture(e.pointerId); coin.style.transition = 'none'; });
+    stage.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      moved = Math.max(moved, Math.abs(e.clientX - sx) + Math.abs(e.clientY - sy));
+      ry = startRy + (e.clientX - sx) / 1.6;            // gira livre, dá a volta inteira
+      rx = Math.max(-40, Math.min(40, -(e.clientY - sy) / 3));
+      apply();
+    });
+    const up = () => {
+      if (!dragging) return; dragging = false;
+      settle(moved < 8 ? Math.round(base / 180) * 180 + 180 : Math.round(ry / 180) * 180); // toque = vira a medalha
+    };
     stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
     return () => cancelAnimationFrame(raf);
   }
@@ -1215,14 +1261,16 @@ const medals = (() => {
       <button type="button" class="award-x" aria-label="${tr('Fechar')}">✕</button>
       <div class="award-body">
         <div class="award-kick">${celebrate ? tr('NOVA CONQUISTA') : has ? tr('CONQUISTADA') : tr('AINDA NÃO CONQUISTADA')}</div>
-        <div class="award-stage ${has ? '' : 'locked'}">${coinHTML(img(m.id))}</div>
+        <div class="award-stage ${has ? '' : 'locked'}">${coinHTML(img(m.id), m, has, when)}</div>
         <h3>${esc(m.title)}${repeat}</h3>
         <p>${esc(m.desc)}</p>
         <p class="award-when">${has ? (when ? tr('Conquistada em {d}', {d: when}) : '') : tr('Progresso: {a} de {b}', {a: fmtN(Math.min(m.cur, m.goal)), b: fmtN(m.goal)})}</p>
         ${celebrate ? `<button type="button" class="award-go">${tr('INCRÍVEL!')}</button>` : ''}
-        <small>${tr('ARRASTE PARA GIRAR')}${count > 1 ? ' · ' + (index + 1) + ' ' + tr('de') + ' ' + count : ''}</small>
+        <small>${tr('ARRASTE PARA GIRAR · TOQUE PARA VIRAR')}${count > 1 ? ' · ' + (index + 1) + ' ' + tr('de') + ' ' + count : ''}</small>
       </div>`;
     document.body.appendChild(el);
+    const coinEl = el.querySelector('.coin');
+    coinEl.addEventListener('animationend', () => { coinEl.style.animation = 'none'; });
     const stopDrag = makeDraggable(el.querySelector('.award-stage'));
     let stopFw = () => {};
     if (celebrate){

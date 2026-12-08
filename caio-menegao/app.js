@@ -61,7 +61,7 @@ const EN = {
  'Tocar rádio':'Play radio','Pausar rádio':'Pause radio','Toque para tentar de novo':'Tap to try again','Estação indisponível':'Station unavailable',
  'Marcar {x} como feito':'Mark {x} as done','Peitoral':'Chest','Ombros':'Shoulders','Bíceps':'Biceps','Tríceps':'Triceps','Abdômen':'Abs','Oblíquos':'Obliques',
  'Trapézio':'Traps','Costas':'Back','Glúteos':'Glutes','Quadríceps':'Quads','Posteriores':'Hamstrings','Panturrilhas':'Calves','Condicionamento':'Conditioning',
- 'Nenhum peso registrado ainda':'No weight logged yet','Qual peso você usou?':'What weight did you use?','Deltoide posterior':'Rear delts','TREINO DE HOJE':'TODAY’S WORKOUT','Hoje é dia de':'Today is','COMEÇAR TREINO':'START WORKOUT','Descanso':'Rest','Minimizar':'Minimize','Menos 15 segundos':'15 seconds less','Mais 15 segundos':'15 seconds more','Pular descanso':'Skip rest','Série {a} de {b} concluída':'Set {a} of {b} done','PRÓXIMA SÉRIE!':'NEXT SET!','DESCANSANDO':'RESTING','PAUSADO':'PAUSED','Continuar':'Resume','Registrar e iniciar descanso':'Log and start rest','Descansar sem registrar':'Rest without logging',
+ 'Nenhum peso registrado ainda':'No weight logged yet','Qual peso você usou?':'What weight did you use?',"ARRASTE PARA GIRAR · TOQUE PARA VIRAR":"DRAG TO SPIN · TAP TO FLIP","{n} dias seguidos de treino":"{n} days of training in a row","Primeiro treino concluído":"First workout completed","{n} treinos concluídos":"{n} workouts completed","Primeiro recorde pessoal":"First personal record","{n} recordes pessoais batidos":"{n} personal records beaten","16 dias de treino em {m}":"16 training days in {m}","{n} treinos de {m}":"{n} {m} workouts","Todos os meses de {y} treinados":"Trained every month of {y}","{n} semanas de treino completas":"{n} full training weeks","1 semana de treino completa":"1 full week of training","Treinou antes das 7h da manhã":"Trained before 7 a.m.","Treinou depois das 21h":"Trained after 9 p.m.","Voltou a treinar depois de 2 semanas":"Back to training after 2 weeks","Primeira foto de evolução":"First progress photo","Pernas":"Legs","Costas":"Back","Peito":"Chest","Sequência de dias":"Streaks","{n} dias seguidos":"{n}-day streak","Treine {n} dias seguidos. O domingo é descanso e não quebra a sequência.":"Train {n} days in a row. Sunday is a rest day and doesn’t break the streak.","Total de treinos":"Total workouts","Primeiro treino":"First workout","{n} treinos":"{n} workouts","Registre o seu primeiro treino.":"Log your first workout.","Complete {n} treinos.":"Complete {n} workouts.","Peso levantado":"Weight lifted","{n} lb levantadas":"{n} lb lifted","1 milhão de":"1 million","Some {n} lb levantadas (peso × repetições).":"Lift a total of {n} lb (weight × reps).","Recordes pessoais":"Personal records","Primeiro recorde":"First record","{n} recordes":"{n} records","Supere a sua melhor carga em um exercício.":"Beat your best weight on an exercise.","Faça isso {n} vezes.":"Do it {n} times.","Treine 16 dias em {m}.":"Train 16 days in {m}.","Desafio do mês":"Monthly challenge","Dias de treino":"Training days","Faça {n} treinos de {m}.":"Do {n} {m} workouts.","Especiais":"Specials","Semana perfeita":"Perfect week","Treine os 6 dias de uma semana, de segunda a sábado.":"Train all 6 days of a week, Monday to Saturday.","Ano completo":"Full year","Treine pelo menos 8 dias em todos os meses de {y}.":"Train at least 8 days in every month of {y}.","Treino cedo":"Early bird","Registre uma série antes das 7h da manhã.":"Log a set before 7 a.m.","Coruja":"Night owl","Registre uma série depois das 21h.":"Log a set after 9 p.m.","De volta!":"Welcome back!","Volte a treinar depois de 2 semanas parado.":"Get back to training after 2 weeks off.","Primeira foto":"First photo","Salve a sua primeira foto de evolução.":"Save your first progress photo.","Fechar":"Close","NOVA CONQUISTA":"NEW AWARD","CONQUISTADA":"EARNED","AINDA NÃO CONQUISTADA":"NOT EARNED YET","Conquistada em {d}":"Earned on {d}","Progresso: {a} de {b}":"Progress: {a} of {b}","INCRÍVEL!":"AWESOME!","ARRASTE PARA GIRAR":"DRAG TO SPIN","de":"of","Treinando desde {d}":"Training since {d}","SOBRE MIM":"ABOUT ME","TREINOS":"WORKOUTS","DIAS SEGUIDOS":"DAY STREAK","MEDALHAS":"AWARDS","encerrado":"ended",'Deltoide posterior':'Rear delts','TREINO DE HOJE':'TODAY’S WORKOUT','Hoje é dia de':'Today is','COMEÇAR TREINO':'START WORKOUT','Descanso':'Rest','Minimizar':'Minimize','Menos 15 segundos':'15 seconds less','Mais 15 segundos':'15 seconds more','Pular descanso':'Skip rest','Série {a} de {b} concluída':'Set {a} of {b} done','PRÓXIMA SÉRIE!':'NEXT SET!','DESCANSANDO':'RESTING','PAUSADO':'PAUSED','Continuar':'Resume','Registrar e iniciar descanso':'Log and start rest','Descansar sem registrar':'Rest without logging',
  'BACKUP NA NUVEM':'CLOUD BACKUP','Seus treinos são salvos automaticamente. Guarde este código: ele traz tudo de volta se você trocar de celular.':'Your workouts are saved automatically. Keep this code: it brings everything back if you switch phones.',
  'Trocou de celular? Restaurar com um código':'New phone? Restore with a code','CÓDIGO DE RECUPERAÇÃO':'RECOVERY CODE','Restaurar':'Restore',
  'Digite o código de recuperação completo.':'Enter the full recovery code.','Código não encontrado. Confira e tente de novo.':'Code not found. Check it and try again.',
@@ -260,6 +260,7 @@ $('completeDay').addEventListener('click', () => {
   if (!state.completedDayDates.some(x => x.date === date && x.dayId === day.id)) state.completedDayDates.push({date, dayId:day.id, day:day.name});
   day.exercises.forEach((ex,i) => { const k = day.id+'_'+i; state.logs[k] = state.logs[k] || {}; state.logs[k].done = true; });
   persist(); renderHome(); toast(tr('Dia concluído. Bom trabalho!'));
+  medals.check();
 });
 
 $('resetDay').addEventListener('click', () => {
@@ -386,6 +387,7 @@ function registerSet(k, ex, l, current, total){
 
 function advanceSet(k, ex, l, current, total){
   if (ex.type === 'timed') l.sets[current].reps = (ex.duration || 45) + ' s';
+  l.sets[current].t = l.sets[current].t || Date.now();
   l.activeSetIndex = Math.min(total, current + 1);
   if (l.activeSetIndex >= total) l.done = true;
   recordHistory(k, ex, l);
@@ -393,6 +395,7 @@ function advanceSet(k, ex, l, current, total){
   if (sheetIndex !== null) renderSheet();
   timer.syncIdle();
   if (l.done) toast(tr('Exercício concluído!'));
+  medals.check();
 }
 
 $('sheetClose').addEventListener('click', closeSheet);
@@ -646,7 +649,7 @@ document.querySelectorAll('[data-photo]').forEach(input => input.addEventListene
   const data = await shrinkImage(file);
   state.progressPhotos.push({position: input.dataset.photo, date: todayKey(), data});
   if (!persist()) state.progressPhotos.pop();
-  input.value = ''; renderProgress();
+  input.value = ''; renderProgress(); medals.check();
 }));
 $('photoHistory').addEventListener('click', e => {
   const b = e.target.closest('[data-del-photo]'); if (!b) return;
@@ -985,17 +988,379 @@ const autoCloud = (() => {
   return {draw};
 })();
 
+
+/* ================================================================
+   MEDALHAS — coleção, tela "Sobre mim" e comemoração
+   Regras:
+   • Uma medalha só aparece como conquistada DEPOIS da comemoração.
+   • A comemoração só acontece com a pessoa usando o app (após um toque).
+   • Várias medalhas novas aparecem uma de cada vez.
+   ================================================================ */
+const medals = (() => {
+  const EN_IMG = /^(total|month|year|legs|back|chest)-/;
+  const img = id => ASSETS + 'medals/' + id + (LANG === 'en' && EN_IMG.test(id) ? '-en' : '') + '.webp';
+  const MONTH_NAMES = LANG === 'en'
+    ? ['January','February','March','April','May','June','July','August','September','October','November','December']
+    : ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+  const MUSCLE_DAYS = {legs: ['quarta'], back: ['segunda','quinta'], chest: ['terca','sexta']};
+  const MUSCLE_WORD = {legs: tr('Pernas'), back: tr('Costas'), chest: tr('Peito')};
+
+  /* -------- estatísticas a partir dos registros -------- */
+  function stats(){
+    const days = {}; // data -> Set(dayId)
+    const add = (date, dayId) => { if (!date) return; (days[date] = days[date] || new Set()).add(dayId || ''); };
+    state.exerciseHistory.forEach(x => { if (x && x.date && (x.sets || []).some(s => s && (s.weight || s.reps))) add(x.date, String(x.key || '').split('_')[0]); });
+    state.completedDayDates.forEach(x => add(x && x.date, x && x.dayId));
+    const dates = Object.keys(days).sort();
+    const isSunday = k => new Date(k + 'T12:00:00').getDay() === 0;
+    const step = (k, n) => { const d = new Date(k + 'T12:00:00'); d.setDate(d.getDate() + n); return dateKey(d); };
+    // sequência: domingo é descanso e não quebra a sequência
+    let best = 0, run = 0;
+    if (dates.length){
+      for (let k = dates[0]; k <= dates[dates.length - 1]; k = step(k, 1)){
+        if (isSunday(k)) continue;
+        if (days[k]) { run++; best = Math.max(best, run); } else run = 0;
+      }
+    }
+    let current = 0, k = todayKey();
+    if (!days[k]) k = step(k, -1);
+    for (let guard = 0; guard < 2000; guard++, k = step(k, -1)){
+      if (isSunday(k)) continue;
+      if (days[k]) current++; else break;
+    }
+    // volume (peso × repetições) e recordes
+    let volume = 0, records = 0, early = false, night = false;
+    const bestBy = {};
+    [...state.exerciseHistory].filter(x => x && x.date).sort((a,b) => a.date.localeCompare(b.date)).forEach(x => {
+      const [dayId, n] = String(x.key || '').split('_'), w = WORKOUTS.find(d => d.id === dayId), ex = w && w.exercises[Number(n)];
+      const planReps = ex ? parseInt(ex.reps, 10) || 10 : 10;
+      let top = 0;
+      (x.sets || []).forEach(s => {
+        if (!s) return;
+        const kg = parseFloat(String(s.weight || '').replace(',', '.'));
+        if (kg > 0){ volume += kg * (parseInt(s.reps, 10) || planReps); top = Math.max(top, kg); }
+        if (s.t){ const h = new Date(s.t).getHours(); if (h < 7) early = true; if (h >= 21) night = true; }
+      });
+      if (top > 0){
+        if (bestBy[x.key] !== undefined && top > bestBy[x.key]) records++;
+        bestBy[x.key] = Math.max(bestBy[x.key] || 0, top);
+      }
+    });
+    // meses, anos, semanas perfeitas, volta depois de pausa
+    const perMonth = {};
+    dates.forEach(d => { const m = d.slice(0, 7); perMonth[m] = (perMonth[m] || 0) + 1; });
+    const fullYears = [];
+    for (let y = 2026; y <= new Date().getFullYear(); y++){
+      if (Array.from({length:12}, (_, i) => perMonth[y + '-' + pad(i+1)] || 0).every(n => n >= 8)) fullYears.push(y);
+    }
+    let perfectWeeks = 0;
+    const weeks = {};
+    dates.forEach(d => { const dt = new Date(d + 'T12:00:00'); if (dt.getDay() === 0) return; dt.setDate(dt.getDate() - ((dt.getDay() + 6) % 7)); const wk = dateKey(dt); weeks[wk] = (weeks[wk] || 0) + 1; });
+    Object.values(weeks).forEach(n => { if (n >= 6) perfectWeeks++; });
+    let comeback = false;
+    for (let i = 1; i < dates.length; i++){
+      if ((new Date(dates[i] + 'T12:00:00') - new Date(dates[i-1] + 'T12:00:00')) / 864e5 >= 14) comeback = true;
+    }
+    const muscle = {};
+    Object.entries(MUSCLE_DAYS).forEach(([m, ids]) => { muscle[m] = dates.filter(d => ids.some(id => days[d].has(id))).length; });
+    return {workouts: dates.length, best, current, volume, records, early, night, perMonth, fullYears, perfectWeeks, comeback, muscle,
+            photos: state.progressPhotos.length, first: dates[0] || null};
+  }
+
+  /* -------- catálogo -------- */
+  const fmtN = n => Number(n).toLocaleString(LOCALE);
+  function catalog(st){
+    const list = [];
+    const fam = (family, title, items) => list.push({family, title, items});
+    fam('streak', tr('Sequência de dias'), [3,7,14,30,60,100,180,365].map(n => ({id: 'streak-' + n, title: tr('{n} dias seguidos', {n}), desc: tr('Treine {n} dias seguidos. O domingo é descanso e não quebra a sequência.', {n}), cur: st.best, goal: n})));
+    fam('total', tr('Total de treinos'), [1,10,25,50,100,250,500,1000].map(n => ({id: 'total-' + n, title: n === 1 ? tr('Primeiro treino') : tr('{n} treinos', {n}), desc: n === 1 ? tr('Registre o seu primeiro treino.') : tr('Complete {n} treinos.', {n}), cur: st.workouts, goal: n})));
+    fam('volume', tr('Peso levantado'), [[10e3,'10k'],[50e3,'50k'],[100e3,'100k'],[250e3,'250k'],[500e3,'500k'],[1e6,'1m']].map(([n, l]) => ({id: 'vol-' + l, title: tr('{n} lb levantadas', {n: l === '1m' ? tr('1 milhão de') : fmtN(n)}), desc: tr('Some {n} lb levantadas (peso × repetições).', {n: fmtN(n)}), cur: Math.round(st.volume), goal: n})));
+    fam('records', tr('Recordes pessoais'), [1,10,25,50,100].map(n => ({id: 'pr-' + n, title: n === 1 ? tr('Primeiro recorde') : tr('{n} recordes', {n}), desc: tr('Supere a sua melhor carga em um exercício.') + (n > 1 ? ' ' + tr('Faça isso {n} vezes.', {n}) : ''), cur: st.records, goal: n})));
+    // desafio do mês: do primeiro mês com treino até o mês atual
+    const now = new Date(), months = [];
+    const start = st.first ? new Date(st.first + 'T12:00:00') : now;
+    for (let d = new Date(start.getFullYear(), start.getMonth(), 1); d <= now; d.setMonth(d.getMonth() + 1)){
+      const y = d.getFullYear(), m = d.getMonth();
+      if (y < 2026 || (y === 2026 && m < 10) || y > 2029) continue;
+      const key = y + '-' + pad(m+1);
+      months.push({id: 'month-' + key, title: MONTH_NAMES[m] + ' ' + y, desc: tr('Treine 16 dias em {m}.', {m: MONTH_NAMES[m].toLowerCase() + ' ' + y}), cur: st.perMonth[key] || 0, goal: 16,
+                   expired: key < todayKey().slice(0, 7)});
+    }
+    fam('month', tr('Desafio do mês'), months.reverse());
+    fam('muscle', tr('Dias de treino'), ['legs','back','chest'].flatMap(m => [10,25,50,100].map(n => ({id: m + '-' + n, title: MUSCLE_WORD[m] + ' ×' + n, desc: tr('Faça {n} treinos de {m}.', {n, m: MUSCLE_WORD[m].toLowerCase()}), cur: st.muscle[m], goal: n}))));
+    const y = now.getFullYear();
+    fam('special', tr('Especiais'), [
+      {id: 'week', title: tr('Semana perfeita'), desc: tr('Treine os 6 dias de uma semana, de segunda a sábado.'), cur: st.perfectWeeks, goal: 1, repeat: true},
+      {id: 'year-' + y, title: tr('Ano completo') + ' ' + y, desc: tr('Treine pelo menos 8 dias em todos os meses de {y}.', {y}), cur: st.fullYears.includes(y) ? 1 : 0, goal: 1},
+      {id: 'early', title: tr('Treino cedo'), desc: tr('Registre uma série antes das 7h da manhã.'), cur: st.early ? 1 : 0, goal: 1},
+      {id: 'night', title: tr('Coruja'), desc: tr('Registre uma série depois das 21h.'), cur: st.night ? 1 : 0, goal: 1},
+      {id: 'comeback', title: tr('De volta!'), desc: tr('Volte a treinar depois de 2 semanas parado.'), cur: st.comeback ? 1 : 0, goal: 1},
+      {id: 'photo', title: tr('Primeira foto'), desc: tr('Salve a sua primeira foto de evolução.'), cur: st.photos, goal: 1},
+    ]);
+    st.fullYears.filter(v => v !== y).forEach(v => list[list.length - 1].items.push({id: 'year-' + v, title: tr('Ano completo') + ' ' + v, desc: '', cur: 1, goal: 1}));
+    return list;
+  }
+
+  /* -------- conquistas e fila -------- */
+  state.medals = state.medals || {};
+  state.medalQueue = state.medalQueue || [];
+  state.medalCounts = state.medalCounts || {};
+  const owned = id => !!state.medals[id] && !state.medalQueue.includes(id);
+
+  function evaluate(){
+    const st = stats(); let changed = false;
+    catalog(st).forEach(f => f.items.forEach(m => {
+      if (m.cur >= m.goal && !state.medals[m.id]){ state.medals[m.id] = todayKey(); state.medalQueue.push(m.id); changed = true; }
+    }));
+    if (st.perfectWeeks > (state.medalCounts.week || 0)){
+      if (state.medalCounts.week && !state.medalQueue.includes('week')) state.medalQueue.push('week');
+      state.medalCounts.week = st.perfectWeeks; changed = true;
+    }
+    if (changed) persist();
+    return st;
+  }
+  function find(id){
+    const st = stats();
+    for (const f of catalog(st)) for (const m of f.items) if (m.id === id) return {...m, st};
+    return null;
+  }
+
+  /* -------- som de conquista (sino de cristal em acorde) -------- */
+  let actx = null;
+  function chime(){
+    try {
+      const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+      actx = actx || new A(); if (actx.state !== 'running') actx.resume();
+      const t0 = actx.currentTime + 0.02, out = actx.createGain(); out.gain.value = 0.55;
+      const delay = actx.createDelay(); delay.delayTime.value = 0.19;
+      const fb = actx.createGain(); fb.gain.value = 0.32; const wet = actx.createGain(); wet.gain.value = 0.35;
+      out.connect(actx.destination); out.connect(delay); delay.connect(fb); fb.connect(delay); delay.connect(wet); wet.connect(actx.destination);
+      const bell = (f, t, v, dur) => {
+        [[1, 1], [2.01, 0.35], [3.02, 0.12], [4.17, 0.06]].forEach(([mul, amp]) => {
+          const o = actx.createOscillator(), g = actx.createGain();
+          o.type = 'sine'; o.frequency.value = f * mul;
+          g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v * amp, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + dur / mul ** 0.3);
+          o.connect(g); g.connect(out); o.start(t); o.stop(t + dur + 0.1);
+        });
+      };
+      // pad suave
+      [261.63, 392.0].forEach(f => { const o = actx.createOscillator(), g = actx.createGain(); o.type = 'triangle'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.06, t0 + 0.25); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 2.2);
+        o.connect(g); g.connect(out); o.start(t0); o.stop(t0 + 2.3); });
+      // arpejo dó maior subindo, e o acorde final
+      [1046.5, 1318.5, 1568.0, 2093.0].forEach((f, i) => bell(f, t0 + 0.11 * i, 0.22, 1.6));
+      [1046.5, 1318.5, 1568.0, 2093.0, 2637.0].forEach(f => bell(f, t0 + 0.62, 0.10, 2.4));
+    } catch(e){}
+  }
+
+  /* -------- fogos atrás da medalha -------- */
+  function fireworks(canvas){
+    /* faíscas finas, só no tom dourado do app, discretas */
+    const ctx = canvas.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio || 1);
+    const W = canvas.width = canvas.offsetWidth * dpr, H = canvas.height = canvas.offsetHeight * dpr;
+    const parts = [], cx = W / 2, cy = H * 0.40;
+    const burst = (x, y, n, speed) => { for (let i = 0; i < n; i++){ const a = Math.random() * Math.PI * 2, v = (0.55 + Math.random() * 0.6) * speed * dpr;
+      parts.push({x, y, px: x, py: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, decay: 0.012 + Math.random() * 0.01, w: (0.5 + Math.random() * 0.5) * dpr, l: 200 + Math.random() * 35}); } };
+    let t = 0, alive = true, raf;
+    const schedule = [[0, cx, cy, 46, 4.2], [26, cx - W * 0.26, cy - H * 0.13, 26, 3], [40, cx + W * 0.26, cy - H * 0.15, 26, 3], [70, cx, cy - H * 0.22, 30, 3.4]];
+    function frame(){
+      if (!alive) return;
+      t++;
+      schedule.forEach(([at, x, y, n, sp]) => { if (t === at) burst(x, y, n, sp); });
+      if (t > 90 && t % 24 === 0) burst(cx + (Math.random() - .5) * W * 0.6, cy + (Math.random() - .5) * H * 0.3, 10, 2);
+      ctx.clearRect(0, 0, W, H);
+      ctx.lineCap = 'round';
+      for (let i = parts.length - 1; i >= 0; i--){
+        const p = parts[i]; p.px = p.x; p.py = p.y;
+        p.x += p.vx; p.y += p.vy; p.vy += 0.025 * dpr; p.vx *= 0.975; p.vy *= 0.975; p.life -= p.decay;
+        if (p.life <= 0){ parts.splice(i, 1); continue; }
+        ctx.strokeStyle = `hsla(36, 80%, ${70 + p.life * 15}%, ${p.life * 0.55})`;
+        ctx.lineWidth = p.w;
+        ctx.beginPath(); ctx.moveTo(p.x - p.vx * 3, p.y - p.vy * 3); ctx.lineTo(p.x, p.y); ctx.stroke();
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    frame();
+    return () => { alive = false; cancelAnimationFrame(raf); ctx.clearRect(0, 0, W, H); };
+  }
+
+  /* -------- medalha 3D: camadas de espessura, brilho que segue o dedo e verso com informações -------- */
+  function feat(m){
+    const n = (m.id.match(/-(\d+)$/) || [])[1], id = m.id;
+    if (id.startsWith('streak-')) return tr('{n} dias seguidos de treino', {n});
+    if (id.startsWith('total-')) return n === '1' ? tr('Primeiro treino concluído') : tr('{n} treinos concluídos', {n});
+    if (id.startsWith('vol-')) return m.title;
+    if (id.startsWith('pr-')) return n === '1' ? tr('Primeiro recorde pessoal') : tr('{n} recordes pessoais batidos', {n});
+    if (id.startsWith('month-')) return tr('16 dias de treino em {m}', {m: m.title.toLowerCase()});
+    if (/^(legs|back|chest)-/.test(id)) return tr('{n} treinos de {m}', {n, m: MUSCLE_WORD[id.split('-')[0]].toLowerCase()});
+    if (id.startsWith('year-')) return tr('Todos os meses de {y} treinados', {y: id.slice(5)});
+    return {week: (state.medalCounts.week || 1) > 1 ? tr('{n} semanas de treino completas', {n: state.medalCounts.week}) : tr('1 semana de treino completa'),
+      early: tr('Treinou antes das 7h da manhã'), night: tr('Treinou depois das 21h'), comeback: tr('Voltou a treinar depois de 2 semanas'),
+      photo: tr('Primeira foto de evolução')}[id] || m.title;
+  }
+  /* formato do verso de cada medalha (ouro liso, para a frase gravada) */
+  function backShape(id){
+    if (id.startsWith('streak-')) return 'shield';
+    if (id.startsWith('pr-')) return 'trophy';
+    if (id.startsWith('month-')) return 'hexpoint';
+    if (id.startsWith('year-')) return 'star16';
+    if (id === 'week' || id === 'photo') return 'hexflat';
+    if (/^(legs|back|chest)-/.test(id) || id === 'early' || id === 'night') return 'arch';
+    return 'circle';
+  }
+  function coinHTML(src, m, has, when){
+    const layers = Array.from({length: 10}, (_, i) => `<img class="coin-layer" src="${src}" alt="" style="transform:translateZ(${-(i+1) * 1.6}px);filter:brightness(${0.55 - i * 0.03}) saturate(.6)">`).join('');
+    const backText = has
+      ? `<span>MY TRAINING</span><b>${esc(feat(m))}</b>${when ? `<em>${esc(when)}</em>` : ''}<i>${esc(APP.name || 'John Dantas')}</i>`
+      : `<span>MY TRAINING</span><b>${esc(m.title)}</b><em>${esc(tr('Progresso: {a} de {b}', {a: fmtN(Math.min(m.cur, m.goal)), b: fmtN(m.goal)}))}</em>`;
+    return `<div class="coin">${layers}
+      <div class="coin-back shape-${backShape(m.id)}"><img src="${ASSETS}medals/back-${backShape(m.id)}.webp" alt=""><div class="coin-back-text">${backText}</div></div>
+      <img class="coin-face" src="${src}" alt="">
+      <div class="coin-glare" style="-webkit-mask-image:url('${src}');mask-image:url('${src}')"></div></div>`;
+  }
+  function makeDraggable(stage){
+    const coin = stage.querySelector('.coin');
+    let rx = 0, ry = 0, base = 0, dragging = false, moved = 0, sx = 0, sy = 0, startRy = 0, idle = true, t0 = performance.now(), raf;
+    const apply = () => {
+      coin.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+      const f = ((ry % 360) + 540) % 360 - 180; // -180..180, 0 = frente
+      coin.style.setProperty('--gx', (50 + f * 0.9) + '%');
+    };
+    const loop = now => { if (idle && !dragging){ const k = (now - t0) / 1000; ry = base + Math.sin(k * 1.1) * 14; rx = Math.sin(k * 0.8) * 5; apply(); } raf = requestAnimationFrame(loop); };
+    raf = requestAnimationFrame(loop);
+    const settle = target => {
+      base = target; coin.style.transition = 'transform .9s cubic-bezier(.2,1.3,.3,1)'; rx = 0; ry = target; apply();
+      setTimeout(() => { coin.style.transition = ''; t0 = performance.now() - 0; idle = true; }, 950);
+    };
+    stage.addEventListener('pointerdown', e => { dragging = true; idle = false; moved = 0; sx = e.clientX; sy = e.clientY; startRy = ry; stage.setPointerCapture(e.pointerId); coin.style.transition = 'none'; });
+    stage.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      moved = Math.max(moved, Math.abs(e.clientX - sx) + Math.abs(e.clientY - sy));
+      ry = startRy + (e.clientX - sx) / 1.6;            // gira livre, dá a volta inteira
+      rx = Math.max(-40, Math.min(40, -(e.clientY - sy) / 3));
+      apply();
+    });
+    const up = () => {
+      if (!dragging) return; dragging = false;
+      settle(moved < 8 ? Math.round(base / 180) * 180 + 180 : Math.round(ry / 180) * 180); // toque = vira a medalha
+    };
+    stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+    return () => cancelAnimationFrame(raf);
+  }
+
+  /* -------- comemoração e detalhe -------- */
+  let showing = false;
+  function overlay(m, {celebrate, index, count, onClose}){
+    const el = document.createElement('section');
+    el.className = 'award' + (celebrate ? ' celebrate' : ''); el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
+    const has = owned(m.id) || celebrate;
+    const when = state.medals[m.id] ? new Date(state.medals[m.id] + 'T12:00:00').toLocaleDateString(LOCALE, {day: 'numeric', month: 'long', year: 'numeric'}) : '';
+    const repeat = m.repeat && state.medalCounts.week > 1 ? ' ×' + state.medalCounts.week : '';
+    el.innerHTML = `
+      <canvas class="award-fw"></canvas>
+      <button type="button" class="award-x" aria-label="${tr('Fechar')}">✕</button>
+      <div class="award-body">
+        <div class="award-kick">${celebrate ? tr('NOVA CONQUISTA') : has ? tr('CONQUISTADA') : tr('AINDA NÃO CONQUISTADA')}</div>
+        <div class="award-stage ${has ? '' : 'locked'}">${coinHTML(img(m.id), m, has, when)}</div>
+        <h3>${esc(m.title)}${repeat}</h3>
+        <p>${esc(m.desc)}</p>
+        <p class="award-when">${has ? (when ? tr('Conquistada em {d}', {d: when}) : '') : tr('Progresso: {a} de {b}', {a: fmtN(Math.min(m.cur, m.goal)), b: fmtN(m.goal)})}</p>
+        ${celebrate ? `<button type="button" class="award-go">${tr('INCRÍVEL!')}</button>` : ''}
+        <small>${tr('ARRASTE PARA GIRAR · TOQUE PARA VIRAR')}${count > 1 ? ' · ' + (index + 1) + ' ' + tr('de') + ' ' + count : ''}</small>
+      </div>`;
+    document.body.appendChild(el);
+    const coinEl = el.querySelector('.coin');
+    coinEl.addEventListener('animationend', () => { coinEl.style.animation = 'none'; });
+    const stopDrag = makeDraggable(el.querySelector('.award-stage'));
+    let stopFw = () => {};
+    if (celebrate){
+      chime();
+      setTimeout(() => { if (el.isConnected) stopFw = fireworks(el.querySelector('.award-fw')); }, 900);
+    }
+    const close = () => { stopDrag(); stopFw(); el.classList.add('out'); setTimeout(() => { el.remove(); onClose && onClose(); }, 350); };
+    el.querySelector('.award-x').addEventListener('click', close);
+    const go = el.querySelector('.award-go'); if (go) go.addEventListener('click', close);
+    return el;
+  }
+
+  function celebrateNext(total){
+    if (!state.medalQueue.length){ showing = false; if (view === 'me') renderMe(); return; }
+    showing = true;
+    const id = state.medalQueue[0], m = find(id) || {id, title: id, desc: '', cur: 1, goal: 1};
+    const count = total || state.medalQueue.length, index = count - state.medalQueue.length;
+    overlay(m, {celebrate: true, index, count, onClose: () => {
+      state.medalQueue = state.medalQueue.filter(x => x !== id); persist();
+      setTimeout(() => celebrateNext(count), 250);
+    }});
+  }
+  /* chamada depois de uma ação da pessoa (toque) */
+  function check(){
+    evaluate();
+    if (showing || !state.medalQueue.length) return;
+    if ($('splash') || $('todayIntro')) return;
+    setTimeout(() => celebrateNext(), 450);
+  }
+  // voltou para o app: espera o próximo toque para comemorar o que ficou guardado
+  let waitTap = true;
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') waitTap = true; });
+  document.addEventListener('pointerup', () => {
+    if (!waitTap || $('splash') || $('todayIntro')) return;
+    waitTap = false; check();
+  }, true);
+
+  /* -------- tela "Sobre mim" -------- */
+  const sec = document.createElement('section');
+  sec.className = 'view'; sec.id = 'view-me'; sec.hidden = true;
+  document.querySelector('main').appendChild(sec);
+
+  function renderMe(){
+    const st = evaluate(), cat = catalog(st);
+    const fixed = cat.flatMap(f => f.items).filter(m => !m.expired || owned(m.id));
+    const got = fixed.filter(m => owned(m.id)).length;
+    const hist = [...state.weightHistory].sort((a,b) => b.date.localeCompare(a.date))[0];
+    const since = st.first ? new Date(st.first + 'T12:00:00').toLocaleDateString(LOCALE, {month: 'short', year: 'numeric'}) : '';
+    const info = [since && tr('Treinando desde {d}', {d: since}), hist && (Math.round(hist.kg * 10) / 10).toLocaleString(LOCALE) + ' kg', state.heightCm && (state.heightCm / 100).toFixed(2).replace('.', LANG === 'en' ? '.' : ',') + ' m'].filter(Boolean).join(' · ');
+    sec.innerHTML = `
+      <div class="me-head">
+        <div class="me-photo"><img src="${document.querySelector('.avatar img').getAttribute('src')}" alt=""></div>
+        <div><span class="label gold">${tr('SOBRE MIM')}</span><h2>${esc(APP.name || 'John Dantas')}</h2><p class="muted">${esc(info)}</p></div>
+      </div>
+      <div class="me-stats">
+        <div><b>${st.workouts}</b><span>${tr('TREINOS')}</span></div>
+        <div><b>${st.current}${st.current ? '🔥' : ''}</b><span>${tr('DIAS SEGUIDOS')}</span></div>
+        <div><b>${got}</b><span>${tr('MEDALHAS')}</span></div>
+      </div>
+      ${cat.map(f => f.items.length ? `
+        <section class="me-fam">
+          <div class="row-between"><span class="label">${esc(f.title)}</span><span class="label gold">${f.items.filter(m => owned(m.id)).length}/${f.items.length}</span></div>
+          <div class="me-grid">${f.items.map(m => {
+            const on = owned(m.id), rep = m.repeat && state.medalCounts.week > 1 ? ' ×' + state.medalCounts.week : '';
+            return `<button type="button" class="me-medal ${on ? 'on' : 'off'}" data-medal="${m.id}">
+              <img src="${img(m.id)}" alt="" loading="lazy"><span>${esc(m.title)}${rep}</span>
+              ${on ? '' : `<small>${m.expired ? tr('encerrado') : fmtN(Math.min(m.cur, m.goal)) + ' / ' + fmtN(m.goal)}</small>`}</button>`; }).join('')}
+          </div>
+        </section>` : '').join('')}`;
+  }
+  sec.addEventListener('click', e => {
+    const b = e.target.closest('[data-medal]'); if (!b) return;
+    const m = find(b.dataset.medal); if (m) overlay(m, {celebrate: false});
+  });
+
+  return {check, evaluate, renderMe, owned, stats};
+})();
+
 /* ================================================================
    NAVEGAÇÃO
    ================================================================ */
 function go(v){
   view = v;
   document.body.dataset.view = v;
-  ['home','progress','history'].forEach(x => $('view-'+x).hidden = x !== v);
+  ['home','progress','history','me'].forEach(x => $('view-'+x).hidden = x !== v);
   document.querySelectorAll('.tabbar [data-go]').forEach(b => b.classList.toggle('active', b.dataset.go === v));
   if (v === 'progress') renderProgress();
   if (v === 'history'){ renderHistory(); cloud.drawCard(); autoCloud.draw(); }
   if (v === 'home') renderHome();
+  if (v === 'me') medals.renderMe();
   timer.syncIdle();
   window.scrollTo(0, 0);
 }
@@ -1116,7 +1481,7 @@ const todayIntro = (() => {
       <button type="button" class="ti-go" id="tiGo">${tr('COMEÇAR TREINO')} <b>→</b></button>`;
     $('tiGo').addEventListener('click', hide);
   }
-  function hide(){ el.classList.add('hide'); setTimeout(() => el.remove(), 600); }
+  function hide(){ el.classList.add('hide'); setTimeout(() => { el.remove(); medals.check(); }, 600); }
   render();
   return {render, hide};
 })();

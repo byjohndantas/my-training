@@ -491,3 +491,66 @@ body.rest-open{overflow:hidden}
 }
 @keyframes tiBreathe{0%,100%{transform:scale(1) rotateY(0deg);filter:drop-shadow(0 0 0 rgba(240,150,60,0))}50%{transform:scale(1.025) rotateY(4deg);filter:drop-shadow(0 0 24px rgba(240,150,60,.45))}}
 @media (prefers-reduced-motion:reduce){.ti-parts img,.ti-body{animation:none;opacity:1}}
+
+/* ================================================================
+   MEDALHAS
+   ================================================================ */
+.me-head{display:flex;align-items:center;gap:14px;padding:4px 2px 14px}
+.me-photo{flex:none;width:76px;height:76px;border-radius:50%;padding:3px;background:var(--gold-grad)}
+.me-photo img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--bg)}
+.me-head h2{margin:2px 0 0;font:600 24px var(--serif)}.me-head .muted{margin:2px 0 0;font-size:12.5px}
+.me-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.me-stats div{padding:10px 4px;border-radius:14px;border:1px solid var(--line);background:var(--card);text-align:center}
+.me-stats b{display:block;font:700 21px var(--sans);color:var(--gold-hi)}.me-stats span{font-size:9px;letter-spacing:.14em;color:var(--muted)}
+.me-fam{margin:16px 2px 6px}
+.me-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 4px;margin-top:10px}
+.me-medal{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10.5px;line-height:1.2;text-align:center;color:var(--text)}
+.me-medal img{width:74px;height:74px;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.55)) drop-shadow(0 0 12px rgba(232,173,99,.22))}
+.me-medal.off img{filter:grayscale(1) brightness(.32) contrast(1.15)}
+.me-medal.off{color:var(--dim)}.me-medal small{font-size:9.5px;color:var(--dim)}
+.me-medal:active img{transform:scale(.95)}
+
+.award{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(60% 42% at 50% 40%,rgba(232,173,99,.25),rgba(0,0,0,.94) 72%);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:awIn .35s ease-out}
+.award.out{opacity:0;transition:opacity .35s}
+@keyframes awIn{from{opacity:0}to{opacity:1}}
+.award-fw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.award-x{position:absolute;top:calc(var(--safe-t) + 16px);right:16px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line-strong);background:rgba(0,0,0,.35);color:var(--text);font-size:16px;z-index:2}
+.award-body{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 30px;max-width:440px}
+.award-kick{font-size:11px;letter-spacing:.3em;color:var(--gold);font-weight:700}
+.award-stage{width:min(280px,70vw);aspect-ratio:1;margin:18px 0 10px;perspective:900px;touch-action:none;cursor:grab}
+.award-stage.locked .coin-face,.award-stage.locked .coin-layer{filter:grayscale(1) brightness(.35)!important}
+.coin{position:relative;width:100%;height:100%;transform-style:preserve-3d;--gx:50%;--gy:40%}
+.coin img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;-webkit-user-drag:none;user-select:none;pointer-events:none}
+.coin-face{transform:translateZ(1px);filter:drop-shadow(0 26px 26px rgba(0,0,0,.6))}
+.coin-glare{position:absolute;inset:0;transform:translateZ(2px);pointer-events:none;mix-blend-mode:screen;
+  background:linear-gradient(115deg,transparent calc(var(--gx) - 28%),rgba(255,248,225,.38) var(--gx),transparent calc(var(--gx) + 28%));
+  -webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
+.award.celebrate .coin{animation:coinIn 1.5s cubic-bezier(.16,.9,.25,1) both}
+@keyframes coinIn{0%{transform:translateZ(-1400px) rotateY(-1080deg) scale(.4);opacity:0}25%{opacity:1}100%{transform:translateZ(0) rotateY(0) scale(1);opacity:1}}
+/* brilho atrás da medalha (sem filtro no palco, para não achatar o 3D) */
+.award-stage{position:relative;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.award-stage::before{content:"";position:absolute;inset:-12%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,205,120,.55),rgba(255,190,100,.18) 55%,transparent 75%);opacity:.5;pointer-events:none}
+.award.celebrate .award-stage::before{animation:stageGlow 1.4s 1.3s ease-out both}
+@keyframes stageGlow{0%{opacity:0;transform:scale(.6)}40%{opacity:1;transform:scale(1.1)}100%{opacity:.5;transform:scale(1)}}
+.award h3{margin:6px 0 4px;font:600 27px/1.15 var(--serif)}
+.award p{margin:0;color:var(--muted);font-size:14px;line-height:1.45}
+.award .award-when{margin-top:6px;color:var(--gold);font-size:13px}
+.award-go{margin-top:22px;padding:15px 58px;border-radius:30px;background:var(--gold-grad);color:#25160a;font-weight:800;letter-spacing:.16em;animation:ctaGlow 1.6s 2s ease-in-out infinite}
+.award small{margin-top:12px;font-size:10.5px;letter-spacing:.2em;color:var(--dim)}
+.award.celebrate h3,.award.celebrate p,.award.celebrate .award-go,.award.celebrate small{opacity:0;animation:splashUp .7s 1.25s ease-out forwards}
+
+/* verso da medalha: ouro liso com a frase gravada (baixo-relevo) */
+.coin-face,.coin-glare,.coin-layer{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.coin-back{position:absolute;inset:0;transform:translateZ(-17px) rotateY(180deg);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.coin-back img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.coin-back-text{position:absolute;inset:24% 19%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:7px;
+  color:#6e4312;text-shadow:0 1.2px 0 rgba(255,238,190,.75),0 -1px 1px rgba(45,22,0,.55)}
+.coin-back.shape-trophy .coin-back-text{inset:15% 29% 46% 29%;gap:3px}
+.coin-back.shape-shield .coin-back-text{inset:16% 20% 30% 20%}
+.coin-back-text span{font-size:8.5px;letter-spacing:.34em;font-weight:800;opacity:.85}
+.coin-back-text b{font:700 clamp(14px,4.4vw,19px)/1.15 var(--serif);text-transform:uppercase;letter-spacing:.04em}
+.coin-back.shape-trophy .coin-back-text b{font-size:12px}
+.coin-back-text em{font-style:normal;font-size:10.5px;font-weight:600;letter-spacing:.06em}
+.coin-back-text i{font-style:normal;font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;margin-top:3px}
+.coin-back.shape-trophy .coin-back-text i,.coin-back.shape-trophy .coin-back-text span{display:none}
