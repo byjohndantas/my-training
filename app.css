@@ -593,3 +593,12 @@ body.rest-open{overflow:hidden}
 .next-peek small{font-size:10.5px;letter-spacing:.14em;color:var(--gold)}
 .next-peek b{display:block;font-size:16px;margin:2px 0;color:var(--text)}
 .next-peek span{font-size:12.5px;color:var(--muted)}
+/* lembrete mensal de atualizar o treino */
+.plan-card{border-color:var(--line-strong);background:linear-gradient(150deg,rgba(232,173,99,.16),rgba(232,173,99,.03)),var(--card);box-shadow:0 0 24px rgba(232,173,99,.12)}
+.plan-top{display:flex;gap:14px;align-items:flex-start}
+.plan-ico{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--gold-grad);color:#25160a;font-size:24px;font-weight:800;box-shadow:0 0 18px rgba(232,173,99,.45)}
+.plan-card h3{font:600 21px var(--serif);margin:4px 0 4px}
+.plan-card p{margin:0;font-size:13.5px;line-height:1.45}
+.plan-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.plan-actions .btn{text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;font-size:14px}
+.plan-card .link-btn{display:block;margin:10px auto 0}
