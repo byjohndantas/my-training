@@ -1,3 +1,4 @@
+from pathlib import Path
 #!/usr/bin/env python3
 """
 Copia o app do John (raiz do repositório) para os apps dos amigos.
@@ -92,12 +93,7 @@ HTML_EN = [
     ('MY RADIO · ESTAÇÕES', 'MY RADIO · STATIONS'),
 ]
 
-SW = """/* My Training — {name}: safe service worker (no caching, loads the latest version) */
-self.addEventListener('install', event => event.waitUntil(self.skipWaiting()));
-self.addEventListener('activate', event => event.waitUntil(
-  caches.keys().then(keys => Promise.all(keys.map(k => caches.delete(k)))).then(() => self.clients.claim())
-));
-"""
+SW = (Path(__file__).parent / "sw_template.js").read_text(encoding="utf-8")
 
 
 def read_existing_plan(folder):
@@ -151,7 +147,7 @@ def build(slug, f):
     css = (ROOT / "app.css").read_text(encoding="utf-8").replace("url(./assets/", "url(../assets/")
     (folder / "app.css").write_text(css, encoding="utf-8")
     (folder / "app.js").write_text((ROOT / "app.js").read_text(encoding="utf-8"), encoding="utf-8")
-    (folder / "sw.js").write_text(SW.format(name=f["name"]), encoding="utf-8")
+    (folder / "sw.js").write_text(SW.replace("{name}", f["name"]), encoding="utf-8")
     (folder / "manifest.webmanifest").write_text(json.dumps({
         "name": f"{f['name']} — My Training", "short_name": "My Training", "start_url": "./", "scope": "./",
         "display": "standalone", "background_color": "#0c0907", "theme_color": "#0c0907", "lang": "pt-BR" if lang == "pt" else "en",
