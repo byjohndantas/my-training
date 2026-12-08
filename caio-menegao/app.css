@@ -553,3 +553,12 @@ body.rest-open{overflow:hidden}
 .coin-back-text em{font-style:normal;font-size:10.5px;font-weight:600;letter-spacing:.06em}
 .coin-back-text i{font-style:normal;font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;margin-top:3px}
 .coin-back.shape-trophy .coin-back-text i,.coin-back.shape-trophy .coin-back-text span{display:none}
+
+/* cartão do quadro de medalhas (aba Progress) */
+.medal-card{display:flex;align-items:center;gap:14px;width:100%;text-align:left;color:var(--text)}
+.medal-card img{flex:none;width:72px;height:72px;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55)) drop-shadow(0 0 14px rgba(232,173,99,.3))}
+.medal-card img.off{filter:grayscale(1) brightness(.4)}
+.mc-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.mc-text strong{font:600 18px/1.2 var(--serif)}
+.mc-text .muted{margin:0;font-size:12.5px}
+.medal-card svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--gold);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
