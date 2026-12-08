@@ -511,22 +511,21 @@ body.rest-open{overflow:hidden}
 .me-medal:active img{transform:scale(.95)}
 
 .award{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;
-  background:radial-gradient(60% 42% at 50% 40%,rgba(232,173,99,.25),rgba(0,0,0,.94) 72%);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:awIn .35s ease-out}
+  background:radial-gradient(60% 42% at 50% 40%,rgba(70,45,20,.97),rgba(0,0,0,.97) 72%);animation:awIn .35s ease-out}
 .award.out{opacity:0;transition:opacity .35s}
 @keyframes awIn{from{opacity:0}to{opacity:1}}
 .award-fw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .award-x{position:absolute;top:calc(var(--safe-t) + 16px);right:16px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line-strong);background:rgba(0,0,0,.35);color:var(--text);font-size:16px;z-index:2}
 .award-body{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 30px;max-width:440px}
 .award-kick{font-size:11px;letter-spacing:.3em;color:var(--gold);font-weight:700}
-.award-stage{width:min(280px,70vw);aspect-ratio:1;margin:18px 0 10px;perspective:900px;touch-action:none;cursor:grab}
+.award-stage{width:min(280px,70vw);height:min(280px,70vw);margin:18px 0 10px;-webkit-perspective:900px;perspective:900px;touch-action:none;cursor:grab}
 .award-stage.locked .coin-face,.award-stage.locked .coin-layer{filter:grayscale(1) brightness(.35)!important}
-.coin{position:relative;width:100%;height:100%;transform-style:preserve-3d;--gx:50%;--gy:40%}
+.coin{position:relative;width:100%;height:100%;-webkit-transform-style:preserve-3d;transform-style:preserve-3d;--gx:50%;--gy:40%;will-change:transform}
 .coin img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;-webkit-user-drag:none;user-select:none;pointer-events:none}
 .coin-face{transform:translateZ(1px);filter:drop-shadow(0 26px 26px rgba(0,0,0,.6))}
-.coin-glare{position:absolute;inset:0;transform:translateZ(2px);pointer-events:none;mix-blend-mode:screen;
-  background:linear-gradient(115deg,transparent calc(var(--gx) - 28%),rgba(255,248,225,.38) var(--gx),transparent calc(var(--gx) + 28%));
+.coin-glare{position:absolute;inset:0;transform:translateZ(2px);pointer-events:none;
+  background:linear-gradient(115deg,transparent calc(var(--gx) - 28%),rgba(255,248,225,.22) var(--gx),transparent calc(var(--gx) + 28%));
   -webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
-.award.celebrate .coin{animation:coinIn 1.5s cubic-bezier(.16,.9,.25,1) both}
 @keyframes coinIn{0%{transform:translateZ(-1400px) rotateY(-1080deg) scale(.4);opacity:0}25%{opacity:1}100%{transform:translateZ(0) rotateY(0) scale(1);opacity:1}}
 /* brilho atrás da medalha (sem filtro no palco, para não achatar o 3D) */
 .award-stage{position:relative;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
