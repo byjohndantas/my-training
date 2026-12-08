@@ -1687,6 +1687,8 @@ const medals = (() => {
 /* ================================================================
    NAVEGAÇÃO
    ================================================================ */
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+window.scrollTo(0, 0);
 function go(v){
   view = v;
   document.body.dataset.view = v;
@@ -1827,7 +1829,8 @@ const todayIntro = (() => {
       <button type="button" class="ti-go" id="tiGo">${tr('COMEÇAR TREINO')} <b>→</b></button>`;
     $('tiGo').addEventListener('click', hide);
   }
-  function hide(){ el.classList.add('hide'); setTimeout(() => { el.remove(); medals.check(); }, 600); }
+  // depois de "Começar treino" o app abre sempre do topo
+  function hide(){ window.scrollTo(0, 0); el.classList.add('hide'); setTimeout(() => { window.scrollTo(0, 0); el.remove(); medals.check(); }, 600); }
   render();
   return {render, hide};
 })();
