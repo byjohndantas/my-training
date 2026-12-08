@@ -1747,7 +1747,18 @@ function toast(msg){
   document.addEventListener('touchmove', e => { if (e.touches && e.touches.length > 1) stop(e); }, {passive:false});
 })();
 
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(() => {});
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')){
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+  // guarda as fotos dos exercícios, dos músculos e as medalhas do quadro para o app funcionar sem internet
+  navigator.serviceWorker.ready.then(reg => {
+    const urls = new Set();
+    WORKOUTS.forEach(d => d.exercises.forEach(ex => { urls.add(imageFor(ex)); urls.add(muscleFileFor(ex)); }));
+    MUSCLE_GROUPS.forEach(g => urls.add(ASSETS + g.file));
+    document.querySelectorAll('img[src]').forEach(i => urls.add(i.getAttribute('src')));
+    const abs = [...urls].filter(Boolean).map(u => new URL(u, location.href).href);
+    setTimeout(() => reg.active && reg.active.postMessage({type: 'warm', urls: abs}), 4000);
+  }).catch(() => {});
+}
 
 /* ================================================================
    TREINO DE HOJE (opção 3, Músculos) — aparece depois do BORA TREINAR
