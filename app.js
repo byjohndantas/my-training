@@ -1218,33 +1218,71 @@ const medals = (() => {
       <img class="coin-face" src="${src}" alt="">
       <div class="coin-glare" style="-webkit-mask-image:url('${src}');mask-image:url('${src}')"></div></div>`;
   }
-  function makeDraggable(stage){
+  /* Toda a rotação é feita em JavaScript (sem animação de CSS), o que funciona igual no Safari do iPhone.
+     • entrada: vem de trás girando  • parada: de tempos em tempos dá uma volta inteira
+     • arrastar: gira com o dedo e continua girando com o embalo  • toque: vira a medalha */
+  function makeDraggable(stage, entrance){
     const coin = stage.querySelector('.coin');
-    let rx = 0, ry = 0, base = 0, dragging = false, moved = 0, sx = 0, sy = 0, startRy = 0, idle = true, t0 = performance.now(), raf;
+    let rx = 0, ry = entrance ? -1080 : 0, z = entrance ? -1200 : 0, sc = entrance ? 0.4 : 1;
+    let vel = 0, dragging = false, moved = 0, sx = 0, sy = 0, startRy = 0, lastX = 0, lastT = 0;
+    let mode = entrance ? 'enter' : 'idle', anim = null, idleSince = performance.now(), raf;
+    const ease = t => 1 - Math.pow(1 - t, 3);
     const apply = () => {
-      coin.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
-      const f = ((ry % 360) + 540) % 360 - 180; // -180..180, 0 = frente
+      const tf = `translateZ(${z}px) scale(${sc}) rotateX(${rx}deg) rotateY(${ry}deg)`;
+      coin.style.webkitTransform = tf; coin.style.transform = tf;
+      const f = ((ry % 360) + 540) % 360 - 180;
       coin.style.setProperty('--gx', (50 + f * 0.9) + '%');
     };
-    const loop = now => { if (idle && !dragging){ const k = (now - t0) / 1000; ry = base + Math.sin(k * 1.1) * 14; rx = Math.sin(k * 0.8) * 5; apply(); } raf = requestAnimationFrame(loop); };
-    raf = requestAnimationFrame(loop);
-    const settle = target => {
-      base = target; coin.style.transition = 'transform .9s cubic-bezier(.2,1.3,.3,1)'; rx = 0; ry = target; apply();
-      setTimeout(() => { coin.style.transition = ''; t0 = performance.now() - 0; idle = true; }, 950);
-    };
-    stage.addEventListener('pointerdown', e => { dragging = true; idle = false; moved = 0; sx = e.clientX; sy = e.clientY; startRy = ry; stage.setPointerCapture(e.pointerId); coin.style.transition = 'none'; });
-    stage.addEventListener('pointermove', e => {
-      if (!dragging) return;
-      moved = Math.max(moved, Math.abs(e.clientX - sx) + Math.abs(e.clientY - sy));
-      ry = startRy + (e.clientX - sx) / 1.6;            // gira livre, dá a volta inteira
-      rx = Math.max(-40, Math.min(40, -(e.clientY - sy) / 3));
+    const tween = (to, ms, done) => { anim = {from: ry, to, start: performance.now(), ms, done}; mode = 'tween'; };
+    const nearest = v => Math.round(v / 180) * 180;
+    const loop = now => {
+      if (mode === 'enter'){
+        const k = Math.min(1, (now - idleSince) / 1500), e = ease(k);
+        ry = -1080 * (1 - e); z = -1200 * (1 - e); sc = 0.4 + 0.6 * e;
+        coin.style.opacity = Math.min(1, k * 4);
+        if (k >= 1){ ry = 0; z = 0; sc = 1; mode = 'idle'; idleSince = now; }
+      } else if (mode === 'tween'){
+        const k = Math.min(1, (now - anim.start) / anim.ms);
+        ry = anim.from + (anim.to - anim.from) * ease(k); rx *= 0.9;
+        if (k >= 1){ ry = anim.to; mode = 'idle'; idleSince = now; anim.done && anim.done(); }
+      } else if (mode === 'spin'){            // embalo depois de soltar o dedo
+        ry += vel; vel *= 0.955; rx *= 0.92;
+        if (Math.abs(vel) < 0.7){ tween(nearest(ry + vel * 6), 700); }
+      } else if (mode === 'idle'){
+        const t = (now - idleSince) / 1000, base = nearest(ry);
+        rx = Math.sin(t * 0.9) * 4;
+        if (t > 3.2){ tween(base + 360, 1800); }   // dá uma volta inteira sozinha
+        else ry = base + Math.sin(t * 1.3) * 10;
+      }
       apply();
-    });
+      raf = requestAnimationFrame(loop);
+    };
+    raf = requestAnimationFrame(loop);
+    const down = (x, y) => { if (mode === 'enter') return; dragging = true; mode = 'drag'; moved = 0; sx = x; sy = y; startRy = ry; lastX = x; lastT = performance.now(); vel = 0; };
+    const move = (x, y) => {
+      if (!dragging) return;
+      moved = Math.max(moved, Math.abs(x - sx) + Math.abs(y - sy));
+      const now = performance.now(), dx = x - lastX;
+      if (now > lastT) vel = vel * 0.6 + (dx / 1.4) * 0.4 * (16 / Math.max(8, now - lastT));
+      lastX = x; lastT = now;
+      ry = startRy + (x - sx) / 1.4;
+      rx = Math.max(-35, Math.min(35, -(y - sy) / 3));
+    };
     const up = () => {
       if (!dragging) return; dragging = false;
-      settle(moved < 8 ? Math.round(base / 180) * 180 + 180 : Math.round(ry / 180) * 180); // toque = vira a medalha
+      if (moved < 8){ tween(nearest(ry) + 180, 750); return; }   // toque: vira
+      if (Math.abs(vel) > 1.5){ mode = 'spin'; vel = Math.max(-40, Math.min(40, vel)); } else tween(nearest(ry), 600);
     };
+    stage.addEventListener('pointerdown', e => { down(e.clientX, e.clientY); try { stage.setPointerCapture(e.pointerId); } catch(err){} });
+    stage.addEventListener('pointermove', e => move(e.clientX, e.clientY));
     stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+    // iPhones mais antigos: eventos de toque
+    if (!window.PointerEvent){
+      stage.addEventListener('touchstart', e => { const t = e.touches[0]; down(t.clientX, t.clientY); }, {passive: true});
+      stage.addEventListener('touchmove', e => { const t = e.touches[0]; move(t.clientX, t.clientY); e.preventDefault(); }, {passive: false});
+      stage.addEventListener('touchend', up);
+    }
+    apply();
     return () => cancelAnimationFrame(raf);
   }
 
@@ -1269,9 +1307,7 @@ const medals = (() => {
         <small>${tr('ARRASTE PARA GIRAR · TOQUE PARA VIRAR')}${count > 1 ? ' · ' + (index + 1) + ' ' + tr('de') + ' ' + count : ''}</small>
       </div>`;
     document.body.appendChild(el);
-    const coinEl = el.querySelector('.coin');
-    coinEl.addEventListener('animationend', () => { coinEl.style.animation = 'none'; });
-    const stopDrag = makeDraggable(el.querySelector('.award-stage'));
+    const stopDrag = makeDraggable(el.querySelector('.award-stage'), celebrate);
     let stopFw = () => {};
     if (celebrate){
       chime();
