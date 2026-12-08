@@ -1715,10 +1715,10 @@ function toast(msg){
    MY RADIO
    ================================================================ */
 (() => {
-  // Hunter.FM (versão MP3, que toca no iPhone): rádios só de internet, música o tempo todo e sem locutor (no app em português vêm primeiro)
+  // Hunter.FM (em HLS, o formato que o iPhone toca sem problema): rádios só de internet, música o tempo todo e sem locutor (no app em português vêm primeiro)
   const BR_STATIONS = [
-    {name:'Hunter.FM Hits Brasil', url:'https://live.hunter.fm/hitsbrasil_high'},
-    {name:'Hunter.FM Pop', url:'https://live.hunter.fm/pop_high'},
+    {name:'Hunter.FM Hits Brasil', url:'https://hls.hunter.fm/hitsbrasil.m3u8'},
+    {name:'Hunter.FM Pop', url:'https://hls.hunter.fm/pop.m3u8'},
   ];
   const WORLD_STATIONS = [
     {name:'K-POP Workout', url:'https://stream.revma.ihrhls.com/zc9003/hls.m3u8'},
