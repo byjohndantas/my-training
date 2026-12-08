@@ -562,3 +562,4 @@ body.rest-open{overflow:hidden}
 .mc-text strong{font:600 18px/1.2 var(--serif)}
 .mc-text .muted{margin:0;font-size:12.5px}
 .medal-card svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--gold);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.small-note{font-size:12px;margin:6px 0 0}

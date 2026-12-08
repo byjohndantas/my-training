@@ -61,7 +61,7 @@ const EN = {
  'Tocar rádio':'Play radio','Pausar rádio':'Pause radio','Toque para tentar de novo':'Tap to try again','Estação indisponível':'Station unavailable',
  'Marcar {x} como feito':'Mark {x} as done','Peitoral':'Chest','Ombros':'Shoulders','Bíceps':'Biceps','Tríceps':'Triceps','Abdômen':'Abs','Oblíquos':'Obliques',
  'Trapézio':'Traps','Costas':'Back','Glúteos':'Glutes','Quadríceps':'Quads','Posteriores':'Hamstrings','Panturrilhas':'Calves','Condicionamento':'Conditioning',
- 'Nenhum peso registrado ainda':'No weight logged yet','Qual peso você usou?':'What weight did you use?','QUADRO DE MEDALHAS':'AWARDS','Última conquista':'Latest award','Próxima medalha':'Next award','{a} de {b} medalhas':'{a} of {b} awards',"ARRASTE PARA GIRAR · TOQUE PARA VIRAR":"DRAG TO SPIN · TAP TO FLIP","{n} dias seguidos de treino":"{n} days of training in a row","Primeiro treino concluído":"First workout completed","{n} treinos concluídos":"{n} workouts completed","Primeiro recorde pessoal":"First personal record","{n} recordes pessoais batidos":"{n} personal records beaten","16 dias de treino em {m}":"16 training days in {m}","{n} treinos de {m}":"{n} {m} workouts","Todos os meses de {y} treinados":"Trained every month of {y}","{n} semanas de treino completas":"{n} full training weeks","1 semana de treino completa":"1 full week of training","Treinou antes das 7h da manhã":"Trained before 7 a.m.","Treinou depois das 21h":"Trained after 9 p.m.","Voltou a treinar depois de 2 semanas":"Back to training after 2 weeks","Primeira foto de evolução":"First progress photo","Pernas":"Legs","Costas":"Back","Peito":"Chest","Sequência de dias":"Streaks","{n} dias seguidos":"{n}-day streak","Treine {n} dias seguidos. O domingo é descanso e não quebra a sequência.":"Train {n} days in a row. Sunday is a rest day and doesn’t break the streak.","Total de treinos":"Total workouts","Primeiro treino":"First workout","{n} treinos":"{n} workouts","Registre o seu primeiro treino.":"Log your first workout.","Complete {n} treinos.":"Complete {n} workouts.","Peso levantado":"Weight lifted","{n} lb levantadas":"{n} lb lifted","1 milhão de":"1 million","Some {n} lb levantadas (peso × repetições).":"Lift a total of {n} lb (weight × reps).","Recordes pessoais":"Personal records","Primeiro recorde":"First record","{n} recordes":"{n} records","Supere a sua melhor carga em um exercício.":"Beat your best weight on an exercise.","Faça isso {n} vezes.":"Do it {n} times.","Treine 16 dias em {m}.":"Train 16 days in {m}.","Desafio do mês":"Monthly challenge","Dias de treino":"Training days","Faça {n} treinos de {m}.":"Do {n} {m} workouts.","Especiais":"Specials","Semana perfeita":"Perfect week","Treine os 6 dias de uma semana, de segunda a sábado.":"Train all 6 days of a week, Monday to Saturday.","Ano completo":"Full year","Treine pelo menos 8 dias em todos os meses de {y}.":"Train at least 8 days in every month of {y}.","Treino cedo":"Early bird","Registre uma série antes das 7h da manhã.":"Log a set before 7 a.m.","Coruja":"Night owl","Registre uma série depois das 21h.":"Log a set after 9 p.m.","De volta!":"Welcome back!","Volte a treinar depois de 2 semanas parado.":"Get back to training after 2 weeks off.","Primeira foto":"First photo","Salve a sua primeira foto de evolução.":"Save your first progress photo.","Fechar":"Close","NOVA CONQUISTA":"NEW AWARD","CONQUISTADA":"EARNED","AINDA NÃO CONQUISTADA":"NOT EARNED YET","Conquistada em {d}":"Earned on {d}","Progresso: {a} de {b}":"Progress: {a} of {b}","INCRÍVEL!":"AWESOME!","ARRASTE PARA GIRAR":"DRAG TO SPIN","de":"of","Treinando desde {d}":"Training since {d}","SOBRE MIM":"ABOUT ME","TREINOS":"WORKOUTS","DIAS SEGUIDOS":"DAY STREAK","MEDALHAS":"AWARDS","encerrado":"ended",'Deltoide posterior':'Rear delts','TREINO DE HOJE':'TODAY’S WORKOUT','Hoje é dia de':'Today is','COMEÇAR TREINO':'START WORKOUT','Descanso':'Rest','Minimizar':'Minimize','Menos 15 segundos':'15 seconds less','Mais 15 segundos':'15 seconds more','Pular descanso':'Skip rest','Série {a} de {b} concluída':'Set {a} of {b} done','PRÓXIMA SÉRIE!':'NEXT SET!','DESCANSANDO':'RESTING','PAUSADO':'PAUSED','Continuar':'Resume','Registrar e iniciar descanso':'Log and start rest','Descansar sem registrar':'Rest without logging',
+ 'Nenhum peso registrado ainda':'No weight logged yet','Qual peso você usou?':'What weight did you use?','chegando em breve':'coming soon',"1 ano":"1 year","1 ano de treino":"1 year of training","1 ano de treino completo":"1 full year of training","{n} anos":"{n} years","{n} anos de treino":"{n} years of training","{n} anos de treino completos":"{n} full years of training","30 dias de treino · {s}":"30 training days · {s}","5 recordes em {m}":"5 records in {m}","Aniversário":"Birthday","Aniversário de treino":"Training anniversary","Ano Novo":"New Year","Bata 5 recordes pessoais em {m}.":"Beat 5 personal records in {m}.","Cada novo recorde neste exercício sobe um nível.":"Every new record on this exercise moves you up a level.","Complete {n} de treino desde o seu primeiro registro.":"Complete {n} of training since your first log.","Datas especiais":"Special dates","Dia Mundial da Saúde":"World Health Day","Dia da Educação Física":"Physical Education Day","Dia do Coração":"World Heart Day","Dia monstro 2×":"Monster day 2×","Dia monstro 3×":"Monster day 3×","Dia monstro 4×":"Monster day 4×","Estações":"Seasons","Faça o seu primeiro treino de {m}.":"Do your first {m} workout.","Inverno":"Winter","Primavera":"Spring","Verão":"Summer","Outono":"Fall","Levante mais peso em um dia do que em qualquer dia anterior.":"Lift more in one day than on any day before.","Levante no mesmo dia {n}× o peso da sua média diária.":"Lift {n}× your daily average in a single day.","Levante {n} lb em {m} (peso × repetições).":"Lift {n} lb in {m} (weight × reps).","Maior volume em um dia":"Biggest day ever","Mês perfeito":"Perfect month","Natal":"Christmas","Nova melhor sequência":"New best streak","Nível {n}":"Level {n}","Passe a sua maior sequência de dias (a partir de 7 dias).":"Beat your longest streak (from 7 days up).","Primeira vez":"First time","Primeiro treino de {m}":"First {m} workout","Recorde de volume":"Volume record","Recordes por exercício":"Records by exercise","Superou a melhor sequência":"Beat the best streak","Superou a melhor sequência {n} vezes":"Beat the best streak {n} times","Todos os dias de {m} treinados":"Trained every day of {m}","Treine 30 dias nesta estação ({s} {y}).":"Train 30 days this season ({s} {y}).","Treine em 1º de setembro, Dia do Profissional de Educação Física.":"Train on September 1, Physical Education Day.","Treine em 29 de setembro, Dia Mundial do Coração.":"Train on September 29, World Heart Day.","Treine em 7 de abril, Dia Mundial da Saúde.":"Train on April 7, World Health Day.","Treine no dia de Natal.":"Train on Christmas Day.","Treine no dia do seu aniversário.":"Train on your birthday.","Treine no primeiro dia do ano.":"Train on the first day of the year.","Treine todos os dias de segunda a sábado de {m}.":"Train every Monday to Saturday of {m}.","Treinou em {d}":"Trained on {d}","{e}: {n} recordes batidos":"{e}: {n} records beaten","{n} lb levantadas em {m}":"{n} lb lifted in {m}","{n} recordes de volume em um dia":"{n} single-day volume records","{n}× a média diária em um só dia":"{n}× the daily average in one day","{x} milhões de":"{x} million","ANIVERSÁRIO":"BIRTHDAY","DATA DE NASCIMENTO":"DATE OF BIRTH","Salvar aniversário":"Save birthday","Aniversário salvo":"Birthday saved","Para a medalha do seu aniversário.":"For your birthday award.",'QUADRO DE MEDALHAS':'AWARDS','Última conquista':'Latest award','Próxima medalha':'Next award','{a} de {b} medalhas':'{a} of {b} awards',"ARRASTE PARA GIRAR · TOQUE PARA VIRAR":"DRAG TO SPIN · TAP TO FLIP","{n} dias seguidos de treino":"{n} days of training in a row","Primeiro treino concluído":"First workout completed","{n} treinos concluídos":"{n} workouts completed","Primeiro recorde pessoal":"First personal record","{n} recordes pessoais batidos":"{n} personal records beaten","16 dias de treino em {m}":"16 training days in {m}","{n} treinos de {m}":"{n} {m} workouts","Todos os meses de {y} treinados":"Trained every month of {y}","{n} semanas de treino completas":"{n} full training weeks","1 semana de treino completa":"1 full week of training","Treinou antes das 7h da manhã":"Trained before 7 a.m.","Treinou depois das 21h":"Trained after 9 p.m.","Voltou a treinar depois de 2 semanas":"Back to training after 2 weeks","Primeira foto de evolução":"First progress photo","Pernas":"Legs","Costas":"Back","Peito":"Chest","Sequência de dias":"Streaks","{n} dias seguidos":"{n}-day streak","Treine {n} dias seguidos. O domingo é descanso e não quebra a sequência.":"Train {n} days in a row. Sunday is a rest day and doesn’t break the streak.","Total de treinos":"Total workouts","Primeiro treino":"First workout","{n} treinos":"{n} workouts","Registre o seu primeiro treino.":"Log your first workout.","Complete {n} treinos.":"Complete {n} workouts.","Peso levantado":"Weight lifted","{n} lb levantadas":"{n} lb lifted","1 milhão de":"1 million","Some {n} lb levantadas (peso × repetições).":"Lift a total of {n} lb (weight × reps).","Recordes pessoais":"Personal records","Primeiro recorde":"First record","{n} recordes":"{n} records","Supere a sua melhor carga em um exercício.":"Beat your best weight on an exercise.","Faça isso {n} vezes.":"Do it {n} times.","Treine 16 dias em {m}.":"Train 16 days in {m}.","Desafio do mês":"Monthly challenge","Dias de treino":"Training days","Faça {n} treinos de {m}.":"Do {n} {m} workouts.","Especiais":"Specials","Semana perfeita":"Perfect week","Treine os 6 dias de uma semana, de segunda a sábado.":"Train all 6 days of a week, Monday to Saturday.","Ano completo":"Full year","Treine pelo menos 8 dias em todos os meses de {y}.":"Train at least 8 days in every month of {y}.","Treino cedo":"Early bird","Registre uma série antes das 7h da manhã.":"Log a set before 7 a.m.","Coruja":"Night owl","Registre uma série depois das 21h.":"Log a set after 9 p.m.","De volta!":"Welcome back!","Volte a treinar depois de 2 semanas parado.":"Get back to training after 2 weeks off.","Primeira foto":"First photo","Salve a sua primeira foto de evolução.":"Save your first progress photo.","Fechar":"Close","NOVA CONQUISTA":"NEW AWARD","CONQUISTADA":"EARNED","AINDA NÃO CONQUISTADA":"NOT EARNED YET","Conquistada em {d}":"Earned on {d}","Progresso: {a} de {b}":"Progress: {a} of {b}","INCRÍVEL!":"AWESOME!","ARRASTE PARA GIRAR":"DRAG TO SPIN","de":"of","Treinando desde {d}":"Training since {d}","SOBRE MIM":"ABOUT ME","TREINOS":"WORKOUTS","DIAS SEGUIDOS":"DAY STREAK","MEDALHAS":"AWARDS","encerrado":"ended",'Deltoide posterior':'Rear delts','TREINO DE HOJE':'TODAY’S WORKOUT','Hoje é dia de':'Today is','COMEÇAR TREINO':'START WORKOUT','Descanso':'Rest','Minimizar':'Minimize','Menos 15 segundos':'15 seconds less','Mais 15 segundos':'15 seconds more','Pular descanso':'Skip rest','Série {a} de {b} concluída':'Set {a} of {b} done','PRÓXIMA SÉRIE!':'NEXT SET!','DESCANSANDO':'RESTING','PAUSADO':'PAUSED','Continuar':'Resume','Registrar e iniciar descanso':'Log and start rest','Descansar sem registrar':'Rest without logging',
  'BACKUP NA NUVEM':'CLOUD BACKUP','Seus treinos são salvos automaticamente. Guarde este código: ele traz tudo de volta se você trocar de celular.':'Your workouts are saved automatically. Keep this code: it brings everything back if you switch phones.',
  'Trocou de celular? Restaurar com um código':'New phone? Restore with a code','CÓDIGO DE RECUPERAÇÃO':'RECOVERY CODE','Restaurar':'Restore',
  'Digite o código de recuperação completo.':'Enter the full recovery code.','Código não encontrado. Confira e tente de novo.':'Code not found. Check it and try again.',
@@ -616,6 +616,25 @@ function renderProgress(){
     `<figure><img src="${p.data}" alt="${tr('Foto')} ${esc(p.position)}"><figcaption>${esc(p.position)} · ${new Date(p.date+'T12:00:00').toLocaleDateString(LOCALE)}</figcaption><button type="button" data-del-photo="${i}" aria-label="${tr('Apagar foto')}">×</button></figure>`).join('');
   renderMuscles();
   renderMedalCard();
+  renderBirthday();
+}
+
+/* Data de nascimento (para a medalha de aniversário), logo abaixo da altura */
+function renderBirthday(){
+  if (!$('birthdayInput')){
+    const after = $('saveHeight').closest('.fields');
+    after.insertAdjacentHTML('afterend', `<span class="label spaced">${tr('ANIVERSÁRIO')}</span>
+      <div class="fields one">
+        <label>${tr('DATA DE NASCIMENTO')}<input id="birthdayInput" type="date"></label>
+        <button type="button" class="btn" id="saveBirthday">${tr('Salvar aniversário')}</button>
+      </div>
+      <p class="muted small-note">${tr('Para a medalha do seu aniversário.')}</p>`);
+    $('saveBirthday').addEventListener('click', () => {
+      const v = $('birthdayInput').value; if (!v) return;
+      state.birthday = v; persist(); toast(tr('Aniversário salvo')); medals.check();
+    });
+  }
+  $('birthdayInput').value = state.birthday || '';
 }
 
 /* Cartão do quadro de medalhas na aba Progress: mostra a medalha mais recente e abre o quadro */
@@ -1017,8 +1036,17 @@ const autoCloud = (() => {
    • Várias medalhas novas aparecem uma de cada vez.
    ================================================================ */
 const medals = (() => {
-  const EN_IMG = /^(total|month|year|legs|back|chest)-/;
-  const img = id => ASSETS + 'medals/' + id + (LANG === 'en' && EN_IMG.test(id) ? '-en' : '') + '.webp';
+  const EN_IMG = /^(total|month|year|legs|back|chest|anniv|xpr|first|perfect)-/;
+  const img = (id, pic) => { const f = pic || id; return ASSETS + 'medals/' + f + (LANG === 'en' && EN_IMG.test(f) ? '-en' : '') + '.webp'; };
+  const pic = m => img(m.id, m.pic);
+  const times = m => m.repeat ? (state.medalCounts[m.id] || 0) : 0;
+  const FIRST_WORD = LANG === 'en'
+    ? {segunda: 'Back', terca: 'Chest', quarta: 'Legs', quinta: 'Mid-back', sexta: 'Upper body', sabado: 'Core'}
+    : {segunda: 'Costas', terca: 'Peito', quarta: 'Pernas', quinta: 'Dorsais', sexta: 'Superiores', sabado: 'Core'};
+  const SEASONS = ['inverno', 'primavera', 'verao', 'outono'];
+  const SEASON_NAME = {inverno: tr('Inverno'), primavera: tr('Primavera'), verao: tr('Verão'), outono: tr('Outono')};
+  // estação do hemisfério norte; o inverno (dez–fev) leva o ano em que termina
+  const seasonOf = d => { const y = +d.slice(0, 4), m = +d.slice(5, 7); return m === 12 ? ['inverno', y + 1] : m <= 2 ? ['inverno', y] : [SEASONS[Math.floor(m / 3)], y]; };
   const MONTH_NAMES = LANG === 'en'
     ? ['January','February','March','April','May','June','July','August','September','October','November','December']
     : ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
@@ -1035,11 +1063,14 @@ const medals = (() => {
     const isSunday = k => new Date(k + 'T12:00:00').getDay() === 0;
     const step = (k, n) => { const d = new Date(k + 'T12:00:00'); d.setDate(d.getDate() + n); return dateKey(d); };
     // sequência: domingo é descanso e não quebra a sequência
-    let best = 0, run = 0;
+    let best = 0, run = 0, bestStreaks = 0, inRecord = false;
     if (dates.length){
       for (let k = dates[0]; k <= dates[dates.length - 1]; k = step(k, 1)){
         if (isSunday(k)) continue;
-        if (days[k]) { run++; best = Math.max(best, run); } else run = 0;
+        if (days[k]){
+          run++;
+          if (run > best){ if (best >= 7 && !inRecord){ bestStreaks++; inRecord = true; } best = run; }
+        } else { run = 0; inRecord = false; }
       }
     }
     let current = 0, k = todayKey();
@@ -1050,7 +1081,7 @@ const medals = (() => {
     }
     // volume (peso × repetições) e recordes
     let volume = 0, records = 0, early = false, night = false;
-    const bestBy = {};
+    const bestBy = {}, prBy = {}, dayVol = {}, monthRec = {};
     [...state.exerciseHistory].filter(x => x && x.date).sort((a,b) => a.date.localeCompare(b.date)).forEach(x => {
       const [dayId, n] = String(x.key || '').split('_'), w = WORKOUTS.find(d => d.id === dayId), ex = w && w.exercises[Number(n)];
       const planReps = ex ? parseInt(ex.reps, 10) || 10 : 10;
@@ -1058,11 +1089,11 @@ const medals = (() => {
       (x.sets || []).forEach(s => {
         if (!s) return;
         const kg = parseFloat(String(s.weight || '').replace(',', '.'));
-        if (kg > 0){ volume += kg * (parseInt(s.reps, 10) || planReps); top = Math.max(top, kg); }
+        if (kg > 0){ const v = kg * (parseInt(s.reps, 10) || planReps); volume += v; dayVol[x.date] = (dayVol[x.date] || 0) + v; top = Math.max(top, kg); }
         if (s.t){ const h = new Date(s.t).getHours(); if (h < 7) early = true; if (h >= 21) night = true; }
       });
       if (top > 0){
-        if (bestBy[x.key] !== undefined && top > bestBy[x.key]) records++;
+        if (bestBy[x.key] !== undefined && top > bestBy[x.key]){ records++; prBy[x.key] = (prBy[x.key] || 0) + 1; const mk = x.date.slice(0, 7); monthRec[mk] = (monthRec[mk] || 0) + 1; }
         bestBy[x.key] = Math.max(bestBy[x.key] || 0, top);
       }
     });
@@ -1083,8 +1114,23 @@ const medals = (() => {
     }
     const muscle = {};
     Object.entries(MUSCLE_DAYS).forEach(([m, ids]) => { muscle[m] = dates.filter(d => ids.some(id => days[d].has(id))).length; });
+    // dia monstro, recorde de volume e volume por mês
+    const volDates = Object.keys(dayVol).sort(), monthVol = {};
+    let monsterX = 0, volRecords = 0, sum = 0, top = 0;
+    volDates.forEach((d, i) => {
+      const v = dayVol[d];
+      if (i >= 5){ monsterX = Math.max(monsterX, Math.floor(v / (sum / i))); if (v > top) volRecords++; }
+      sum += v; top = Math.max(top, v);
+      monthVol[d.slice(0, 7)] = (monthVol[d.slice(0, 7)] || 0) + v;
+    });
+    // aniversário de treino (anos completos desde o primeiro treino)
+    let years = 0;
+    if (dates[0]){ const a = new Date(dates[0] + 'T12:00:00'), t = new Date(todayKey() + 'T12:00:00'); years = t.getFullYear() - a.getFullYear() - ((t.getMonth() * 100 + t.getDate()) < (a.getMonth() * 100 + a.getDate()) ? 1 : 0); }
+    const perSeason = {}, mmdd = new Set(), dayIds = new Set();
+    dates.forEach(d => { const [k, y] = seasonOf(d); perSeason[k + '-' + y] = (perSeason[k + '-' + y] || 0) + 1; mmdd.add(d); days[d].forEach(id => dayIds.add(id)); });
     return {workouts: dates.length, best, current, volume, records, early, night, perMonth, fullYears, perfectWeeks, comeback, muscle,
-            photos: state.progressPhotos.length, first: dates[0] || null};
+            photos: state.progressPhotos.length, first: dates[0] || null, days, prBy, monsterX, volRecords, bestStreaks, years,
+            perSeason, trainedOn: mmdd, dayIds, monthVol, monthRec};
   }
 
   /* -------- catálogo -------- */
@@ -1092,9 +1138,11 @@ const medals = (() => {
   function catalog(st){
     const list = [];
     const fam = (family, title, items) => list.push({family, title, items});
-    fam('streak', tr('Sequência de dias'), [3,7,14,30,60,100,180,365].map(n => ({id: 'streak-' + n, title: tr('{n} dias seguidos', {n}), desc: tr('Treine {n} dias seguidos. O domingo é descanso e não quebra a sequência.', {n}), cur: st.best, goal: n})));
+    fam('streak', tr('Sequência de dias'), [3,7,14,30,60,100,180,365,500,730,1000].map(n => ({id: 'streak-' + n, title: tr('{n} dias seguidos', {n}), desc: tr('Treine {n} dias seguidos. O domingo é descanso e não quebra a sequência.', {n}), cur: st.best, goal: n})));
     fam('total', tr('Total de treinos'), [1,10,25,50,100,250,500,1000].map(n => ({id: 'total-' + n, title: n === 1 ? tr('Primeiro treino') : tr('{n} treinos', {n}), desc: n === 1 ? tr('Registre o seu primeiro treino.') : tr('Complete {n} treinos.', {n}), cur: st.workouts, goal: n})));
-    fam('volume', tr('Peso levantado'), [[10e3,'10k'],[50e3,'50k'],[100e3,'100k'],[250e3,'250k'],[500e3,'500k'],[1e6,'1m']].map(([n, l]) => ({id: 'vol-' + l, title: tr('{n} lb levantadas', {n: l === '1m' ? tr('1 milhão de') : fmtN(n)}), desc: tr('Some {n} lb levantadas (peso × repetições).', {n: fmtN(n)}), cur: Math.round(st.volume), goal: n})));
+    fam('volume', tr('Peso levantado'), [[10e3,'10k'],[50e3,'50k'],[100e3,'100k'],[250e3,'250k'],[500e3,'500k'],[1e6,'1m'],...[2,3,4,5,6,7,8,9,10,15,20,25,30,40,50].map(x => [x * 1e6, x + 'm'])].map(([n, l]) => ({id: 'vol-' + l, title: tr('{n} lb levantadas', {n: l === '1m' ? tr('1 milhão de') : n > 1e6 ? tr('{x} milhões de', {x: n / 1e6}) : fmtN(n)}), desc: tr('Some {n} lb levantadas (peso × repetições).', {n: fmtN(n)}), cur: Math.round(st.volume), goal: n})));
+    const near = arr => { const i = arr.findIndex(m => m.cur < m.goal && !state.medals[m.id]); return i < 0 ? arr : arr.slice(0, Math.max(i + 2, 8)); };
+    list.forEach(f => { if (f.family === 'streak' || f.family === 'volume') f.items = near(f.items); });
     fam('records', tr('Recordes pessoais'), [1,10,25,50,100].map(n => ({id: 'pr-' + n, title: n === 1 ? tr('Primeiro recorde') : tr('{n} recordes', {n}), desc: tr('Supere a sua melhor carga em um exercício.') + (n > 1 ? ' ' + tr('Faça isso {n} vezes.', {n}) : ''), cur: st.records, goal: n})));
     // desafio do mês: do primeiro mês com treino até o mês atual
     const now = new Date(), months = [];
@@ -1102,14 +1150,80 @@ const medals = (() => {
     for (let d = new Date(start.getFullYear(), start.getMonth(), 1); d <= now; d.setMonth(d.getMonth() + 1)){
       const y = d.getFullYear(), m = d.getMonth();
       if (y < 2026 || (y === 2026 && m < 10) || y > 2029) continue;
-      const key = y + '-' + pad(m+1);
-      months.push({id: 'month-' + key, title: MONTH_NAMES[m] + ' ' + y, desc: tr('Treine 16 dias em {m}.', {m: MONTH_NAMES[m].toLowerCase() + ' ' + y}), cur: st.perMonth[key] || 0, goal: 16,
-                   expired: key < todayKey().slice(0, 7)});
+      const key = y + '-' + pad(m+1), mName = MONTH_NAMES[m].toLowerCase() + ' ' + y;
+      // até dezembro de 2026: 16 dias; depois o desafio muda a cada mês (dias, recordes ou peso levantado)
+      const kind = key <= '2026-12' ? 0 : (y * 12 + m) % 3;
+      const ch = [
+        {desc: tr('Treine 16 dias em {m}.', {m: mName}), cur: st.perMonth[key] || 0, goal: 16, kind: 'days'},
+        {desc: tr('Bata 5 recordes pessoais em {m}.', {m: mName}), cur: st.monthRec[key] || 0, goal: 5, kind: 'records'},
+        {desc: tr('Levante {n} lb em {m} (peso × repetições).', {n: fmtN(50000), m: mName}), cur: Math.round(st.monthVol[key] || 0), goal: 50000, kind: 'volume'},
+      ][kind];
+      months.push({id: 'month-' + key, title: MONTH_NAMES[m] + ' ' + y, ...ch, expired: key < todayKey().slice(0, 7)});
     }
     fam('month', tr('Desafio do mês'), months.reverse());
     fam('muscle', tr('Dias de treino'), ['legs','back','chest'].flatMap(m => [10,25,50,100].map(n => ({id: m + '-' + n, title: MUSCLE_WORD[m] + ' ×' + n, desc: tr('Faça {n} treinos de {m}.', {n, m: MUSCLE_WORD[m].toLowerCase()}), cur: st.muscle[m], goal: n}))));
+    // primeira vez em cada dia de treino
+    fam('first', tr('Primeira vez'), WORKOUTS.filter(d => FIRST_WORD[d.id]).map(d => ({id: 'first-' + d.id, title: tr('Primeiro treino de {m}', {m: FIRST_WORD[d.id].toLowerCase()}),
+      desc: tr('Faça o seu primeiro treino de {m}.', {m: FIRST_WORD[d.id].toLowerCase()}), cur: st.dayIds.has(d.id) ? 1 : 0, goal: 1})));
+    // recordes por exercício: cada novo recorde sobe um nível (até 12)
+    const xpr = [];
+    WORKOUTS.forEach(d => d.exercises.forEach((ex, i) => {
+      const n = st.prBy[d.id + '_' + i] || 0; if (!n) return;
+      const lv = Math.min(n, 12);
+      xpr.push({id: 'xpr-' + d.id + '_' + i, pic: 'xpr-' + lv, title: ex.name + ' · ' + tr('Nível {n}', {n: lv}), level: lv, ex: ex.name,
+        desc: tr('Cada novo recorde neste exercício sobe um nível.'), cur: n, goal: 1, repeat: true});
+    }));
+    fam('xpr', tr('Recordes por exercício'), xpr);
+    // aniversário de treino: mostra até o próximo
+    fam('anniv', tr('Aniversário de treino'), Array.from({length: Math.min(20, st.years + 1)}, (_, i) => i + 1).map(n => ({id: 'anniv-' + n,
+      title: n === 1 ? tr('1 ano de treino') : tr('{n} anos de treino', {n}), desc: tr('Complete {n} de treino desde o seu primeiro registro.', {n: n === 1 ? tr('1 ano') : tr('{n} anos', {n})}), cur: st.years, goal: n})));
+    // estações: 30 dias de treino na estação (do primeiro treino até a estação atual)
+    const seasons = [], [curS, curY] = seasonOf(todayKey()), firstS = st.first ? seasonOf(st.first) : [curS, curY];
+    const sIdx = (k, y) => y * 4 + SEASONS.indexOf(k);
+    for (let i = sIdx(...firstS); i <= sIdx(curS, curY); i++){
+      const k = SEASONS[((i % 4) + 4) % 4], yy = Math.floor(i / 4);
+      if (yy < 2026 || yy > 2030) continue;
+      seasons.push({id: 'season-' + k + '-' + yy, title: SEASON_NAME[k] + ' ' + yy, desc: tr('Treine 30 dias nesta estação ({s} {y}).', {s: SEASON_NAME[k].toLowerCase(), y: yy}),
+        cur: st.perSeason[k + '-' + yy] || 0, goal: 30, expired: i < sIdx(curS, curY)});
+    }
+    fam('season', tr('Estações'), seasons.reverse());
+    // datas especiais e de saúde: aparecem no ano atual (e nos anteriores se conquistadas)
+    const bday = state.birthday ? state.birthday.slice(5) : '';
+    const DATES = [
+      ['special-natal', '12-25', tr('Natal'), tr('Treine no dia de Natal.')],
+      ['special-anonovo', '01-01', tr('Ano Novo'), tr('Treine no primeiro dia do ano.')],
+      ...(bday ? [['special-aniver', bday, tr('Aniversário'), tr('Treine no dia do seu aniversário.')]] : []),
+      ['health-saude', '04-07', tr('Dia Mundial da Saúde'), tr('Treine em 7 de abril, Dia Mundial da Saúde.')],
+      ['health-edfisica', '09-01', tr('Dia da Educação Física'), tr('Treine em 1º de setembro, Dia do Profissional de Educação Física.')],
+      ['health-coracao', '09-29', tr('Dia do Coração'), tr('Treine em 29 de setembro, Dia Mundial do Coração.')],
+    ];
+    const dated = [], thisY = now.getFullYear();
+    for (let yy = 2026; yy <= Math.min(2030, thisY); yy++) DATES.forEach(([base, md, name, desc]) => {
+      const id = base + '-' + yy, done = st.trainedOn.has(yy + '-' + md);
+      if (!done && !state.medals[id] && yy + '-' + md < todayKey()) return;
+      dated.push({id, title: name + ' ' + yy, desc, cur: done ? 1 : 0, goal: 1, expired: yy + '-' + md < todayKey()});
+    });
+    fam('dates', tr('Datas especiais'), dated.reverse());
+    // mês perfeito: todos os dias de segunda a sábado do mês (mês atual + meses já conquistados)
+    const perfect = [];
+    for (let d = new Date(2026, 10, 1); d <= now && d.getFullYear() <= 2029; d.setMonth(d.getMonth() + 1)){
+      const yy = d.getFullYear(), mm = d.getMonth(), key = yy + '-' + pad(mm + 1), id = 'perfect-' + key;
+      const isCur = key === todayKey().slice(0, 7);
+      if (!isCur && !state.medals[id]) continue;
+      let goal = 0, cur = 0;
+      for (let x = new Date(yy, mm, 1); x.getMonth() === mm; x.setDate(x.getDate() + 1)){
+        if (x.getDay() === 0) continue; goal++; if (st.days[dateKey(x)]) cur++;
+      }
+      perfect.push({id, title: tr('Mês perfeito') + ' · ' + MONTH_NAMES[mm] + ' ' + yy, desc: tr('Treine todos os dias de segunda a sábado de {m}.', {m: MONTH_NAMES[mm].toLowerCase() + ' ' + yy}), cur, goal});
+    }
+    fam('perfect', tr('Mês perfeito'), perfect.reverse());
     const y = now.getFullYear();
     fam('special', tr('Especiais'), [
+      {id: 'monster-2', title: tr('Dia monstro 2×'), desc: tr('Levante no mesmo dia {n}× o peso da sua média diária.', {n: 2}), cur: st.monsterX, goal: 2},
+      {id: 'monster-3', title: tr('Dia monstro 3×'), desc: tr('Levante no mesmo dia {n}× o peso da sua média diária.', {n: 3}), cur: st.monsterX, goal: 3},
+      {id: 'monster-4', title: tr('Dia monstro 4×'), desc: tr('Levante no mesmo dia {n}× o peso da sua média diária.', {n: 4}), cur: st.monsterX, goal: 4},
+      {id: 'volrecord', title: tr('Recorde de volume'), desc: tr('Levante mais peso em um dia do que em qualquer dia anterior.'), cur: st.volRecords, goal: 1, repeat: true},
+      {id: 'beststreak', title: tr('Nova melhor sequência'), desc: tr('Passe a sua maior sequência de dias (a partir de 7 dias).'), cur: st.bestStreaks, goal: 1, repeat: true},
       {id: 'week', title: tr('Semana perfeita'), desc: tr('Treine os 6 dias de uma semana, de segunda a sábado.'), cur: st.perfectWeeks, goal: 1, repeat: true},
       {id: 'year-' + y, title: tr('Ano completo') + ' ' + y, desc: tr('Treine pelo menos 8 dias em todos os meses de {y}.', {y}), cur: st.fullYears.includes(y) ? 1 : 0, goal: 1},
       {id: 'early', title: tr('Treino cedo'), desc: tr('Registre uma série antes das 7h da manhã.'), cur: st.early ? 1 : 0, goal: 1},
@@ -1130,12 +1244,13 @@ const medals = (() => {
   function evaluate(){
     const st = stats(); let changed = false;
     catalog(st).forEach(f => f.items.forEach(m => {
-      if (m.cur >= m.goal && !state.medals[m.id]){ state.medals[m.id] = todayKey(); state.medalQueue.push(m.id); changed = true; }
+      if (m.cur >= m.goal && !state.medals[m.id]){ state.medals[m.id] = todayKey(); state.medalQueue.push(m.id); if (m.repeat) state.medalCounts[m.id] = m.cur; changed = true; }
+      else if (m.repeat && m.cur > (state.medalCounts[m.id] || 0)){
+        // conquistou de novo: comemora outra vez
+        if (state.medalCounts[m.id] && !state.medalQueue.includes(m.id)){ state.medalQueue.push(m.id); state.medals[m.id] = todayKey(); }
+        state.medalCounts[m.id] = m.cur; changed = true;
+      }
     }));
-    if (st.perfectWeeks > (state.medalCounts.week || 0)){
-      if (state.medalCounts.week && !state.medalQueue.includes('week')) state.medalQueue.push('week');
-      state.medalCounts.week = st.perfectWeeks; changed = true;
-    }
     if (changed) persist();
     return st;
   }
@@ -1211,7 +1326,16 @@ const medals = (() => {
     if (id.startsWith('total-')) return n === '1' ? tr('Primeiro treino concluído') : tr('{n} treinos concluídos', {n});
     if (id.startsWith('vol-')) return m.title;
     if (id.startsWith('pr-')) return n === '1' ? tr('Primeiro recorde pessoal') : tr('{n} recordes pessoais batidos', {n});
-    if (id.startsWith('month-')) return tr('16 dias de treino em {m}', {m: m.title.toLowerCase()});
+    if (id.startsWith('month-')) return m.kind === 'records' ? tr('5 recordes em {m}', {m: m.title.toLowerCase()}) : m.kind === 'volume' ? tr('{n} lb levantadas em {m}', {n: fmtN(50000), m: m.title.toLowerCase()}) : tr('16 dias de treino em {m}', {m: m.title.toLowerCase()});
+    if (id.startsWith('anniv-')) return n === '1' ? tr('1 ano de treino completo') : tr('{n} anos de treino completos', {n});
+    if (id.startsWith('season-')) return tr('30 dias de treino · {s}', {s: m.title});
+    if (id.startsWith('special-') || id.startsWith('health-')) return tr('Treinou em {d}', {d: m.title});
+    if (id.startsWith('xpr-')) return tr('{e}: {n} recordes batidos', {e: m.ex, n: m.cur});
+    if (id.startsWith('first-')) return m.title;
+    if (id.startsWith('perfect-')) return tr('Todos os dias de {m} treinados', {m: m.title.split(' · ').pop().toLowerCase()});
+    if (id.startsWith('monster-')) return tr('{n}× a média diária em um só dia', {n: id.slice(8)});
+    if (id === 'volrecord') return times(m) > 1 ? tr('{n} recordes de volume em um dia', {n: times(m)}) : tr('Maior volume em um dia');
+    if (id === 'beststreak') return times(m) > 1 ? tr('Superou a melhor sequência {n} vezes', {n: times(m)}) : tr('Superou a melhor sequência');
     if (/^(legs|back|chest)-/.test(id)) return tr('{n} treinos de {m}', {n, m: MUSCLE_WORD[id.split('-')[0]].toLowerCase()});
     if (id.startsWith('year-')) return tr('Todos os meses de {y} treinados', {y: id.slice(5)});
     return {week: (state.medalCounts.week || 1) > 1 ? tr('{n} semanas de treino completas', {n: state.medalCounts.week}) : tr('1 semana de treino completa'),
@@ -1220,7 +1344,13 @@ const medals = (() => {
   }
   /* formato do verso de cada medalha (ouro liso, para a frase gravada) */
   function backShape(id){
-    if (id.startsWith('streak-')) return 'shield';
+    if (id.startsWith('streak-') || id === 'beststreak') return 'shield';
+    if (id.startsWith('season-')) return 'diamond';
+    if (id.startsWith('special-') || id.startsWith('health-')) return 'star8';
+    if (id.startsWith('xpr-')) return 'pentagon';
+    if (id.startsWith('first-')) return 'hexflat';
+    if (id.startsWith('perfect-')) return 'hexpoint';
+    if (id.startsWith('monster-')) return 'star16';
     if (id.startsWith('pr-')) return 'trophy';
     if (id.startsWith('month-')) return 'hexpoint';
     if (id.startsWith('year-')) return 'star16';
@@ -1313,13 +1443,13 @@ const medals = (() => {
     el.className = 'award' + (celebrate ? ' celebrate' : ''); el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true');
     const has = owned(m.id) || celebrate;
     const when = state.medals[m.id] ? new Date(state.medals[m.id] + 'T12:00:00').toLocaleDateString(LOCALE, {day: 'numeric', month: 'long', year: 'numeric'}) : '';
-    const repeat = m.repeat && state.medalCounts.week > 1 ? ' ×' + state.medalCounts.week : '';
+    const repeat = m.repeat && !m.pic && times(m) > 1 ? ' ×' + times(m) : '';
     el.innerHTML = `
       <canvas class="award-fw"></canvas>
       <button type="button" class="award-x" aria-label="${tr('Fechar')}">✕</button>
       <div class="award-body">
         <div class="award-kick">${celebrate ? tr('NOVA CONQUISTA') : has ? tr('CONQUISTADA') : tr('AINDA NÃO CONQUISTADA')}</div>
-        <div class="award-stage ${has ? '' : 'locked'}">${coinHTML(img(m.id), m, has, when)}</div>
+        <div class="award-stage ${has ? '' : 'locked'}">${coinHTML(pic(m), m, has, when)}</div>
         <h3>${esc(m.title)}${repeat}</h3>
         <p>${esc(m.desc)}</p>
         <p class="award-when">${has ? (when ? tr('Conquistada em {d}', {d: when}) : '') : tr('Progresso: {a} de {b}', {a: fmtN(Math.min(m.cur, m.goal)), b: fmtN(m.goal)})}</p>
@@ -1339,14 +1469,23 @@ const medals = (() => {
     return el;
   }
 
-  function celebrateNext(total){
-    if (!state.medalQueue.length){ showing = false; if (view === 'me') renderMe(); return; }
+  /* Ritmo: no máximo uma comemoração a cada 3 dias (umas duas por semana).
+     As medalhas conquistadas esperam na fila e vão sendo entregues uma de cada vez;
+     primeiro as novas, depois as que se repetem. */
+  const GAP_DAYS = 3;
+  const daysSince = d => d ? Math.round((new Date(todayKey() + 'T12:00:00') - new Date(d + 'T12:00:00')) / 864e5) : Infinity;
+  function nextInQueue(){
+    const q = state.medalQueue, isRep = id => !!state.medalCounts[id];
+    return q.find(id => !isRep(id)) || q[0];
+  }
+  function celebrateNext(){
+    if (!state.medalQueue.length){ showing = false; return; }
     showing = true;
-    const id = state.medalQueue[0], m = find(id) || {id, title: id, desc: '', cur: 1, goal: 1};
-    const count = total || state.medalQueue.length, index = count - state.medalQueue.length;
-    overlay(m, {celebrate: true, index, count, onClose: () => {
+    const id = nextInQueue(), m = find(id) || {id, title: id, desc: '', cur: 1, goal: 1};
+    state.medals[id] = todayKey(); state.lastCelebration = todayKey(); persist();
+    overlay(m, {celebrate: true, index: 0, count: 1, onClose: () => {
       state.medalQueue = state.medalQueue.filter(x => x !== id); persist();
-      setTimeout(() => celebrateNext(count), 250);
+      showing = false; if (view === 'me') renderMe();
     }});
   }
   /* chamada depois de uma ação da pessoa (toque) */
@@ -1354,6 +1493,8 @@ const medals = (() => {
     evaluate();
     if (showing || !state.medalQueue.length) return;
     if ($('splash') || $('todayIntro')) return;
+    if (daysSince(state.lastCelebration) < GAP_DAYS) return;
+    showing = true; // evita abrir duas comemorações ao mesmo tempo
     setTimeout(() => celebrateNext(), 450);
   }
   // voltou para o app: espera o próximo toque para comemorar o que ficou guardado
@@ -1390,10 +1531,10 @@ const medals = (() => {
         <section class="me-fam">
           <div class="row-between"><span class="label">${esc(f.title)}</span><span class="label gold">${f.items.filter(m => owned(m.id)).length}/${f.items.length}</span></div>
           <div class="me-grid">${f.items.map(m => {
-            const on = owned(m.id), rep = m.repeat && state.medalCounts.week > 1 ? ' ×' + state.medalCounts.week : '';
+            const on = owned(m.id), rep = m.repeat && !m.pic && times(m) > 1 ? ' ×' + times(m) : '';
             return `<button type="button" class="me-medal ${on ? 'on' : 'off'}" data-medal="${m.id}">
-              <img src="${img(m.id)}" alt="" loading="lazy"><span>${esc(m.title)}${rep}</span>
-              ${on ? '' : `<small>${m.expired ? tr('encerrado') : fmtN(Math.min(m.cur, m.goal)) + ' / ' + fmtN(m.goal)}</small>`}</button>`; }).join('')}
+              <img src="${pic(m)}" alt="" loading="lazy"><span>${esc(m.title)}${rep}</span>
+              ${on ? '' : `<small>${state.medalQueue.includes(m.id) ? tr('chegando em breve') : m.expired ? tr('encerrado') : fmtN(Math.min(m.cur, m.goal)) + ' / ' + fmtN(m.goal)}</small>`}</button>`; }).join('')}
           </div>
         </section>` : '').join('')}`;
   }
@@ -1407,7 +1548,7 @@ const medals = (() => {
     const st = stats(), all = catalog(st).flatMap(f => f.items);
     const got = all.filter(m => owned(m.id)).sort((a, b) => (state.medals[b.id] || '').localeCompare(state.medals[a.id] || ''));
     const next = all.filter(m => !owned(m.id) && !m.expired).sort((a, b) => (b.cur / b.goal) - (a.cur / a.goal))[0];
-    return {count: got.length, total: all.filter(m => !m.expired || owned(m.id)).length, last: got[0] ? {...got[0], img: img(got[0].id)} : null, next: next ? {...next, img: img(next.id)} : null};
+    return {count: got.length, total: all.filter(m => !m.expired || owned(m.id)).length, last: got[0] ? {...got[0], img: pic(got[0])} : null, next: next ? {...next, img: pic(next)} : null};
   }
   return {check, evaluate, renderMe, owned, stats, latest};
 })();
