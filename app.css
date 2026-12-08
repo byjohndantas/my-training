@@ -563,3 +563,27 @@ body.rest-open{overflow:hidden}
 .mc-text .muted{margin:0;font-size:12.5px}
 .medal-card svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--gold);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .small-note{font-size:12px;margin:6px 0 0}
+/* calendário de constância */
+.cal-nav{display:flex;align-items:center;justify-content:space-between;margin:12px 0 6px}
+.cal-nav b{font:600 17px var(--serif);color:var(--text)}
+.cal-nav button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);color:var(--gold);font-size:20px;line-height:1}
+.cal-nav button:disabled{opacity:.25}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px 4px;text-align:center}
+.cal-grid i{font-style:normal;font-size:10.5px;letter-spacing:.06em;color:var(--dim);padding-bottom:2px}
+.cal-grid button{aspect-ratio:1;max-width:40px;width:100%;margin:0 auto;border-radius:50%;font-size:13px;color:var(--muted);border:1px solid transparent}
+.cal-grid button.sun{color:var(--dim)}
+.cal-grid button.on{background:var(--gold-grad);color:#25160a;font-weight:700;box-shadow:0 0 10px rgba(232,173,99,.35)}
+.cal-grid button.today{border-color:var(--gold)}
+.cal-grid button:disabled{opacity:.3}
+.cal-tip{font-size:12px;margin:10px 0 0;text-align:center}
+.cal-pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 4px}
+.cal-pick button{padding:12px 8px;border-radius:14px;border:1px solid var(--line);font-size:13px;color:var(--text);background:rgba(255,255,255,.03)}
+.cal-pick button.sel{border-color:var(--gold);color:var(--gold-hi)}
+.finish-card{text-align:center}
+.finish-check{width:54px;height:54px;margin:4px auto 10px;border-radius:50%;display:grid;place-items:center;background:var(--gold-grad);color:#25160a;font-size:26px;font-weight:800;box-shadow:0 0 22px rgba(232,173,99,.45)}
+/* peso da última vez, apagado dentro do campo */
+.wi-box{position:relative;display:block}
+.wi-box input::placeholder{color:rgba(232,173,99,.38);font-weight:600}
+.wi-last{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-style:normal;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(232,173,99,.45);pointer-events:none}
+.wi-box input:not(:placeholder-shown) + .wi-last{display:none}
+.last-week{margin:6px 0 0;font-size:12px;color:var(--dim)}

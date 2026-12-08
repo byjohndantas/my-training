@@ -61,7 +61,7 @@ const EN = {
  'Tocar rádio':'Play radio','Pausar rádio':'Pause radio','Toque para tentar de novo':'Tap to try again','Estação indisponível':'Station unavailable',
  'Marcar {x} como feito':'Mark {x} as done','Peitoral':'Chest','Ombros':'Shoulders','Bíceps':'Biceps','Tríceps':'Triceps','Abdômen':'Abs','Oblíquos':'Obliques',
  'Trapézio':'Traps','Costas':'Back','Glúteos':'Glutes','Quadríceps':'Quads','Posteriores':'Hamstrings','Panturrilhas':'Calves','Condicionamento':'Conditioning',
- 'Nenhum peso registrado ainda':'No weight logged yet','Qual peso você usou?':'What weight did you use?','chegando em breve':'coming soon',"1 ano":"1 year","1 ano de treino":"1 year of training","1 ano de treino completo":"1 full year of training","{n} anos":"{n} years","{n} anos de treino":"{n} years of training","{n} anos de treino completos":"{n} full years of training","30 dias de treino · {s}":"30 training days · {s}","5 recordes em {m}":"5 records in {m}","Aniversário":"Birthday","Aniversário de treino":"Training anniversary","Ano Novo":"New Year","Bata 5 recordes pessoais em {m}.":"Beat 5 personal records in {m}.","Cada novo recorde neste exercício sobe um nível.":"Every new record on this exercise moves you up a level.","Complete {n} de treino desde o seu primeiro registro.":"Complete {n} of training since your first log.","Datas especiais":"Special dates","Dia Mundial da Saúde":"World Health Day","Dia da Educação Física":"Physical Education Day","Dia do Coração":"World Heart Day","Dia monstro 2×":"Monster day 2×","Dia monstro 3×":"Monster day 3×","Dia monstro 4×":"Monster day 4×","Estações":"Seasons","Faça o seu primeiro treino de {m}.":"Do your first {m} workout.","Inverno":"Winter","Primavera":"Spring","Verão":"Summer","Outono":"Fall","Levante mais peso em um dia do que em qualquer dia anterior.":"Lift more in one day than on any day before.","Levante no mesmo dia {n}× o peso da sua média diária.":"Lift {n}× your daily average in a single day.","Levante {n} lb em {m} (peso × repetições).":"Lift {n} lb in {m} (weight × reps).","Maior volume em um dia":"Biggest day ever","Mês perfeito":"Perfect month","Natal":"Christmas","Nova melhor sequência":"New best streak","Nível {n}":"Level {n}","Passe a sua maior sequência de dias (a partir de 7 dias).":"Beat your longest streak (from 7 days up).","Primeira vez":"First time","Primeiro treino de {m}":"First {m} workout","Recorde de volume":"Volume record","Recordes por exercício":"Records by exercise","Superou a melhor sequência":"Beat the best streak","Superou a melhor sequência {n} vezes":"Beat the best streak {n} times","Todos os dias de {m} treinados":"Trained every day of {m}","Treine 30 dias nesta estação ({s} {y}).":"Train 30 days this season ({s} {y}).","Treine em 1º de setembro, Dia do Profissional de Educação Física.":"Train on September 1, Physical Education Day.","Treine em 29 de setembro, Dia Mundial do Coração.":"Train on September 29, World Heart Day.","Treine em 7 de abril, Dia Mundial da Saúde.":"Train on April 7, World Health Day.","Treine no dia de Natal.":"Train on Christmas Day.","Treine no dia do seu aniversário.":"Train on your birthday.","Treine no primeiro dia do ano.":"Train on the first day of the year.","Treine todos os dias de segunda a sábado de {m}.":"Train every Monday to Saturday of {m}.","Treinou em {d}":"Trained on {d}","{e}: {n} recordes batidos":"{e}: {n} records beaten","{n} lb levantadas em {m}":"{n} lb lifted in {m}","{n} recordes de volume em um dia":"{n} single-day volume records","{n}× a média diária em um só dia":"{n}× the daily average in one day","{x} milhões de":"{x} million","ANIVERSÁRIO":"BIRTHDAY","DATA DE NASCIMENTO":"DATE OF BIRTH","Salvar aniversário":"Save birthday","Aniversário salvo":"Birthday saved","Para a medalha do seu aniversário.":"For your birthday award.",'QUADRO DE MEDALHAS':'AWARDS','Última conquista':'Latest award','Próxima medalha':'Next award','{a} de {b} medalhas':'{a} of {b} awards',"ARRASTE PARA GIRAR · TOQUE PARA VIRAR":"DRAG TO SPIN · TAP TO FLIP","{n} dias seguidos de treino":"{n} days of training in a row","Primeiro treino concluído":"First workout completed","{n} treinos concluídos":"{n} workouts completed","Primeiro recorde pessoal":"First personal record","{n} recordes pessoais batidos":"{n} personal records beaten","16 dias de treino em {m}":"16 training days in {m}","{n} treinos de {m}":"{n} {m} workouts","Todos os meses de {y} treinados":"Trained every month of {y}","{n} semanas de treino completas":"{n} full training weeks","1 semana de treino completa":"1 full week of training","Treinou antes das 7h da manhã":"Trained before 7 a.m.","Treinou depois das 21h":"Trained after 9 p.m.","Voltou a treinar depois de 2 semanas":"Back to training after 2 weeks","Primeira foto de evolução":"First progress photo","Pernas":"Legs","Costas":"Back","Peito":"Chest","Sequência de dias":"Streaks","{n} dias seguidos":"{n}-day streak","Treine {n} dias seguidos. O domingo é descanso e não quebra a sequência.":"Train {n} days in a row. Sunday is a rest day and doesn’t break the streak.","Total de treinos":"Total workouts","Primeiro treino":"First workout","{n} treinos":"{n} workouts","Registre o seu primeiro treino.":"Log your first workout.","Complete {n} treinos.":"Complete {n} workouts.","Peso levantado":"Weight lifted","{n} lb levantadas":"{n} lb lifted","1 milhão de":"1 million","Some {n} lb levantadas (peso × repetições).":"Lift a total of {n} lb (weight × reps).","Recordes pessoais":"Personal records","Primeiro recorde":"First record","{n} recordes":"{n} records","Supere a sua melhor carga em um exercício.":"Beat your best weight on an exercise.","Faça isso {n} vezes.":"Do it {n} times.","Treine 16 dias em {m}.":"Train 16 days in {m}.","Desafio do mês":"Monthly challenge","Dias de treino":"Training days","Faça {n} treinos de {m}.":"Do {n} {m} workouts.","Especiais":"Specials","Semana perfeita":"Perfect week","Treine os 6 dias de uma semana, de segunda a sábado.":"Train all 6 days of a week, Monday to Saturday.","Ano completo":"Full year","Treine pelo menos 8 dias em todos os meses de {y}.":"Train at least 8 days in every month of {y}.","Treino cedo":"Early bird","Registre uma série antes das 7h da manhã.":"Log a set before 7 a.m.","Coruja":"Night owl","Registre uma série depois das 21h.":"Log a set after 9 p.m.","De volta!":"Welcome back!","Volte a treinar depois de 2 semanas parado.":"Get back to training after 2 weeks off.","Primeira foto":"First photo","Salve a sua primeira foto de evolução.":"Save your first progress photo.","Fechar":"Close","NOVA CONQUISTA":"NEW AWARD","CONQUISTADA":"EARNED","AINDA NÃO CONQUISTADA":"NOT EARNED YET","Conquistada em {d}":"Earned on {d}","Progresso: {a} de {b}":"Progress: {a} of {b}","INCRÍVEL!":"AWESOME!","ARRASTE PARA GIRAR":"DRAG TO SPIN","de":"of","Treinando desde {d}":"Training since {d}","SOBRE MIM":"ABOUT ME","TREINOS":"WORKOUTS","DIAS SEGUIDOS":"DAY STREAK","MEDALHAS":"AWARDS","encerrado":"ended",'Deltoide posterior':'Rear delts','TREINO DE HOJE':'TODAY’S WORKOUT','Hoje é dia de':'Today is','COMEÇAR TREINO':'START WORKOUT','Descanso':'Rest','Minimizar':'Minimize','Menos 15 segundos':'15 seconds less','Mais 15 segundos':'15 seconds more','Pular descanso':'Skip rest','Série {a} de {b} concluída':'Set {a} of {b} done','PRÓXIMA SÉRIE!':'NEXT SET!','DESCANSANDO':'RESTING','PAUSADO':'PAUSED','Continuar':'Resume','Registrar e iniciar descanso':'Log and start rest','Descansar sem registrar':'Rest without logging',
+ 'Nenhum peso registrado ainda':'No weight logged yet','Qual peso você usou?':'What weight did you use?','última vez':'last time','Na última vez você fez {w} lb nesta série':'Last time you did {w} lb on this set',"ÚLTIMO EXERCÍCIO CONCLUÍDO":"LAST EXERCISE DONE","Você finalizou o seu treino?":"Did you finish your workout?","Vamos marcar {d} como concluído.":"We’ll mark {d} as done.","Sim, finalizar treino":"Yes, finish workout","Ainda não":"Not yet","CONSTÂNCIA":"CONSISTENCY","1 dia":"1 day","{n} dias":"{n} days","Mês anterior":"Previous month","Próximo mês":"Next month","Esqueceu de marcar um treino? Toque no dia.":"Forgot to log a workout? Tap the day.","DIA TREINADO":"TRAINED","Séries registradas neste dia.":"Sets logged on this day.","Desmarcar este dia":"Unmark this day","MARCAR TREINO":"LOG WORKOUT","Qual treino você fez neste dia?":"Which workout did you do that day?","Cancelar":"Cancel","Dia desmarcado":"Day unmarked","Treino marcado":"Workout logged",'chegando em breve':'coming soon',"1 ano":"1 year","1 ano de treino":"1 year of training","1 ano de treino completo":"1 full year of training","{n} anos":"{n} years","{n} anos de treino":"{n} years of training","{n} anos de treino completos":"{n} full years of training","30 dias de treino · {s}":"30 training days · {s}","5 recordes em {m}":"5 records in {m}","Aniversário":"Birthday","Aniversário de treino":"Training anniversary","Ano Novo":"New Year","Bata 5 recordes pessoais em {m}.":"Beat 5 personal records in {m}.","Cada novo recorde neste exercício sobe um nível.":"Every new record on this exercise moves you up a level.","Complete {n} de treino desde o seu primeiro registro.":"Complete {n} of training since your first log.","Datas especiais":"Special dates","Dia Mundial da Saúde":"World Health Day","Dia da Educação Física":"Physical Education Day","Dia do Coração":"World Heart Day","Dia monstro 2×":"Monster day 2×","Dia monstro 3×":"Monster day 3×","Dia monstro 4×":"Monster day 4×","Estações":"Seasons","Faça o seu primeiro treino de {m}.":"Do your first {m} workout.","Inverno":"Winter","Primavera":"Spring","Verão":"Summer","Outono":"Fall","Levante mais peso em um dia do que em qualquer dia anterior.":"Lift more in one day than on any day before.","Levante no mesmo dia {n}× o peso da sua média diária.":"Lift {n}× your daily average in a single day.","Levante {n} lb em {m} (peso × repetições).":"Lift {n} lb in {m} (weight × reps).","Maior volume em um dia":"Biggest day ever","Mês perfeito":"Perfect month","Natal":"Christmas","Nova melhor sequência":"New best streak","Nível {n}":"Level {n}","Passe a sua maior sequência de dias (a partir de 7 dias).":"Beat your longest streak (from 7 days up).","Primeira vez":"First time","Primeiro treino de {m}":"First {m} workout","Recorde de volume":"Volume record","Recordes por exercício":"Records by exercise","Superou a melhor sequência":"Beat the best streak","Superou a melhor sequência {n} vezes":"Beat the best streak {n} times","Todos os dias de {m} treinados":"Trained every day of {m}","Treine 30 dias nesta estação ({s} {y}).":"Train 30 days this season ({s} {y}).","Treine em 1º de setembro, Dia do Profissional de Educação Física.":"Train on September 1, Physical Education Day.","Treine em 29 de setembro, Dia Mundial do Coração.":"Train on September 29, World Heart Day.","Treine em 7 de abril, Dia Mundial da Saúde.":"Train on April 7, World Health Day.","Treine no dia de Natal.":"Train on Christmas Day.","Treine no dia do seu aniversário.":"Train on your birthday.","Treine no primeiro dia do ano.":"Train on the first day of the year.","Treine todos os dias de segunda a sábado de {m}.":"Train every Monday to Saturday of {m}.","Treinou em {d}":"Trained on {d}","{e}: {n} recordes batidos":"{e}: {n} records beaten","{n} lb levantadas em {m}":"{n} lb lifted in {m}","{n} recordes de volume em um dia":"{n} single-day volume records","{n}× a média diária em um só dia":"{n}× the daily average in one day","{x} milhões de":"{x} million","ANIVERSÁRIO":"BIRTHDAY","DATA DE NASCIMENTO":"DATE OF BIRTH","Salvar aniversário":"Save birthday","Aniversário salvo":"Birthday saved","Para a medalha do seu aniversário.":"For your birthday award.",'QUADRO DE MEDALHAS':'AWARDS','Última conquista':'Latest award','Próxima medalha':'Next award','{a} de {b} medalhas':'{a} of {b} awards',"ARRASTE PARA GIRAR · TOQUE PARA VIRAR":"DRAG TO SPIN · TAP TO FLIP","{n} dias seguidos de treino":"{n} days of training in a row","Primeiro treino concluído":"First workout completed","{n} treinos concluídos":"{n} workouts completed","Primeiro recorde pessoal":"First personal record","{n} recordes pessoais batidos":"{n} personal records beaten","16 dias de treino em {m}":"16 training days in {m}","{n} treinos de {m}":"{n} {m} workouts","Todos os meses de {y} treinados":"Trained every month of {y}","{n} semanas de treino completas":"{n} full training weeks","1 semana de treino completa":"1 full week of training","Treinou antes das 7h da manhã":"Trained before 7 a.m.","Treinou depois das 21h":"Trained after 9 p.m.","Voltou a treinar depois de 2 semanas":"Back to training after 2 weeks","Primeira foto de evolução":"First progress photo","Pernas":"Legs","Costas":"Back","Peito":"Chest","Sequência de dias":"Streaks","{n} dias seguidos":"{n}-day streak","Treine {n} dias seguidos. O domingo é descanso e não quebra a sequência.":"Train {n} days in a row. Sunday is a rest day and doesn’t break the streak.","Total de treinos":"Total workouts","Primeiro treino":"First workout","{n} treinos":"{n} workouts","Registre o seu primeiro treino.":"Log your first workout.","Complete {n} treinos.":"Complete {n} workouts.","Peso levantado":"Weight lifted","{n} lb levantadas":"{n} lb lifted","1 milhão de":"1 million","Some {n} lb levantadas (peso × repetições).":"Lift a total of {n} lb (weight × reps).","Recordes pessoais":"Personal records","Primeiro recorde":"First record","{n} recordes":"{n} records","Supere a sua melhor carga em um exercício.":"Beat your best weight on an exercise.","Faça isso {n} vezes.":"Do it {n} times.","Treine 16 dias em {m}.":"Train 16 days in {m}.","Desafio do mês":"Monthly challenge","Dias de treino":"Training days","Faça {n} treinos de {m}.":"Do {n} {m} workouts.","Especiais":"Specials","Semana perfeita":"Perfect week","Treine os 6 dias de uma semana, de segunda a sábado.":"Train all 6 days of a week, Monday to Saturday.","Ano completo":"Full year","Treine pelo menos 8 dias em todos os meses de {y}.":"Train at least 8 days in every month of {y}.","Treino cedo":"Early bird","Registre uma série antes das 7h da manhã.":"Log a set before 7 a.m.","Coruja":"Night owl","Registre uma série depois das 21h.":"Log a set after 9 p.m.","De volta!":"Welcome back!","Volte a treinar depois de 2 semanas parado.":"Get back to training after 2 weeks off.","Primeira foto":"First photo","Salve a sua primeira foto de evolução.":"Save your first progress photo.","Fechar":"Close","NOVA CONQUISTA":"NEW AWARD","CONQUISTADA":"EARNED","AINDA NÃO CONQUISTADA":"NOT EARNED YET","Conquistada em {d}":"Earned on {d}","Progresso: {a} de {b}":"Progress: {a} of {b}","INCRÍVEL!":"AWESOME!","ARRASTE PARA GIRAR":"DRAG TO SPIN","de":"of","Treinando desde {d}":"Training since {d}","SOBRE MIM":"ABOUT ME","TREINOS":"WORKOUTS","DIAS SEGUIDOS":"DAY STREAK","MEDALHAS":"AWARDS","encerrado":"ended",'Deltoide posterior':'Rear delts','TREINO DE HOJE':'TODAY’S WORKOUT','Hoje é dia de':'Today is','COMEÇAR TREINO':'START WORKOUT','Descanso':'Rest','Minimizar':'Minimize','Menos 15 segundos':'15 seconds less','Mais 15 segundos':'15 seconds more','Pular descanso':'Skip rest','Série {a} de {b} concluída':'Set {a} of {b} done','PRÓXIMA SÉRIE!':'NEXT SET!','DESCANSANDO':'RESTING','PAUSADO':'PAUSED','Continuar':'Resume','Registrar e iniciar descanso':'Log and start rest','Descansar sem registrar':'Rest without logging',
  'BACKUP NA NUVEM':'CLOUD BACKUP','Seus treinos são salvos automaticamente. Guarde este código: ele traz tudo de volta se você trocar de celular.':'Your workouts are saved automatically. Keep this code: it brings everything back if you switch phones.',
  'Trocou de celular? Restaurar com um código':'New phone? Restore with a code','CÓDIGO DE RECUPERAÇÃO':'RECOVERY CODE','Restaurar':'Restore',
  'Digite o código de recuperação completo.':'Enter the full recovery code.','Código não encontrado. Confira e tente de novo.':'Code not found. Check it and try again.',
@@ -247,21 +247,44 @@ $('exerciseList').addEventListener('click', e => {
     e.stopPropagation();
     const k = WORKOUTS[selected].id + '_' + i;
     const l = state.logs[k] || {}; l.done = !l.done; state.logs[k] = l;
-    persist(); renderHome(); return;
+    persist(); renderHome(); if (l.done) setTimeout(maybeAskFinish, 300); return;
   }
   openSheet(i);
 });
 
 $('notes').addEventListener('change', e => { state.notes[WORKOUTS[selected].id] = e.target.value; persist(); });
 
-$('completeDay').addEventListener('click', () => {
+$('completeDay').addEventListener('click', () => completeDay());
+function completeDay(){
   const day = WORKOUTS[selected], date = todayKey();
   if (!state.completedDays.includes(day.id)) state.completedDays.push(day.id);
   if (!state.completedDayDates.some(x => x.date === date && x.dayId === day.id)) state.completedDayDates.push({date, dayId:day.id, day:day.name});
   day.exercises.forEach((ex,i) => { const k = day.id+'_'+i; state.logs[k] = state.logs[k] || {}; state.logs[k].done = true; });
   persist(); renderHome(); toast(tr('Dia concluído. Bom trabalho!'));
   medals.check();
-});
+}
+
+/* Terminou o último exercício: pergunta se o treino acabou, para marcar o dia como concluído */
+function maybeAskFinish(){
+  const day = WORKOUTS[selected], date = todayKey();
+  if (state.completedDayDates.some(x => x.date === date && x.dayId === day.id)) return;
+  if (!day.exercises.every((ex, i) => (state.logs[day.id + '_' + i] || {}).done)) return;
+  if ($('finishAsk')) return;
+  const box = document.createElement('div'); box.id = 'finishAsk'; box.className = 'ask-overlay';
+  box.innerHTML = `<div class="ask-card finish-card" role="dialog" aria-modal="true" aria-labelledby="finTitle">
+    <div class="finish-check" aria-hidden="true">✓</div>
+    <span class="label gold">${tr('ÚLTIMO EXERCÍCIO CONCLUÍDO')}</span>
+    <h3 id="finTitle">${tr('Você finalizou o seu treino?')}</h3>
+    <p class="muted">${tr('Vamos marcar {d} como concluído.', {d: esc(day.name)})}</p>
+    <button type="button" class="btn primary full" id="finYes">${tr('Sim, finalizar treino')}</button>
+    <button type="button" class="link-btn" id="finNo">${tr('Ainda não')}</button>
+  </div>`;
+  document.body.appendChild(box);
+  const close = () => { box.remove(); medals.check(); };
+  $('finYes').onclick = () => { box.remove(); if (sheetIndex !== null) closeSheet(); completeDay(); };
+  $('finNo').onclick = close;
+  box.addEventListener('click', e => { if (e.target === box) close(); });
+}
 
 $('resetDay').addEventListener('click', () => {
   if (!confirm(tr('Limpar as marcações e cargas deste dia?'))) return;
@@ -305,6 +328,12 @@ function renderSheet(){
   const current = Math.min(total, Math.max(0, Number(l.activeSetIndex) || 0));
   const finished = current >= total;
   const prev = previousSets(k);
+  // peso usado na mesma série no treino anterior (aparece apagado dentro do campo)
+  const lastW = (() => {
+    if (!prev) return '';
+    const v = x => x && x.weight && x.weight !== 'PC' ? String(x.weight).replace(/\s*lb$/i, '') : '';
+    return v(prev.sets[current]) || [...prev.sets].reverse().map(v).find(Boolean) || '';
+  })();
 
   $('sheetCount').textContent = 'EXERCISE ' + pad(sheetIndex+1) + ' / ' + pad(day.exercises.length);
   $('sheetPrev').disabled = sheetIndex === 0;
@@ -323,7 +352,8 @@ function renderSheet(){
   } else {
     const input = ex.type === 'bodyweight'
       ? `<p class="muted">${tr('Peso corporal · sem carga externa')}</p>`
-      : `<label class="weight-input">${tr('CARGA (LB)')}<input id="setWeight" inputmode="decimal" placeholder="${tr('Digite o peso')}" value="${esc(l.sets[current]?.weight || '')}"></label>`;
+      : `<label class="weight-input">${tr('CARGA (LB)')}<span class="wi-box"><input id="setWeight" inputmode="decimal" placeholder="${esc(lastW || tr('Digite o peso'))}" value="${esc(l.sets[current]?.weight || '')}">${lastW ? `<em class="wi-last">${tr('última vez')}</em>` : ''}</span></label>
+        ${lastW ? `<p class="last-week">${tr('Na última vez você fez {w} lb nesta série', {w: esc(lastW)})}${prev.date ? ' · ' + new Date(prev.date + 'T12:00:00').toLocaleDateString(LOCALE, {day: '2-digit', month: '2-digit'}) : ''}</p>` : ''}`;
     entry = `<div class="set-title">${tr('SÉRIE {a} DE {b}',{a:current+1,b:total})}</div>${input}
       <button type="button" class="btn primary full" id="registerSet">${current+1 < total ? tr('Registrar série e iniciar descanso') : tr('Registrar e finalizar exercício')}</button>`;
   }
@@ -395,6 +425,7 @@ function advanceSet(k, ex, l, current, total){
   if (sheetIndex !== null) renderSheet();
   timer.syncIdle();
   if (l.done) toast(tr('Exercício concluído!'));
+  if (l.done) setTimeout(maybeAskFinish, 500);
   medals.check();
 }
 
@@ -717,6 +748,77 @@ function shrinkImage(file){
 /* ================================================================
    HISTORY
    ================================================================ */
+/* Calendário de constância: dias treinados em dourado; toque num dia para marcar um treino esquecido */
+let calOffset = 0;
+function trainedDates(){
+  const set = new Set(), logged = new Set();
+  state.completedDayDates.forEach(x => x && x.date && set.add(x.date));
+  state.exerciseHistory.forEach(x => { if (x && x.date && (x.sets || []).some(s => s && (s.weight || s.reps))){ set.add(x.date); logged.add(x.date); } });
+  return {set, logged};
+}
+function calendarHTML(){
+  const now = new Date(), base = new Date(now.getFullYear(), now.getMonth() + calOffset, 1);
+  const y = base.getFullYear(), m = base.getMonth(), {set} = trainedDates(), today = todayKey();
+  const heads = LANG === 'en' ? ['S','M','T','W','T','F','S'] : ['D','S','T','Q','Q','S','S'];
+  const cells = [];
+  for (let i = 0; i < base.getDay(); i++) cells.push('<span></span>');
+  let count = 0;
+  for (let d = 1; d <= new Date(y, m + 1, 0).getDate(); d++){
+    const k = y + '-' + pad(m + 1) + '-' + pad(d), on = set.has(k), fut = k > today;
+    if (on) count++;
+    cells.push(`<button type="button" data-cal="${k}" class="${on ? 'on' : ''} ${k === today ? 'today' : ''} ${new Date(y, m, d).getDay() === 0 ? 'sun' : ''}" ${fut ? 'disabled' : ''}>${d}</button>`);
+  }
+  const title = base.toLocaleDateString(LOCALE, {month: 'long', year: 'numeric'});
+  return `<section class="card cal-card">
+    <div class="row-between"><span class="label">${tr('CONSTÂNCIA')}</span><strong class="gold">${count === 1 ? tr('1 dia') : tr('{n} dias', {n: count})}</strong></div>
+    <div class="cal-nav"><button type="button" data-calnav="-1" aria-label="${tr('Mês anterior')}">‹</button><b>${esc(title.charAt(0).toUpperCase() + title.slice(1))}</b><button type="button" data-calnav="1" aria-label="${tr('Próximo mês')}" ${calOffset >= 0 ? 'disabled' : ''}>›</button></div>
+    <div class="cal-grid">${heads.map(h => `<i>${h}</i>`).join('')}${cells.join('')}</div>
+    <p class="muted cal-tip">${tr('Esqueceu de marcar um treino? Toque no dia.')}</p>
+  </section>`;
+}
+$('historyDashboard').addEventListener('click', e => {
+  const nav = e.target.closest('[data-calnav]');
+  if (nav){ calOffset = Math.min(0, calOffset + Number(nav.dataset.calnav)); renderHistory(); return; }
+  const b = e.target.closest('[data-cal]'); if (b) calendarDay(b.dataset.cal);
+});
+function calendarDay(k){
+  const {logged} = trainedDates(), marks = state.completedDayDates.filter(x => x && x.date === k);
+  const when = new Date(k + 'T12:00:00').toLocaleDateString(LOCALE, {weekday: 'long', day: 'numeric', month: 'long'});
+  const box = document.createElement('div'); box.className = 'ask-overlay'; box.id = 'calAsk';
+  const close = () => box.remove();
+  let body;
+  if (marks.length || logged.has(k)){
+    const names = [...new Set(marks.map(x => x.day || (WORKOUTS.find(w => w.id === x.dayId) || {}).name).filter(Boolean))];
+    body = `<span class="label gold">${tr('DIA TREINADO')}</span><h3>${esc(when)}</h3>
+      <p class="muted">${names.length ? esc(names.join(' · ')) : ''}${logged.has(k) ? (names.length ? ' · ' : '') + tr('Séries registradas neste dia.') : ''}</p>
+      ${marks.length && !logged.has(k) ? `<button type="button" class="btn full" id="calUnmark">${tr('Desmarcar este dia')}</button>` : ''}
+      <button type="button" class="link-btn" id="calClose">${tr('Fechar')}</button>`;
+  } else {
+    const wd = new Date(k + 'T12:00:00').getDay(), guess = WORKOUTS[(wd + 6) % 7] ? (wd + 6) % 7 : 0;
+    body = `<span class="label gold">${tr('MARCAR TREINO')}</span><h3>${esc(when)}</h3>
+      <p class="muted">${tr('Qual treino você fez neste dia?')}</p>
+      <div class="cal-pick">${WORKOUTS.map((w, i) => `<button type="button" data-pick="${i}" class="${i === guess && wd !== 0 ? 'sel' : ''}">${esc(w.name)}</button>`).join('')}</div>
+      <button type="button" class="link-btn" id="calClose">${tr('Cancelar')}</button>`;
+  }
+  box.innerHTML = `<div class="ask-card" role="dialog" aria-modal="true">${body}</div>`;
+  document.body.appendChild(box);
+  box.addEventListener('click', e => {
+    if (e.target === box || e.target.id === 'calClose') return close();
+    if (e.target.id === 'calUnmark'){
+      state.completedDayDates = state.completedDayDates.filter(x => !(x && x.date === k));
+      persist(); close(); renderHistory(); renderHome(); toast(tr('Dia desmarcado'));
+      return;
+    }
+    const p = e.target.closest('[data-pick]');
+    if (p){
+      const w = WORKOUTS[+p.dataset.pick];
+      state.completedDayDates.push({date: k, dayId: w.id, day: w.name, manual: true});
+      persist(); close(); renderHistory(); renderHome(); toast(tr('Treino marcado'));
+      medals.check();
+    }
+  });
+}
+
 function renderHistory(){
   const host = $('historyDashboard');
   const sessions = state.exerciseHistory.filter(x => x && x.date);
@@ -747,6 +849,7 @@ function renderHistory(){
       <div class="row-between"><span class="label">${tr('ESTA SEMANA')}</span><strong class="gold">${week.filter(x=>x.done).length}/6</strong></div>
       <div class="week">${week.map(x => `<div class="${x.done?'done':''} ${x.today?'today':''}"><i>${x.done?'✓':''}</i><span>${x.label}</span></div>`).join('')}</div>
     </section>
+    ${calendarHTML()}
     <section class="card">
       <span class="label">${tr('ÚLTIMOS TREINOS')}</span>
       ${dates.length ? dates.slice(0,10).map(date => `<div class="session"><div class="session-date"><b>${fmt(date)}</b><small>${grouped[date].length} ${grouped[date].length===1?tr('exercício'):tr('exercícios')}</small></div>${grouped[date].map(x => `<details><summary><span>${esc(x.exercise)}</span><small>${(()=>{const n=(x.sets||[]).filter(s=>s&&(s.weight||s.reps)).length;return n+' '+(n===1?tr('série'):tr('séries'))})()}</small></summary><div class="set-lines">${(x.sets||[]).map((s,i) => (s && (s.weight||s.reps)) ? `<div><span>${tr('Série {n}',{n:i+1})}</span><strong>${esc(s.weight||'—')}${s.weight && s.weight!=='PC' && !String(s.weight).includes('lb') ? ' lb' : ''}</strong>${s.reps?`<strong>${esc(s.reps)}</strong>`:''}</div>` : '').join('') || '<p class="muted">'+tr('Sem cargas salvas.')+'</p>'}</div></details>`).join('')}</div>`).join('') : '<p class="muted empty">'+tr('Quando você registrar as séries durante o treino, cada sessão aparece aqui.')+'</p>'}
@@ -1492,7 +1595,7 @@ const medals = (() => {
   function check(){
     evaluate();
     if (showing || !state.medalQueue.length) return;
-    if ($('splash') || $('todayIntro')) return;
+    if ($('splash') || $('todayIntro') || $('finishAsk') || $('calAsk')) return;
     if (daysSince(state.lastCelebration) < GAP_DAYS) return;
     showing = true; // evita abrir duas comemorações ao mesmo tempo
     setTimeout(() => celebrateNext(), 450);
