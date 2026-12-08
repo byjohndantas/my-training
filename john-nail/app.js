@@ -1715,7 +1715,12 @@ function toast(msg){
    MY RADIO
    ================================================================ */
 (() => {
-  const stations = [
+  // Hunter.FM: rádios só de internet, música o tempo todo e sem locutor (no app em português vêm primeiro)
+  const BR_STATIONS = [
+    {name:'Hunter.FM Hits Brasil', url:'https://live.hunter.fm/hitsbrasil_normal'},
+    {name:'Hunter.FM Pop', url:'https://live.hunter.fm/pop_normal'},
+  ];
+  const WORLD_STATIONS = [
     {name:'K-POP Workout', url:'https://stream.revma.ihrhls.com/zc9003/hls.m3u8'},
     {name:'Cardio Mix', url:'https://stream.revma.ihrhls.com/zc7250/hls.m3u8'},
     {name:'Lost 80s', url:'https://stream.revma.ihrhls.com/zc7934/hls.m3u8'},
@@ -1723,6 +1728,7 @@ function toast(msg){
     {name:'Hip Hop Workout', url:'https://stream.revma.ihrhls.com/zc7785/hls.m3u8'},
     {name:'iHeart2000s', url:'https://stream.revma.ihrhls.com/zc6850/hls.m3u8'}
   ];
+  const stations = LANG === 'en' ? [...WORLD_STATIONS, ...BR_STATIONS] : [...BR_STATIONS, ...WORLD_STATIONS];
   const audioEl = $('radioAudio'), menu = $('radioMenu'), card = $('radioCard');
   let current = 0, hls = null, loaded = false;
   const draw = () => {
@@ -1740,7 +1746,8 @@ function toast(msg){
     if (hls){ hls.destroy(); hls = null; }
     audioEl.pause();
     const url = stations[current].url;
-    if (audioEl.canPlayType('application/vnd.apple.mpegurl')) audioEl.src = url;
+    // só as estações .m3u8 precisam do hls.js; as outras tocam direto
+    if (!/\.m3u8(\?|$)/.test(url) || audioEl.canPlayType('application/vnd.apple.mpegurl')) audioEl.src = url;
     else {
       try { await loadHls(); if (window.Hls && window.Hls.isSupported()){ hls = new window.Hls(); hls.loadSource(url); hls.attachMedia(audioEl); } else audioEl.src = url; }
       catch(e){ audioEl.src = url; }
