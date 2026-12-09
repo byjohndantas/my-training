@@ -474,8 +474,9 @@ function weightWheel(l, current, lastW, done){
   let val = num(l.sets[current]?.weight) || (current > 0 ? num(l.sets[current-1]?.weight) : 0) || num(lastW) || 50;
   let list = [];
   const build = () => {
+    // passos de 2,5 lb (a menor anilha nas academias americanas); peso quebrado tipo 50,5 vai em "digitar peso"
     const top = Math.max(300, Math.ceil((val + 100) / 5) * 5);
-    list = []; for (let x = 0; x <= top; x += 5) list.push(x);
+    list = []; for (let x = 0; x <= top; x += 2.5) list.push(x);
     if (!list.includes(val)){ list.push(val); list.sort((a, b) => a - b); }
     wheel.innerHTML = `<div class="wheel-pad"></div>${list.map(x => `<div class="wheel-item" data-v="${x}">${x.toLocaleString(LOCALE)}</div>`).join('')}<div class="wheel-pad"></div>`;
     requestAnimationFrame(() => { wheel.scrollTop = list.indexOf(val) * H; paint(); });
