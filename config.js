@@ -1,6 +1,6 @@
 /* My Training — dados do John Dantas (nome, idioma, treinos e fotos dos exercícios) */
 window.APP_CONFIG = {
-  planReminder: true, // lembrete mensal de atualizar o treino com o Claude
+ "planReminder": true,
  "lang": "pt",
  "name": "John Dantas",
  "firstName": "John",
