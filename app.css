@@ -643,3 +643,9 @@ body.rest-open{overflow:hidden}
 .slide .knob{position:absolute;left:5px;top:5px;width:56px;height:56px;border-radius:50%;background:var(--gold-grad);display:grid;place-items:center;color:#25160a;font-size:24px;font-weight:800;box-shadow:0 0 20px rgba(232,173,99,.55)}
 .slide.ready .knob{content:'✓'}
 .slide.ready .slide-txt{color:var(--gold-hi)}
+/* botão "✓ OK" do peso, ao lado do campo (opção 2): fecha o teclado e evita o "Undo Typing" do iPhone */
+.wi-box.has-check{display:grid;grid-template-columns:1fr 92px;gap:10px;align-items:stretch}
+.wi-box.has-check .wi-last{right:116px}
+.wi-check{border-radius:16px;border:1px solid var(--line-strong);background:rgba(255,255,255,.04);color:var(--muted);font-size:16px;font-weight:800;transition:background .15s,color .15s,box-shadow .15s}
+.wi-check.ready{background:var(--gold-grad);color:#25160a;border-color:transparent;box-shadow:0 0 14px rgba(232,173,99,.45)}
+.wi-box.confirmed input{border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,173,99,.18)}
