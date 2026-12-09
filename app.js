@@ -422,9 +422,8 @@ function renderSheet(){
   } else {
     const input = ex.type === 'bodyweight'
       ? `<p class="muted">${tr('Peso corporal · sem carga externa')}</p>`
-      : `<div class="wheel" id="wWheel" role="listbox" aria-label="${tr('CARGA (LB)')}"></div><span class="wheel-unit">lb</span>
-        <p class="wheel-tip">${lastW ? tr('Última vez {w} lb', {w: esc(lastW)}) + ' · ' : ''}<button type="button" class="link-btn" id="wType">✎ ${tr('digitar peso')}</button></p>
-        <input id="setWeight" class="wheel-type" inputmode="decimal" hidden placeholder="${tr('Digite o peso')}">`;
+      : `<label class="weight-input">${tr('CARGA (LB)')}<span class="wi-box"><input id="setWeight" inputmode="decimal" placeholder="${esc(lastW || tr('Digite o peso'))}" value="${esc(l.sets[current]?.weight || '')}">${lastW ? `<em class="wi-last">${tr('última vez')}</em>` : ''}</span></label>
+        ${lastW ? `<p class="last-week">${tr('Na última vez você fez {w} lb nesta série', {w: esc(lastW)})}${prev.date ? ' · ' + new Date(prev.date + 'T12:00:00').toLocaleDateString(LOCALE, {day: '2-digit', month: '2-digit'}) : ''}</p>` : ''}`;
     const last = current + 1 >= total;
     entry = `<div class="set-title">${tr('SÉRIE {a} DE {b}',{a:current+1,b:total})}</div>${input}
       ${ex.type === 'bodyweight'
@@ -459,53 +458,29 @@ function renderSheet(){
     <button type="button" class="btn full" id="toggleDone">${l.done ? tr('Desmarcar exercício') : tr('Marcar exercício como feito')}</button>`;
 
   const w = $('setWeight');
-  if (w) w.addEventListener('input', () => { l.sets[current].weight = w.value.trim(); persist(); });
-  if ($('wWheel')) weightWheel(l, current, lastW, () => registerSet(k, ex, l, current, total));
+  if (w) w.addEventListener('input', () => { l.sets[current].weight = w.value.trim(); persist(); $('setHint').textContent = ''; });
+  if ($('wSlide')) slideToFinish($('wSlide'), () => registerSet(k, ex, l, current, total));
   const reg = $('registerSet');
   if (reg) reg.addEventListener('click', () => registerSet(k, ex, l, current, total));
   $('toggleDone').addEventListener('click', () => { l.done = !l.done; persist(); renderSheet(); });
 }
 
-/* Roleta de peso + deslizar para concluir (aprovado para teste em 08/12).
-   A roleta abre no peso desta série, ou no da série anterior de hoje, ou no da última vez. */
-function weightWheel(l, current, lastW, done){
-  const wheel = $('wWheel'), input = $('setWeight'), H = 38;
-  const num = v => { const n = parseFloat(String(v || '').replace(',', '.')); return n > 0 ? n : 0; };
-  let val = num(l.sets[current]?.weight) || (current > 0 ? num(l.sets[current-1]?.weight) : 0) || num(lastW) || 50;
-  let list = [];
-  const build = () => {
-    // passos de 2,5 lb (a menor anilha nas academias americanas); peso quebrado tipo 50,5 vai em "digitar peso"
-    const top = Math.max(300, Math.ceil((val + 100) / 5) * 5);
-    list = []; for (let x = 0; x <= top; x += 2.5) list.push(x);
-    if (!list.includes(val)){ list.push(val); list.sort((a, b) => a - b); }
-    wheel.innerHTML = `<div class="wheel-pad"></div>${list.map(x => `<div class="wheel-item" data-v="${x}">${x.toLocaleString(LOCALE)}</div>`).join('')}<div class="wheel-pad"></div>`;
-    requestAnimationFrame(() => { wheel.scrollTop = list.indexOf(val) * H; paint(); });
-  };
-  const paint = () => {
-    const i = Math.max(0, Math.min(list.length - 1, Math.round(wheel.scrollTop / H)));
-    val = list[i]; input.value = String(val);
-    [...wheel.querySelectorAll('.wheel-item')].forEach((el, j) => { const d = Math.abs(j - i); el.className = 'wheel-item' + (d === 0 ? ' on' : d === 1 ? ' near' : ''); });
-  };
-  let t = null;
-  wheel.addEventListener('scroll', () => { paint(); clearTimeout(t); t = setTimeout(() => { l.sets[current].weight = String(val); persist(); }, 250); }, {passive: true});
-  wheel.addEventListener('click', e => { const it = e.target.closest('.wheel-item'); if (it) wheel.scrollTo({top: list.indexOf(Number(it.dataset.v)) * H, behavior: 'smooth'}); });
-  $('wType').addEventListener('click', () => { input.hidden = !input.hidden; if (!input.hidden){ input.value = ''; input.focus(); } });
-  input.addEventListener('change', () => { const n = num(input.value); if (n){ val = n; build(); } input.hidden = true; });
-  build();
-
-  // deslizar para concluir
-  const slide = $('wSlide'), knob = slide.querySelector('.knob'), fill = slide.querySelector('.slide-fill');
+/* Deslizar para concluir a série (08/12): arrastar a bolinha até o fim registra a série
+   e começa o descanso. Se o peso estiver vazio, aparece o aviso e a bolinha volta. */
+function slideToFinish(slide, done){
+  const knob = slide.querySelector('.knob'), fill = slide.querySelector('.slide-fill');
   let x0 = null, max = 0, pos = 0;
-  const set = p => { pos = Math.max(0, Math.min(max, p)); knob.style.transform = `translateX(${pos}px)`; fill.style.width = (pos + 56) + 'px'; slide.classList.toggle('ready', pos >= max * .85); };
+  const set = p => { pos = Math.max(0, Math.min(max, p)); knob.style.transform = `translateX(${pos}px)`; fill.style.width = (pos + 61) + 'px'; slide.classList.toggle('ready', pos >= max * .85); };
+  const back = () => { knob.style.transition = fill.style.transition = 'transform .25s, width .25s'; set(0); setTimeout(() => knob.style.transition = fill.style.transition = '', 260); };
   const end = () => {
     if (x0 === null) return; x0 = null; slide.classList.remove('drag');
-    if (pos >= max * .85){ set(max); input.value = String(val); setTimeout(done, 120); }
-    else { knob.style.transition = fill.style.transition = 'transform .25s, width .25s'; set(0); setTimeout(() => knob.style.transition = fill.style.transition = '', 260); }
+    if (pos >= max * .85){ set(max); setTimeout(() => { done(); if (slide.isConnected) back(); }, 120); }
+    else back();
   };
   slide.addEventListener('pointerdown', e => { max = slide.clientWidth - knob.offsetWidth - 10; x0 = e.clientX - pos; slide.classList.add('drag'); slide.setPointerCapture(e.pointerId); });
   slide.addEventListener('pointermove', e => { if (x0 !== null) set(e.clientX - x0); });
   slide.addEventListener('pointerup', end); slide.addEventListener('pointercancel', end);
-  slide.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); input.value = String(val); done(); } });
+  slide.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); done(); } });
 }
 
 function recordHistory(k, ex, l){
