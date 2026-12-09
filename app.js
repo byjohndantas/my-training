@@ -1773,7 +1773,19 @@ function toast(msg){
   const stations = LANG === 'en' ? [...WORLD_STATIONS, ...BR_STATIONS] : [...BR_STATIONS, ...WORLD_STATIONS];
   const audioEl = $('radioAudio'), menu = $('radioMenu'), card = $('radioCard');
   let current = 0, hls = null, loaded = false;
+  /* Controles do sistema (tela de bloqueio, Central de Controle e AirPods):
+     o toque duplo/triplo no AirPods e os botões ⏮ ⏭ trocam de estação. */
+  const ms = 'mediaSession' in navigator ? navigator.mediaSession : null;
+  const syncSession = () => {
+    if (!ms) return;
+    try {
+      ms.metadata = new MediaMetadata({title: stations[current].name, artist: 'My Training', album: 'My Radio',
+        artwork: [{src: new URL(ASSETS + 'radio-cover.png', location.href).href, sizes: '512x512', type: 'image/png'}]});
+      ms.playbackState = audioEl.paused ? 'paused' : 'playing';
+    } catch(e){}
+  };
   const draw = () => {
+    syncSession();
     $('radioName').textContent = stations[current].name;
     card.classList.toggle('playing', !audioEl.paused);
     $('radioPlay').setAttribute('aria-label', audioEl.paused ? tr('Tocar rádio') : tr('Pausar rádio'));
@@ -1803,6 +1815,18 @@ function toast(msg){
   }
   stations.forEach((s,i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = s.name; b.addEventListener('click', async () => { menu.hidden = true; const was = !audioEl.paused; await load(i); if (was) play(); }); $('radioStations').appendChild(b); });
   $('radioPlay').addEventListener('click', () => audioEl.paused ? play() : (audioEl.pause(), draw()));
+  if (ms){
+    const set = (action, fn) => { try { ms.setActionHandler(action, fn); } catch(e){} };
+    const step = n => async () => { await load(current + n); play(); };
+    set('play', () => play());
+    set('pause', () => { audioEl.pause(); draw(); });
+    set('stop', () => { audioEl.pause(); draw(); });
+    set('nexttrack', step(1));
+    set('previoustrack', step(-1));
+    // rádio ao vivo não tem como avançar/voltar segundos: sem isso o iPhone mostra ⏮ ⏭ no lugar de ±15 s
+    ['seekforward', 'seekbackward', 'seekto'].forEach(a => set(a, null));
+    audioEl.addEventListener('play', syncSession); audioEl.addEventListener('pause', syncSession);
+  }
   $('radioPrev').addEventListener('click', async () => { const was = !audioEl.paused; await load(current-1); if (was) play(); });
   $('radioNext').addEventListener('click', async () => { const was = !audioEl.paused; await load(current+1); if (was) play(); });
   const toggleMenu = e => { e.stopPropagation(); menu.hidden = !menu.hidden; };
