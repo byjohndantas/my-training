@@ -489,7 +489,7 @@ function slideToFinish(slide, done){
 function weightCheck(input){
   const box = input.closest('.wi-box'); if (!box) return;
   box.classList.add('has-check');
-  box.insertAdjacentHTML('beforeend', `<button type="button" class="wi-check" aria-label="${tr('Confirmar peso')}">✓ OK</button>`);
+  box.insertAdjacentHTML('beforeend', `<button type="button" class="wi-check" aria-label="${tr('Confirmar peso')}">✓</button>`);
   const btn = box.querySelector('.wi-check'), field = () => box.querySelector('input');
   const sync = () => btn.classList.toggle('ready', !!field().value.trim());
   box.addEventListener('input', sync); sync();
