@@ -658,3 +658,6 @@ body.rest-open{overflow:hidden}
 .wi-delta.up{color:#9bd88a;background:rgba(127,192,112,.14)}
 .wi-delta.down{color:#f0a37c;background:rgba(240,130,90,.13)}
 .wi-delta.same{color:var(--muted);background:rgba(255,255,255,.06)}
+/* verso das joias: texto um pouco mais para dentro nas lapidações de 5 e 6 lados */
+.coin-back.shape-g5 .coin-back-text{inset:24% 24% 22% 24%}
+.coin-back.shape-g6 .coin-back-text{inset:18% 20% 18% 20%}

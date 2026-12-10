@@ -1612,20 +1612,14 @@ const medals = (() => {
       photo: tr('Primeira foto de evolução')}[id] || m.title;
   }
   /* formato do verso de cada medalha (ouro liso, para a frase gravada) */
+  // verso: mesmo formato da joia da frente (número de lados da lapidação)
   function backShape(id){
-    if (id.startsWith('streak-') || id === 'beststreak') return 'shield';
-    if (id.startsWith('season-')) return 'diamond';
-    if (id.startsWith('special-') || id.startsWith('health-')) return 'star8';
-    if (id.startsWith('xpr-')) return 'pentagon';
-    if (id.startsWith('first-')) return 'hexflat';
-    if (id.startsWith('perfect-')) return 'hexpoint';
-    if (id.startsWith('monster-')) return 'star16';
-    if (id.startsWith('pr-')) return 'trophy';
-    if (id.startsWith('month-')) return 'hexpoint';
-    if (id.startsWith('year-')) return 'star16';
-    if (id === 'week' || id === 'photo') return 'hexflat';
-    if (/^(legs|back|chest)-/.test(id) || id === 'early' || id === 'night') return 'arch';
-    return 'circle';
+    if (id.startsWith('year-')) return 'g16';
+    if (/^(vol-|anniv-|monster-)/.test(id) || id === 'volrecord') return 'g12';
+    if (/^(total-|xpr-)/.test(id)) return 'g10';
+    if (/^(month-|perfect-|legs-|back-|chest-|first-)/.test(id)) return 'g6';
+    if (id.startsWith('pr-')) return 'g5';
+    return 'g8';
   }
   function coinHTML(src, m, has, when){
     const layers = Array.from({length: 10}, (_, i) => `<img class="coin-layer" src="${src}" alt="" style="transform:translateZ(${-(i+1) * 1.6}px);filter:brightness(${0.55 - i * 0.03}) saturate(.6)">`).join('');
