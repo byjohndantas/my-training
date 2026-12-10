@@ -94,7 +94,8 @@ const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = id => document.getElementById(id);
 
-function imageFor(ex){ return ASSETS + (EXERCISE_IMAGES[ex.name] || ('exercise-' + String(ex.photoIndex || 1).padStart(2,'0') + '.webp')); }
+/* foto presa ao código fixo do exercício (assets/exercicios/<id>.webp): nunca embaralha */
+function imageFor(ex){ if (ex.id) return ASSETS + 'exercicios/' + ex.id + '.webp'; return ASSETS + (EXERCISE_IMAGES[ex.name] || ('exercise-' + String(ex.photoIndex || 1).padStart(2,'0') + '.webp')); }
 function muscleFileFor(ex){
   const m = norm(ex.muscle);
   const g = MUSCLE_GROUPS.find(g => g.terms.some(t => m.includes(t)));

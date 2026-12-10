@@ -811,6 +811,265 @@
    "evite": "Não arredonde as costas.",
    "imagem": "exercicios/rowing-machine.webp",
    "comando_imagem": "Photorealistic premium fitness photo. Same athlete as the reference image: fit muscular man in his late 20s, short dark hair, full dark beard, black sleeveless tank top, black athletic shorts, black sneakers. He is on an indoor rowing machine at the finish of the stroke, handle pulled to the lower chest, performing the Rowing Machine with correct form, mid-rep, focused expression. Dark luxury gym, black matte equipment, warm amber and gold lighting, soft bokeh background. Horizontal 16:9, eye-level three-quarter side view showing the whole movement and the machine. No text, no logos, no watermark."
+  },
+  {
+   "id": "lat-pulldown",
+   "nome": "Puxada alta na polia",
+   "nome_en": "Lat Pulldown",
+   "origem": "já estava no app",
+   "imagem": "exercicios/lat-pulldown.webp"
+  },
+  {
+   "id": "bent-over-barbell-row",
+   "nome": "Remada curvada com barra",
+   "nome_en": "Bent-Over Barbell Row",
+   "origem": "já estava no app",
+   "imagem": "exercicios/bent-over-barbell-row.webp"
+  },
+  {
+   "id": "single-arm-dumbbell-row",
+   "nome": "Remada unilateral com halter",
+   "nome_en": "Single-Arm Dumbbell Row",
+   "origem": "já estava no app",
+   "imagem": "exercicios/single-arm-dumbbell-row.webp"
+  },
+  {
+   "id": "cable-pullover",
+   "nome": "Pullover na polia",
+   "nome_en": "Cable Pullover",
+   "origem": "já estava no app",
+   "imagem": "exercicios/cable-pullover.webp"
+  },
+  {
+   "id": "ez-bar-curl",
+   "nome": "Rosca direta barra EZ",
+   "nome_en": "EZ-Bar Curl",
+   "origem": "já estava no app",
+   "imagem": "exercicios/ez-bar-curl.webp"
+  },
+  {
+   "id": "incline-dumbbell-curl",
+   "nome": "Rosca inclinada com halteres",
+   "nome_en": "Incline Dumbbell Curl",
+   "origem": "já estava no app",
+   "imagem": "exercicios/incline-dumbbell-curl.webp"
+  },
+  {
+   "id": "hammer-curl",
+   "nome": "Rosca martelo",
+   "nome_en": "Hammer Curl",
+   "origem": "já estava no app",
+   "imagem": "exercicios/hammer-curl.webp"
+  },
+  {
+   "id": "smith-incline-bench-press",
+   "nome": "Supino inclinado no Smith",
+   "nome_en": "Smith Machine Incline Bench Press",
+   "origem": "já estava no app",
+   "imagem": "exercicios/smith-incline-bench-press.webp"
+  },
+  {
+   "id": "flat-dumbbell-bench-press",
+   "nome": "Supino reto com halteres",
+   "nome_en": "Flat Dumbbell Bench Press",
+   "origem": "já estava no app",
+   "imagem": "exercicios/flat-dumbbell-bench-press.webp"
+  },
+  {
+   "id": "cable-fly",
+   "nome": "Crucifixo na polia",
+   "nome_en": "Cable Fly",
+   "origem": "já estava no app",
+   "imagem": "exercicios/cable-fly.webp"
+  },
+  {
+   "id": "dumbbell-shoulder-press",
+   "nome": "Desenvolvimento com halteres",
+   "nome_en": "Dumbbell Shoulder Press",
+   "origem": "já estava no app",
+   "imagem": "exercicios/dumbbell-shoulder-press.webp"
+  },
+  {
+   "id": "lateral-raise",
+   "nome": "Elevação lateral",
+   "nome_en": "Lateral Raise",
+   "origem": "já estava no app",
+   "imagem": "exercicios/lateral-raise.webp"
+  },
+  {
+   "id": "reverse-pec-deck",
+   "nome": "Crucifixo inverso na máquina",
+   "nome_en": "Reverse Pec Deck",
+   "origem": "já estava no app",
+   "imagem": "exercicios/reverse-pec-deck.webp"
+  },
+  {
+   "id": "cable-crunch",
+   "nome": "Crunch na polia",
+   "nome_en": "Cable Crunch",
+   "origem": "já estava no app",
+   "imagem": "exercicios/cable-crunch.webp"
+  },
+  {
+   "id": "hanging-leg-raise",
+   "nome": "Elevação de pernas suspenso",
+   "nome_en": "Hanging Leg Raise",
+   "origem": "já estava no app",
+   "imagem": "exercicios/hanging-leg-raise.webp"
+  },
+  {
+   "id": "plank",
+   "nome": "Prancha",
+   "nome_en": "Plank",
+   "origem": "já estava no app",
+   "imagem": "exercicios/plank.webp"
+  },
+  {
+   "id": "leg-press",
+   "nome": "Leg press",
+   "nome_en": "Leg Press",
+   "origem": "já estava no app",
+   "imagem": "exercicios/leg-press.webp"
+  },
+  {
+   "id": "leg-extension",
+   "nome": "Cadeira extensora",
+   "nome_en": "Leg Extension",
+   "origem": "já estava no app",
+   "imagem": "exercicios/leg-extension.webp"
+  },
+  {
+   "id": "hack-squat",
+   "nome": "Hack squat",
+   "nome_en": "Hack Squat",
+   "origem": "já estava no app",
+   "imagem": "exercicios/hack-squat.webp"
+  },
+  {
+   "id": "lying-leg-curl",
+   "nome": "Mesa flexora",
+   "nome_en": "Lying Leg Curl",
+   "origem": "já estava no app",
+   "imagem": "exercicios/lying-leg-curl.webp"
+  },
+  {
+   "id": "romanian-deadlift",
+   "nome": "Stiff com barra ou halteres",
+   "nome_en": "Barbell or Dumbbell Romanian Deadlift",
+   "origem": "já estava no app",
+   "imagem": "exercicios/romanian-deadlift.webp"
+  },
+  {
+   "id": "hip-thrust",
+   "nome": "Hip thrust",
+   "nome_en": "Hip Thrust",
+   "origem": "já estava no app",
+   "imagem": "exercicios/hip-thrust.webp"
+  },
+  {
+   "id": "standing-calf-raise",
+   "nome": "Panturrilha em pé",
+   "nome_en": "Standing Calf Raise",
+   "origem": "já estava no app",
+   "imagem": "exercicios/standing-calf-raise.webp"
+  },
+  {
+   "id": "seated-calf-raise",
+   "nome": "Panturrilha sentado",
+   "nome_en": "Seated Calf Raise",
+   "origem": "já estava no app",
+   "imagem": "exercicios/seated-calf-raise.webp"
+  },
+  {
+   "id": "chest-supported-t-bar-row",
+   "nome": "Remada cavalinho com apoio",
+   "nome_en": "Chest-Supported T-Bar Row",
+   "origem": "já estava no app",
+   "imagem": "exercicios/chest-supported-t-bar-row.webp"
+  },
+  {
+   "id": "wide-grip-seated-cable-row",
+   "nome": "Remada baixa pegada aberta",
+   "nome_en": "Wide-Grip Seated Cable Row",
+   "origem": "já estava no app",
+   "imagem": "exercicios/wide-grip-seated-cable-row.webp"
+  },
+  {
+   "id": "plate-loaded-row",
+   "nome": "Remada articulada",
+   "nome_en": "Plate-Loaded Row",
+   "origem": "já estava no app",
+   "imagem": "exercicios/plate-loaded-row.webp"
+  },
+  {
+   "id": "reverse-fly",
+   "nome": "Crucifixo inverso",
+   "nome_en": "Reverse Fly",
+   "origem": "já estava no app",
+   "imagem": "exercicios/reverse-fly.webp"
+  },
+  {
+   "id": "face-pull",
+   "nome": "Face pull",
+   "nome_en": "Face Pull",
+   "origem": "já estava no app",
+   "imagem": "exercicios/face-pull.webp"
+  },
+  {
+   "id": "machine-incline-chest-press",
+   "nome": "Supino inclinado máquina",
+   "nome_en": "Machine Incline Chest Press",
+   "origem": "já estava no app",
+   "imagem": "exercicios/machine-incline-chest-press.webp"
+  },
+  {
+   "id": "machine-chest-fly",
+   "nome": "Crucifixo máquina",
+   "nome_en": "Machine Chest Fly",
+   "origem": "já estava no app",
+   "imagem": "exercicios/machine-chest-fly.webp"
+  },
+  {
+   "id": "seated-cable-row",
+   "nome": "Remada baixa",
+   "nome_en": "Seated Cable Row",
+   "origem": "já estava no app",
+   "imagem": "exercicios/seated-cable-row.webp"
+  },
+  {
+   "id": "alternating-dumbbell-curl",
+   "nome": "Rosca alternada",
+   "nome_en": "Alternating Dumbbell Curl",
+   "origem": "já estava no app",
+   "imagem": "exercicios/alternating-dumbbell-curl.webp"
+  },
+  {
+   "id": "rope-triceps-pushdown",
+   "nome": "Tríceps corda",
+   "nome_en": "Rope Triceps Pushdown",
+   "origem": "já estava no app",
+   "imagem": "exercicios/rope-triceps-pushdown.webp"
+  },
+  {
+   "id": "overhead-triceps-extension",
+   "nome": "Tríceps acima da cabeça",
+   "nome_en": "Overhead Triceps Extension",
+   "origem": "já estava no app",
+   "imagem": "exercicios/overhead-triceps-extension.webp"
+  },
+  {
+   "id": "side-plank",
+   "nome": "Prancha lateral",
+   "nome_en": "Side Plank",
+   "origem": "já estava no app",
+   "imagem": "exercicios/side-plank.webp"
+  },
+  {
+   "id": "easy-cardio",
+   "nome": "Bike ou caminhada leve",
+   "nome_en": "Easy Cycling or Walking",
+   "origem": "já estava no app",
+   "imagem": "exercicios/easy-cardio.webp"
   }
  ]
 }

@@ -75,7 +75,8 @@ window.APP_CONFIG = {
      "rest": "90 sec",
      "muscle": "Back",
      "how": "Pull the bar toward your upper chest, keeping your torso steady and your elbows pointing down.",
-     "avoid": "Do not swing your body or pull behind your neck."
+     "avoid": "Do not swing your body or pull behind your neck.",
+     "id": "lat-pulldown"
     },
     {
      "name": "Bent-Over Barbell Row",
@@ -84,7 +85,8 @@ window.APP_CONFIG = {
      "rest": "120 sec",
      "muscle": "Back",
      "how": "Hinge forward with a neutral spine and pull the bar toward your abdomen.",
-     "avoid": "Avoid rounding your lower back or using momentum."
+     "avoid": "Avoid rounding your lower back or using momentum.",
+     "id": "bent-over-barbell-row"
     },
     {
      "name": "Single-Arm Dumbbell Row",
@@ -93,7 +95,8 @@ window.APP_CONFIG = {
      "rest": "90 sec",
      "muscle": "Back",
      "how": "Support yourself with one hand, keep your torso steady and drive your elbow toward your hip.",
-     "avoid": "Do not rotate your torso to lift more weight."
+     "avoid": "Do not rotate your torso to lift more weight.",
+     "id": "single-arm-dumbbell-row"
     },
     {
      "name": "Cable Pullover",
@@ -102,7 +105,8 @@ window.APP_CONFIG = {
      "rest": "60 sec",
      "muscle": "Back",
      "how": "With your arms slightly bent, bring the bar down in a controlled arc.",
-     "avoid": "Do not turn the movement into a triceps extension."
+     "avoid": "Do not turn the movement into a triceps extension.",
+     "id": "cable-pullover"
     },
     {
      "name": "EZ-Bar Curl",
@@ -111,7 +115,8 @@ window.APP_CONFIG = {
      "rest": "90 sec",
      "muscle": "Biceps",
      "how": "Bend your elbows while keeping them close to your torso.",
-     "avoid": "Avoid swinging your hips."
+     "avoid": "Avoid swinging your hips.",
+     "id": "ez-bar-curl"
     },
     {
      "name": "Incline Dumbbell Curl",
@@ -120,7 +125,8 @@ window.APP_CONFIG = {
      "rest": "60 sec",
      "muscle": "Biceps",
      "how": "Keep your arms slightly behind your torso and curl without moving your shoulders.",
-     "avoid": "Use a comfortable range of motion; do not force the joint."
+     "avoid": "Use a comfortable range of motion; do not force the joint.",
+     "id": "incline-dumbbell-curl"
     },
     {
      "name": "Hammer Curl",
@@ -129,7 +135,8 @@ window.APP_CONFIG = {
      "rest": "60 sec",
      "muscle": "Biceps",
      "how": "Keep your palms facing each other and bend your elbows.",
-     "avoid": "Avoid swinging the dumbbells."
+     "avoid": "Avoid swinging the dumbbells.",
+     "id": "hammer-curl"
     }
    ]
   },
@@ -146,7 +153,8 @@ window.APP_CONFIG = {
      "rest": "120 sec",
      "muscle": "Chest",
      "how": "Set the bench to a moderate incline and lower the bar under control to your upper chest.",
-     "avoid": "Do not use an excessive incline or overarch your lower back."
+     "avoid": "Do not use an excessive incline or overarch your lower back.",
+     "id": "smith-incline-bench-press"
     },
     {
      "name": "Flat Dumbbell Bench Press",
@@ -155,7 +163,8 @@ window.APP_CONFIG = {
      "rest": "120 sec",
      "muscle": "Chest",
      "how": "Lower the dumbbells beside your chest and press while keeping your wrists aligned.",
-     "avoid": "Do not let the dumbbells collide at the top."
+     "avoid": "Do not let the dumbbells collide at the top.",
+     "id": "flat-dumbbell-bench-press"
     },
     {
      "name": "Cable Fly",
@@ -164,7 +173,8 @@ window.APP_CONFIG = {
      "rest": "60 sec",
      "muscle": "Chest",
      "how": "Bring your hands together in front of your chest with a soft bend in your elbows.",
-     "avoid": "Do not use a load that strains your shoulders."
+     "avoid": "Do not use a load that strains your shoulders.",
+     "id": "cable-fly"
     },
     {
      "name": "Dumbbell Shoulder Press",
@@ -173,7 +183,8 @@ window.APP_CONFIG = {
      "rest": "120 sec",
      "muscle": "Shoulders",
      "how": "Press the dumbbells overhead while keeping your torso controlled.",
-     "avoid": "Do not force a painful range of motion."
+     "avoid": "Do not force a painful range of motion.",
+     "id": "dumbbell-shoulder-press"
     },
     {
      "name": "Lateral Raise",
@@ -182,7 +193,8 @@ window.APP_CONFIG = {
      "rest": "60 sec",
      "muscle": "Shoulders",
      "how": "Raise your arms out to the sides to approximately shoulder height.",
-     "avoid": "Avoid momentum and shrugging your shoulders."
+     "avoid": "Avoid momentum and shrugging your shoulders.",
+     "id": "lateral-raise"
     },
     {
      "name": "Reverse Pec Deck",
@@ -191,7 +203,8 @@ window.APP_CONFIG = {
      "rest": "60 sec",
      "muscle": "Rear Delts",
      "how": "Open your arms under control, leading with your elbows.",
-     "avoid": "Do not push your head forward."
+     "avoid": "Do not push your head forward.",
+     "id": "reverse-pec-deck"
     },
     {
      "name": "Cable Crunch",
@@ -201,7 +214,8 @@ window.APP_CONFIG = {
      "muscle": "Abs",
      "how": "Kneel facing the cable, hold the rope beside your head and curl your torso, bringing your ribs toward your pelvis.",
      "avoid": "Do not pull with your arms or turn it into a hip hinge.",
-     "photoIndex": 35
+     "photoIndex": 35,
+     "id": "cable-crunch"
     },
     {
      "name": "Hanging Leg Raise",
@@ -212,7 +226,8 @@ window.APP_CONFIG = {
      "how": "Hang from the bar and raise your knees toward your chest without swinging; progress to straighter legs when controlled.",
      "avoid": "Avoid swinging or arching your lower back.",
      "photoIndex": 36,
-     "type": "bodyweight"
+     "type": "bodyweight",
+     "id": "hanging-leg-raise"
     },
     {
      "name": "Plank",
@@ -224,7 +239,8 @@ window.APP_CONFIG = {
      "avoid": "Do not let your hips sag or rise too high.",
      "photoIndex": 37,
      "type": "timed",
-     "duration": 45
+     "duration": 45,
+     "id": "plank"
     }
    ]
   },
@@ -241,7 +257,8 @@ window.APP_CONFIG = {
      "rest": "120 sec",
      "muscle": "Quads / Glutes",
      "how": "Lower until your pelvis stays stable, then press through your entire foot.",
-     "avoid": "Do not lock your knees or let your lower back round."
+     "avoid": "Do not lock your knees or let your lower back round.",
+     "id": "leg-press"
     },
     {
      "name": "Leg Extension",
@@ -250,7 +267,8 @@ window.APP_CONFIG = {
      "rest": "60 sec",
      "muscle": "Quadriceps",
      "how": "Straighten your knees under control and briefly pause at the top.",
-     "avoid": "Avoid kicking the weight or letting it drop."
+     "avoid": "Avoid kicking the weight or letting it drop.",
+     "id": "leg-extension"
     },
     {
      "name": "Hack Squat",
@@ -259,7 +277,8 @@ window.APP_CONFIG = {
      "rest": "120 sec",
      "muscle": "Quadriceps",
      "how": "Lower with control, keeping your back against the pad and knees tracking over your feet.",
-     "avoid": "Do not force a depth that causes discomfort."
+     "avoid": "Do not force a depth that causes discomfort.",
+     "id": "hack-squat"
     },
     {
      "name": "Lying Leg Curl",
@@ -268,7 +287,8 @@ window.APP_CONFIG = {
      "rest": "90 sec",
      "muscle": "Hamstrings",
      "how": "Bend your knees without lifting your hips from the pad.",
-     "avoid": "Avoid jerky movements."
+     "avoid": "Avoid jerky movements.",
+     "id": "lying-leg-curl"
     },
     {
      "name": "Barbell or Dumbbell Romanian Deadlift",
@@ -277,7 +297,8 @@ window.APP_CONFIG = {
      "rest": "120 sec",
      "muscle": "Hamstrings / Glutes",
      "how": "Push your hips back with a neutral spine and slightly bent knees.",
-     "avoid": "Do not turn it into a squat or round your back."
+     "avoid": "Do not turn it into a squat or round your back.",
+     "id": "romanian-deadlift"
     },
     {
      "name": "Hip Thrust",
@@ -286,7 +307,8 @@ window.APP_CONFIG = {
      "rest": "90 sec",
      "muscle": "Glutes",
      "how": "Extend your hips and pause at the top while keeping your ribs aligned.",
-     "avoid": "Do not hyperextend your lower back."
+     "avoid": "Do not hyperextend your lower back.",
+     "id": "hip-thrust"
     },
     {
      "name": "Standing Calf Raise",
@@ -295,7 +317,8 @@ window.APP_CONFIG = {
      "rest": "60 sec",
      "muscle": "Calves",
      "how": "Lower your heels with control, then rise into a full calf contraction.",
-     "avoid": "Avoid bouncing."
+     "avoid": "Avoid bouncing.",
+     "id": "standing-calf-raise"
     },
     {
      "name": "Seated Calf Raise",
@@ -304,7 +327,8 @@ window.APP_CONFIG = {
      "rest": "60 sec",
      "muscle": "Soleus / Calves",
      "how": "Perform a full ankle extension with your knees supported.",
-     "avoid": "Do not shorten the range of motion."
+     "avoid": "Do not shorten the range of motion.",
+     "id": "seated-calf-raise"
     }
    ]
   },
@@ -322,7 +346,8 @@ window.APP_CONFIG = {
      "muscle": "Mid-Back",
      "how": "Pull toward your torso with your chest supported and shoulder blades controlled.",
      "avoid": "Do not lift your chest off the pad.",
-     "photoIndex": 40
+     "photoIndex": 40,
+     "id": "chest-supported-t-bar-row"
     },
     {
      "name": "Wide-Grip Seated Cable Row",
@@ -332,7 +357,8 @@ window.APP_CONFIG = {
      "muscle": "Mid-Back",
      "how": "Pull toward your upper abdomen, bringing your shoulder blades together without shrugging.",
      "avoid": "Do not lean your torso backward.",
-     "photoIndex": 41
+     "photoIndex": 41,
+     "id": "wide-grip-seated-cable-row"
     },
     {
      "name": "Plate-Loaded Row",
@@ -342,7 +368,8 @@ window.APP_CONFIG = {
      "muscle": "Mid-Back",
      "how": "Adjust the seat and drive your elbows back under control.",
      "avoid": "Do not shorten the range of motion.",
-     "photoIndex": 42
+     "photoIndex": 42,
+     "id": "plate-loaded-row"
     },
     {
      "name": "Reverse Fly",
@@ -352,7 +379,8 @@ window.APP_CONFIG = {
      "muscle": "Rear Delts",
      "how": "Open your arms under control while keeping your chest supported or torso stable.",
      "avoid": "Avoid using momentum.",
-     "photoIndex": 43
+     "photoIndex": 43,
+     "id": "reverse-fly"
     },
     {
      "name": "Face Pull",
@@ -362,7 +390,8 @@ window.APP_CONFIG = {
      "muscle": "Rear Delts / Traps",
      "how": "Pull the rope toward your face and separate your hands at the end.",
      "avoid": "Do not arch your lower back.",
-     "photoIndex": 44
+     "photoIndex": 44,
+     "id": "face-pull"
     }
    ]
   },
@@ -379,7 +408,8 @@ window.APP_CONFIG = {
      "rest": "90 sec",
      "muscle": "Chest",
      "how": "Press the handles while keeping your shoulder blades supported and wrists aligned.",
-     "avoid": "Do not let your shoulders roll forward."
+     "avoid": "Do not let your shoulders roll forward.",
+     "id": "machine-incline-chest-press"
     },
     {
      "name": "Machine Chest Fly",
@@ -388,7 +418,8 @@ window.APP_CONFIG = {
      "rest": "60 sec",
      "muscle": "Chest",
      "how": "Bring your arms together with a controlled movement.",
-     "avoid": "Do not force an excessive stretch."
+     "avoid": "Do not force an excessive stretch.",
+     "id": "machine-chest-fly"
     },
     {
      "name": "Lat Pulldown",
@@ -397,7 +428,8 @@ window.APP_CONFIG = {
      "rest": "90 sec",
      "muscle": "Back",
      "how": "Pull the bar in front of you toward chest height without swinging.",
-     "avoid": "Do not pull behind your neck."
+     "avoid": "Do not pull behind your neck.",
+     "id": "lat-pulldown"
     },
     {
      "name": "Seated Cable Row",
@@ -406,7 +438,8 @@ window.APP_CONFIG = {
      "rest": "90 sec",
      "muscle": "Back",
      "how": "Pull the handle toward your abdomen with a steady torso.",
-     "avoid": "Avoid using momentum."
+     "avoid": "Avoid using momentum.",
+     "id": "seated-cable-row"
     },
     {
      "name": "EZ-Bar Curl",
@@ -415,7 +448,8 @@ window.APP_CONFIG = {
      "rest": "60 sec",
      "muscle": "Biceps",
      "how": "Curl your elbows without moving your upper arms forward.",
-     "avoid": "Avoid swinging."
+     "avoid": "Avoid swinging.",
+     "id": "ez-bar-curl"
     },
     {
      "name": "Alternating Dumbbell Curl",
@@ -424,7 +458,8 @@ window.APP_CONFIG = {
      "rest": "60 sec",
      "muscle": "Biceps",
      "how": "Alternate arms with control and a comfortable palm rotation.",
-     "avoid": "Do not rotate your torso."
+     "avoid": "Do not rotate your torso.",
+     "id": "alternating-dumbbell-curl"
     },
     {
      "name": "Rope Triceps Pushdown",
@@ -433,7 +468,8 @@ window.APP_CONFIG = {
      "rest": "60 sec",
      "muscle": "Triceps",
      "how": "Extend your elbows and slightly separate the rope ends at the bottom.",
-     "avoid": "Keep your elbows steady."
+     "avoid": "Keep your elbows steady.",
+     "id": "rope-triceps-pushdown"
     },
     {
      "name": "Overhead Triceps Extension",
@@ -442,7 +478,8 @@ window.APP_CONFIG = {
      "rest": "60 sec",
      "muscle": "Triceps",
      "how": "Extend your elbows overhead while keeping your core braced.",
-     "avoid": "Do not arch your lower back."
+     "avoid": "Do not arch your lower back.",
+     "id": "overhead-triceps-extension"
     }
    ]
   },
@@ -460,7 +497,8 @@ window.APP_CONFIG = {
      "muscle": "Abs",
      "how": "Curl your torso, bringing your ribs toward your pelvis.",
      "avoid": "Do not pull only with your arms.",
-     "photoIndex": 35
+     "photoIndex": 35,
+     "id": "cable-crunch"
     },
     {
      "name": "Hanging Leg Raise",
@@ -471,7 +509,8 @@ window.APP_CONFIG = {
      "how": "Raise your knees or legs without swinging your body.",
      "avoid": "Start with bent knees if needed.",
      "type": "bodyweight",
-     "photoIndex": 36
+     "photoIndex": 36,
+     "id": "hanging-leg-raise"
     },
     {
      "name": "Plank",
@@ -483,7 +522,8 @@ window.APP_CONFIG = {
      "avoid": "Do not let your hips sag.",
      "type": "timed",
      "duration": 60,
-     "photoIndex": 37
+     "photoIndex": 37,
+     "id": "plank"
     },
     {
      "name": "Side Plank",
@@ -495,7 +535,8 @@ window.APP_CONFIG = {
      "avoid": "Shorten the hold if you lose alignment.",
      "type": "timed",
      "duration": 45,
-     "photoIndex": 38
+     "photoIndex": 38,
+     "id": "side-plank"
     },
     {
      "name": "Easy Cycling or Walking",
@@ -505,7 +546,8 @@ window.APP_CONFIG = {
      "muscle": "Conditioning",
      "how": "Maintain a comfortable pace that still allows you to talk.",
      "avoid": "Saturday is optional; prioritize recovery.",
-     "photoIndex": 39
+     "photoIndex": 39,
+     "id": "easy-cardio"
     }
    ]
   }
