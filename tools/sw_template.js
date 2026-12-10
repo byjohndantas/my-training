@@ -3,7 +3,7 @@
      ou não houver conexão, abre a última versão guardada.
    • imagens e bibliotecas fixas: usa a cópia guardada e só baixa o que ainda não tem.
    • backup na nuvem, rádio e GitHub passam direto (o backup é reenviado quando a internet volta). */
-const CACHE = 'my-training-offline-v1';
+const CACHE = 'my-training-offline-v2';
 const SHELL = ['./', './index.html', './app.js', './app.css', './config.js', './manifest.webmanifest'];
 const STATIC_HOSTS = ['www.gstatic.com', 'cdn.jsdelivr.net'];
 
