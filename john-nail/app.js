@@ -765,8 +765,8 @@ $('timerReset').addEventListener('click', () => { const i = timer.index; timer.r
     </div>`;
   document.body.appendChild(el);
 
-  function show(){ clearTimeout(closeTimer); open = true; el.hidden = false; document.body.classList.add('rest-open'); sync(); }
-  function hide(){ clearTimeout(closeTimer); open = false; el.hidden = true; document.body.classList.remove('rest-open'); }
+  function show(){ clearTimeout(closeTimer); closeTimer = null; open = true; el.hidden = false; document.body.classList.add('rest-open'); sync(); }
+  function hide(){ clearTimeout(closeTimer); closeTimer = null; open = false; el.hidden = true; document.body.classList.remove('rest-open'); }
 
   function sync(){
     if (!open) return;
@@ -783,7 +783,8 @@ $('timerReset').addEventListener('click', () => { const i = timer.index; timer.r
     el.classList.toggle('finished', t.finished);
     $('rfState').textContent = t.finished ? tr('PRÓXIMA SÉRIE!') : t.running ? tr('DESCANSANDO') : tr('PAUSADO');
     $('rfToggle').setAttribute('aria-label', t.running ? tr('Pausar') : tr('Continuar'));
-    if (t.finished && !closeTimer) closeTimer = setTimeout(hide, 400);
+    // fim do descanso: minimiza na hora (o "GO" aparece por cima da tela do exercício)
+    if (t.finished && !closeTimer) closeTimer = setTimeout(hide, 50);
   }
 
   window.onTimerDraw = sync;

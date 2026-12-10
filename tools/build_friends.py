@@ -130,6 +130,7 @@ def build(slug, f):
         "images": images, "workouts": workouts,
     }
     if f.get("deliverAllOn"): cfg["deliverAllOn"] = f["deliverAllOn"]
+    cfg["goArt"] = True  # fim do descanso: GO dourado + áudio "Go!" (10/12)
     (folder / "config.js").write_text(
         f"/* My Training — {f['name']} (language, name, workouts and exercise photos) */\n"
         f"window.APP_CONFIG = {json.dumps(cfg, ensure_ascii=False, indent=1)};\n", encoding="utf-8")
