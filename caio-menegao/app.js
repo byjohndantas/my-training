@@ -1508,13 +1508,15 @@ const medals = (() => {
   state.medalCounts = state.medalCounts || {};
   const owned = id => !!state.medals[id] && !state.medalQueue.includes(id);
 
+  // medalhas ganhas agora (depois da abertura do app) são mostradas na hora; as acumuladas, uma por dia
+  let booted = false; const fresh = new Set();
   function evaluate(){
     const st = stats(); let changed = false;
     catalog(st).forEach(f => f.items.forEach(m => {
-      if (m.cur >= m.goal && !state.medals[m.id]){ state.medals[m.id] = todayKey(); state.medalQueue.push(m.id); if (m.repeat) state.medalCounts[m.id] = m.cur; changed = true; }
+      if (m.cur >= m.goal && !state.medals[m.id]){ state.medals[m.id] = todayKey(); state.medalQueue.push(m.id); if (booted) fresh.add(m.id); if (m.repeat) state.medalCounts[m.id] = m.cur; changed = true; }
       else if (m.repeat && m.cur > (state.medalCounts[m.id] || 0)){
         // conquistou de novo: comemora outra vez
-        if (state.medalCounts[m.id] && !state.medalQueue.includes(m.id)){ state.medalQueue.push(m.id); state.medals[m.id] = todayKey(); }
+        if (state.medalCounts[m.id] && !state.medalQueue.includes(m.id)){ state.medalQueue.push(m.id); state.medals[m.id] = todayKey(); if (booted) fresh.add(m.id); }
         state.medalCounts[m.id] = m.cur; changed = true;
       }
     }));
@@ -1736,31 +1738,35 @@ const medals = (() => {
     return el;
   }
 
-  /* Ritmo: no máximo uma comemoração a cada 3 dias (umas duas por semana).
-     As medalhas conquistadas esperam na fila e vão sendo entregues uma de cada vez;
-     primeiro as novas, depois as que se repetem. */
-  const GAP_DAYS = 3;
-  const daysSince = d => d ? Math.round((new Date(todayKey() + 'T12:00:00') - new Date(d + 'T12:00:00')) / 864e5) : Infinity;
+  /* Ritmo (09/12): medalha ganha agora aparece na hora. As acumuladas (ganhas antes e ainda
+     não mostradas) saem uma por dia; primeiro as novas, depois as que se repetem. */
   function nextInQueue(){
-    const q = state.medalQueue, isRep = id => !!state.medalCounts[id];
+    const q = state.medalQueue, f = q.find(id => fresh.has(id));
+    if (f) return f;
+    if (state.lastBacklog === todayKey()) return null;
+    const isRep = id => !!state.medalCounts[id];
     return q.find(id => !isRep(id)) || q[0];
   }
   function celebrateNext(){
-    if (!state.medalQueue.length){ showing = false; return; }
+    const id = state.medalQueue.length ? nextInQueue() : null;
+    if (!id){ showing = false; return; }
     showing = true;
-    const id = nextInQueue(), m = find(id) || {id, title: id, desc: '', cur: 1, goal: 1};
-    state.medals[id] = todayKey(); state.lastCelebration = todayKey(); persist();
+    const m = find(id) || {id, title: id, desc: '', cur: 1, goal: 1};
+    if (!fresh.has(id)) state.lastBacklog = todayKey();
+    state.medals[id] = todayKey(); persist();
     overlay(m, {celebrate: true, index: 0, count: 1, onClose: () => {
-      state.medalQueue = state.medalQueue.filter(x => x !== id); persist();
+      state.medalQueue = state.medalQueue.filter(x => x !== id); fresh.delete(id); persist();
       showing = false; if (view === 'me') renderMe();
+      // se ganhou mais de uma agora, mostra a próxima em seguida
+      if (state.medalQueue.some(x => fresh.has(x))){ showing = true; setTimeout(() => celebrateNext(), 600); }
     }});
   }
   /* chamada depois de uma ação da pessoa (toque) */
   function check(){
-    evaluate();
+    evaluate(); booted = true;
     if (showing || !state.medalQueue.length) return;
     if ($('splash') || $('todayIntro') || $('finishAsk') || $('calAsk') || $('nextAsk')) return;
-    if (daysSince(state.lastCelebration) < GAP_DAYS) return;
+    if (!nextInQueue()) return;
     showing = true; // evita abrir duas comemorações ao mesmo tempo
     setTimeout(() => celebrateNext(), 450);
   }
