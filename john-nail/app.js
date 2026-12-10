@@ -543,6 +543,36 @@ $('sheetNext').addEventListener('click', () => { if (sheetIndex < WORKOUTS[selec
 /* ================================================================
    CRONÔMETRO DE DESCANSO
    ================================================================ */
+/* "Go!" sintetizado (voz grave, estilo bip): fonte de pulsos + formantes da vogal "ô→u",
+   com um estalo curto de "g" no começo. Gerado na hora pelo Web Audio, sem arquivo. */
+function synthGo(c, t, dest){
+  try {
+    const out = c.createGain(); out.gain.value = .62; out.connect(dest);
+    const env = c.createGain(); env.gain.setValueAtTime(0.0001, t);
+    env.gain.exponentialRampToValueAtTime(1, t + .045);
+    env.gain.setValueAtTime(1, t + .16);
+    env.gain.exponentialRampToValueAtTime(.55, t + .3);
+    env.gain.exponentialRampToValueAtTime(.0001, t + .46);
+    env.connect(out);
+    const src = c.createOscillator(); src.type = 'sawtooth';
+    src.frequency.setValueAtTime(128, t); src.frequency.linearRampToValueAtTime(122, t + .12); src.frequency.exponentialRampToValueAtTime(96, t + .46);
+    const F = [[520, 360, 5, 1.0], [880, 690, 7, .55], [2450, 2300, 10, .16], [3300, 3200, 12, .06]];
+    F.forEach(([a, b2, q, g]) => {
+      const f = c.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = q;
+      f.frequency.setValueAtTime(a, t); f.frequency.setValueAtTime(a, t + .14); f.frequency.exponentialRampToValueAtTime(b2, t + .42);
+      const gg = c.createGain(); gg.gain.value = g * 3.2;
+      src.connect(f); f.connect(gg); gg.connect(env);
+    });
+    src.start(t); src.stop(t + .5);
+    // "g": estalo curto de ruído grave-médio logo antes da vogal
+    const n = Math.floor(c.sampleRate * .03), buf = c.createBuffer(1, n, c.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2);
+    const ns = c.createBufferSource(); ns.buffer = buf;
+    const nf = c.createBiquadFilter(); nf.type = 'bandpass'; nf.frequency.value = 1500; nf.Q.value = 1.6;
+    const ng = c.createGain(); ng.gain.value = .55;
+    ns.connect(nf); nf.connect(ng); ng.connect(out); ns.start(t - .012);
+  } catch(e){}
+}
 const timer = (() => {
   let idx = null, total = 90, remaining = 90, endAt = 0, interval = null, mode = 'rest', onDone = null, lastBeep = 6, ctx = null;
   /* depois do descanso: a série está em andamento (o relógio conta o tempo da série até o próximo descanso) */
@@ -605,34 +635,11 @@ const timer = (() => {
     }
     draw();
   }
-  /* Fim do descanso (10/12, opção 3): "GO" dourado dentro de anéis + voz "Go!" depois do bip */
+  /* Fim do descanso (10/12, opção 3): "GO" dourado dentro de anéis + som sintetizado "Go!" depois do bip (toca por cima da rádio, como o bip) */
   const GO_ON = !!(window.APP_CONFIG && APP_CONFIG.goArt);
-  /* iPhone: a voz só toca se for "destravada" num toque na tela; e cancel() logo antes de speak() a silencia */
-  let goVoice = null, speechReady = false;
-  function pickVoice(){
-    try { const vs = speechSynthesis.getVoices(); goVoice = vs.find(v => v.lang === 'en-US' && /Samantha|Alex|Ava|Allison|Google US/i.test(v.name)) || vs.find(v => /^en[-_]US/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null; } catch(e){}
-  }
-  if (GO_ON && window.speechSynthesis){
-    pickVoice(); try { speechSynthesis.addEventListener('voiceschanged', pickVoice); } catch(e){}
-    const unlock = () => {
-      if (speechReady) return;
-      try { const u = new SpeechSynthesisUtterance(''); u.volume = 0; speechSynthesis.speak(u); speechReady = true; } catch(e){}
-    };
-    ['touchend', 'click'].forEach(ev => document.addEventListener(ev, unlock, {capture: true, passive: true}));
-  }
-  function speakGo(text){
-    try {
-      const S = window.speechSynthesis; if (!S) return;
-      if (!goVoice) pickVoice();
-      const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = 1; u.pitch = 1; u.volume = 1;
-      if (goVoice) u.voice = goVoice;
-      if (S.paused) S.resume();
-      S.speak(u);
-    } catch(e){}
-  }
   function goCue(){
     if (!GO_ON) return;
-    setTimeout(() => speakGo('Go!'), 260);
+    setTimeout(() => { const c = audio(); if (c && c.state === 'running') synthGo(c, c.currentTime + .02, c.destination); }, 230);
     try {
       document.querySelectorAll('.go-cue').forEach(e => e.remove());
       const d = document.createElement('div'); d.className = 'go-cue'; d.setAttribute('aria-hidden', 'true');
