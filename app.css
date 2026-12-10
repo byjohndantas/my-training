@@ -661,3 +661,12 @@ body.rest-open{overflow:hidden}
 /* verso das joias: texto um pouco mais para dentro nas lapidações de 5 e 6 lados */
 .coin-back.shape-g5 .coin-back-text{inset:24% 24% 22% 24%}
 .coin-back.shape-g6 .coin-back-text{inset:18% 20% 18% 20%}
+/* fim do descanso: "GO" dourado em anéis (opção 3, 10/12) */
+.go-cue{position:fixed;inset:0;z-index:9000;pointer-events:none;display:flex;align-items:center;justify-content:center;animation:goBg 1.8s ease forwards}
+.go-cue:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(0,0,0,.55),rgba(0,0,0,.85))}
+.go-cue i{position:absolute;left:50%;top:50%;width:230px;height:230px;margin:-115px 0 0 -115px;border-radius:50%;border:1.5px solid #f6d39a;box-shadow:0 0 30px rgba(232,173,99,.35),inset 0 0 30px rgba(232,173,99,.2);animation:goRing 1.6s cubic-bezier(.2,.7,.2,1) forwards}
+.go-cue i.r2{width:330px;height:330px;margin:-165px 0 0 -165px;border-width:1px;animation-delay:.12s;opacity:0}
+.go-cue b{position:relative;font-family:var(--serif);font-weight:700;font-size:96px;letter-spacing:.06em;background:linear-gradient(180deg,#fff1cf 0%,#f6d39a 35%,#e3a45c 70%,#b8773a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 18px rgba(232,173,99,.45));animation:goTxt 1.7s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes goBg{0%{opacity:0}10%{opacity:1}75%{opacity:1}100%{opacity:0}}
+@keyframes goRing{0%{transform:scale(.55);opacity:0}25%{opacity:1}70%{opacity:.8}100%{transform:scale(1.25);opacity:0}}
+@keyframes goTxt{0%{transform:scale(.6);opacity:0}22%{transform:scale(1.06);opacity:1}32%{transform:scale(1)}80%{opacity:1}100%{transform:scale(1.04);opacity:0}}

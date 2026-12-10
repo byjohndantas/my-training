@@ -600,12 +600,34 @@ const timer = (() => {
       stop(); beep(true);
       try { navigator.vibrate && navigator.vibrate([140,90,140,90,140]); } catch(e){}
       const cb = onDone, wasRest = mode === 'rest'; onDone = null; mode = 'rest';
-      if (wasRest){ setStart = Date.now(); setTick = setInterval(draw, 1000); }
+      if (wasRest){ setStart = Date.now(); setTick = setInterval(draw, 1000); goCue(); }
       if (cb) cb();
     }
     draw();
   }
-  function run(){ endSet(); audio(); stop(); endAt = Date.now() + remaining*1000; lastBeep = 6; interval = setInterval(tick, 200); if (window.onTimerStart) window.onTimerStart(mode); draw(); }
+  /* Fim do descanso (10/12, opção 3): "GO" dourado dentro de anéis + voz "Go, go, go!" depois do bip */
+  const GO_ON = !!(window.APP_CONFIG && APP_CONFIG.goArt);
+  function speakGo(text, vol){
+    try {
+      const S = window.speechSynthesis; if (!S) return;
+      const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = 1.05; u.pitch = 1; u.volume = vol;
+      const v = S.getVoices().find(v => /^en[-_]US/i.test(v.lang)) || S.getVoices().find(v => /^en/i.test(v.lang));
+      if (v) u.voice = v;
+      S.cancel(); S.speak(u);
+    } catch(e){}
+  }
+  function goCue(){
+    if (!GO_ON) return;
+    setTimeout(() => speakGo('Go, go, go!', 1), 260);
+    try {
+      document.querySelectorAll('.go-cue').forEach(e => e.remove());
+      const d = document.createElement('div'); d.className = 'go-cue'; d.setAttribute('aria-hidden', 'true');
+      d.innerHTML = '<i></i><i class="r2"></i><b>GO</b>';
+      document.body.appendChild(d);
+      setTimeout(() => d.remove(), 1900);
+    } catch(e){}
+  }
+  function run(){ if (GO_ON && mode === 'rest') speakGo(' ', 0); endSet(); audio(); stop(); endAt = Date.now() + remaining*1000; lastBeep = 6; interval = setInterval(tick, 200); if (window.onTimerStart) window.onTimerStart(mode); draw(); }
 
   return {
     focus(i){ if (interval) return; if (i !== idx) endSet(); idx = i; mode = 'rest'; total = remaining = restOf(currentEx()); endAt = 0; draw(); },
