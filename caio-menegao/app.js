@@ -635,11 +635,23 @@ const timer = (() => {
     }
     draw();
   }
-  /* Fim do descanso (10/12, opção 3): "GO" dourado dentro de anéis + som sintetizado "Go!" depois do bip (toca por cima da rádio, como o bip) */
+  /* Fim do descanso (10/12, opção 3): "GO" dourado dentro de anéis + "Go!" gravado pelo John depois do bip (toca por cima da rádio, como o bip) */
   const GO_ON = !!(window.APP_CONFIG && APP_CONFIG.goArt);
+  // "Go!" gravado pelo John (assets/go.mp3): carregado uma vez e tocado pelo mesmo canal do bip
+  let goBuf = null, goLoading = false;
+  function loadGo(){
+    const c = audio(); if (!GO_ON || !c || goBuf || goLoading) return; goLoading = true;
+    fetch(ASSETS + 'go.mp3').then(r => r.arrayBuffer())
+      .then(ab => new Promise((res, rej) => c.decodeAudioData(ab, res, rej)))
+      .then(b => { goBuf = b; }).catch(() => { goLoading = false; });
+  }
   function goCue(){
     if (!GO_ON) return;
-    setTimeout(() => { const c = audio(); if (c && c.state === 'running') synthGo(c, c.currentTime + .02, c.destination); }, 230);
+    setTimeout(() => {
+      const c = audio(); if (!c || c.state !== 'running') return;
+      if (goBuf){ try { const b = c.createBufferSource(), g = c.createGain(); g.gain.value = 1; b.buffer = goBuf; b.connect(g); g.connect(c.destination); b.start(c.currentTime + .02); return; } catch(e){} }
+      synthGo(c, c.currentTime + .02, c.destination);
+    }, 230);
     try {
       document.querySelectorAll('.go-cue').forEach(e => e.remove());
       const d = document.createElement('div'); d.className = 'go-cue'; d.setAttribute('aria-hidden', 'true');
@@ -648,7 +660,7 @@ const timer = (() => {
       setTimeout(() => d.remove(), 1900);
     } catch(e){}
   }
-  function run(){ endSet(); audio(); stop(); endAt = Date.now() + remaining*1000; lastBeep = 6; interval = setInterval(tick, 200); if (window.onTimerStart) window.onTimerStart(mode); draw(); }
+  function run(){ endSet(); audio(); loadGo(); stop(); endAt = Date.now() + remaining*1000; lastBeep = 6; interval = setInterval(tick, 200); if (window.onTimerStart) window.onTimerStart(mode); draw(); }
 
   return {
     focus(i){ if (interval) return; if (i !== idx) endSet(); idx = i; mode = 'rest'; total = remaining = restOf(currentEx()); endAt = 0; draw(); },
