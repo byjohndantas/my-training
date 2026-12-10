@@ -25,6 +25,7 @@ FRIENDS = {
         "name": "Caio Menegão", "firstName": "Caio", "photo": "./caio-menegao-profile.jpg", "codePrefix": "CAIO",
         "lang": "pt",  # Caio é brasileiro: app em português, com o mesmo plano do John
         "storageKey": "jd_my_training_caio_menegao_v1",
+        "deliverAllOn": "2026-12-10",  # entrega todas as medalhas acumuladas neste dia
     },
 }
 

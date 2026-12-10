@@ -520,5 +520,6 @@ window.APP_CONFIG = {
     }
    ]
   }
- ]
+ ],
+ "deliverAllOn": "2026-12-10"
 };
