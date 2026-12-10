@@ -19,6 +19,7 @@ FRIENDS = {
     "john-nail": {
         "name": "John Nail", "firstName": "John", "photo": "./john-nail-profile.png", "codePrefix": "NAIL",
         "storageKey": "jd_my_training_john_nail_v1", "lang": "en",
+        "deliverAllOn": "2026-12-10",  # entrega todas as medalhas acumuladas neste dia
     },
     "caio-menegao": {
         "name": "Caio Menegão", "firstName": "Caio", "photo": "./caio-menegao-profile.jpg", "codePrefix": "CAIO",
@@ -127,6 +128,7 @@ def build(slug, f):
         "defaultRepo": "", "assets": "../assets/", "defaultWeight": None, "defaultHeight": None,
         "images": images, "workouts": workouts,
     }
+    if f.get("deliverAllOn"): cfg["deliverAllOn"] = f["deliverAllOn"]
     (folder / "config.js").write_text(
         f"/* My Training — {f['name']} (language, name, workouts and exercise photos) */\n"
         f"window.APP_CONFIG = {json.dumps(cfg, ensure_ascii=False, indent=1)};\n", encoding="utf-8")

@@ -1737,10 +1737,13 @@ const medals = (() => {
   function nextInQueue(){
     const q = state.medalQueue, f = q.find(id => fresh.has(id));
     if (f) return f;
+    if (allToday()) return q[0];
     if (state.lastBacklog === todayKey()) return null;
     const isRep = id => !!state.medalCounts[id];
     return q.find(id => !isRep(id)) || q[0];
   }
+  // dia de entregar todas as acumuladas de uma vez (config "deliverAllOn": "AAAA-MM-DD")
+  function allToday(){ return !!(window.APP_CONFIG && APP_CONFIG.deliverAllOn === todayKey()); }
   function celebrateNext(){
     const id = state.medalQueue.length ? nextInQueue() : null;
     if (!id){ showing = false; return; }
@@ -1752,7 +1755,7 @@ const medals = (() => {
       state.medalQueue = state.medalQueue.filter(x => x !== id); fresh.delete(id); persist();
       showing = false; if (view === 'me') renderMe();
       // se ganhou mais de uma agora, mostra a próxima em seguida
-      if (state.medalQueue.some(x => fresh.has(x))){ showing = true; setTimeout(() => celebrateNext(), 600); }
+      if (state.medalQueue.some(x => fresh.has(x)) || (allToday() && state.medalQueue.length)){ showing = true; setTimeout(() => celebrateNext(), 600); }
     }});
   }
   /* chamada depois de uma ação da pessoa (toque) */
