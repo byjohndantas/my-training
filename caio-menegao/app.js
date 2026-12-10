@@ -605,20 +605,34 @@ const timer = (() => {
     }
     draw();
   }
-  /* Fim do descanso (10/12, opção 3): "GO" dourado dentro de anéis + voz "Go, go, go!" depois do bip */
+  /* Fim do descanso (10/12, opção 3): "GO" dourado dentro de anéis + voz "Go!" depois do bip */
   const GO_ON = !!(window.APP_CONFIG && APP_CONFIG.goArt);
-  function speakGo(text, vol){
+  /* iPhone: a voz só toca se for "destravada" num toque na tela; e cancel() logo antes de speak() a silencia */
+  let goVoice = null, speechReady = false;
+  function pickVoice(){
+    try { const vs = speechSynthesis.getVoices(); goVoice = vs.find(v => v.lang === 'en-US' && /Samantha|Alex|Ava|Allison|Google US/i.test(v.name)) || vs.find(v => /^en[-_]US/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null; } catch(e){}
+  }
+  if (GO_ON && window.speechSynthesis){
+    pickVoice(); try { speechSynthesis.addEventListener('voiceschanged', pickVoice); } catch(e){}
+    const unlock = () => {
+      if (speechReady) return;
+      try { const u = new SpeechSynthesisUtterance(''); u.volume = 0; speechSynthesis.speak(u); speechReady = true; } catch(e){}
+    };
+    ['touchend', 'click'].forEach(ev => document.addEventListener(ev, unlock, {capture: true, passive: true}));
+  }
+  function speakGo(text){
     try {
       const S = window.speechSynthesis; if (!S) return;
-      const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = 1.05; u.pitch = 1; u.volume = vol;
-      const v = S.getVoices().find(v => /^en[-_]US/i.test(v.lang)) || S.getVoices().find(v => /^en/i.test(v.lang));
-      if (v) u.voice = v;
-      S.cancel(); S.speak(u);
+      if (!goVoice) pickVoice();
+      const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = 1; u.pitch = 1; u.volume = 1;
+      if (goVoice) u.voice = goVoice;
+      if (S.paused) S.resume();
+      S.speak(u);
     } catch(e){}
   }
   function goCue(){
     if (!GO_ON) return;
-    setTimeout(() => speakGo('Go, go, go!', 1), 260);
+    setTimeout(() => speakGo('Go!'), 260);
     try {
       document.querySelectorAll('.go-cue').forEach(e => e.remove());
       const d = document.createElement('div'); d.className = 'go-cue'; d.setAttribute('aria-hidden', 'true');
@@ -627,7 +641,7 @@ const timer = (() => {
       setTimeout(() => d.remove(), 1900);
     } catch(e){}
   }
-  function run(){ if (GO_ON && mode === 'rest') speakGo(' ', 0); endSet(); audio(); stop(); endAt = Date.now() + remaining*1000; lastBeep = 6; interval = setInterval(tick, 200); if (window.onTimerStart) window.onTimerStart(mode); draw(); }
+  function run(){ endSet(); audio(); stop(); endAt = Date.now() + remaining*1000; lastBeep = 6; interval = setInterval(tick, 200); if (window.onTimerStart) window.onTimerStart(mode); draw(); }
 
   return {
     focus(i){ if (interval) return; if (i !== idx) endSet(); idx = i; mode = 'rest'; total = remaining = restOf(currentEx()); endAt = 0; draw(); },
