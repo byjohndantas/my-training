@@ -670,3 +670,5 @@ body.rest-open{overflow:hidden}
 @keyframes goBg{0%{opacity:0}10%{opacity:1}75%{opacity:1}100%{opacity:0}}
 @keyframes goRing{0%{transform:scale(.55);opacity:0}25%{opacity:1}70%{opacity:.8}100%{transform:scale(1.25);opacity:0}}
 @keyframes goTxt{0%{transform:scale(.6);opacity:0}22%{transform:scale(1.06);opacity:1}32%{transform:scale(1)}80%{opacity:1}100%{transform:scale(1.04);opacity:0}}
+/* digitando o peso: esconde timer, rádio e menu de baixo para a barra de deslizar aparecer acima do teclado (11/12) */
+body.typing-weight .dock{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s}
