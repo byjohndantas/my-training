@@ -658,16 +658,23 @@ const timer = (() => {
   let goBuf = null, goLoading = false;
   function loadGo(){
     const c = audio(); if (!GO_ON || !c || goBuf || goLoading) return; goLoading = true;
-    fetch(ASSETS + 'go.mp3').then(r => r.arrayBuffer())
+    fetch(ASSETS + 'go-v2.mp3').then(r => r.arrayBuffer())
       .then(ab => new Promise((res, rej) => c.decodeAudioData(ab, res, rej)))
       .then(b => { goBuf = b; }).catch(() => { goLoading = false; });
+  }
+  // "Go!" mais alto (11/12): a gravação go-v2.mp3 foi comprimida (~5 dB mais forte); se o áudio estiver dormindo, acorda e toca
+  function playGo(c){
+    try {
+      const g = c.createGain(); g.gain.value = 1; g.connect(c.destination);
+      if (goBuf){ const b = c.createBufferSource(); b.buffer = goBuf; b.connect(g); b.start(c.currentTime + .02); return; }
+      synthGo(c, c.currentTime + .02, g); loadGo();
+    } catch(e){}
   }
   function goCue(){
     if (!GO_ON) return;
     setTimeout(() => {
-      const c = audio(); if (!c || c.state !== 'running') return;
-      if (goBuf){ try { const b = c.createBufferSource(), g = c.createGain(); g.gain.value = 1; b.buffer = goBuf; b.connect(g); g.connect(c.destination); b.start(c.currentTime + .02); return; } catch(e){} }
-      synthGo(c, c.currentTime + .02, c.destination);
+      const c = audio(); if (!c) return;
+      if (c.state === 'running') playGo(c); else c.resume().then(() => playGo(c)).catch(() => {});
     }, 230);
     try {
       document.querySelectorAll('.go-cue').forEach(e => e.remove());
@@ -677,6 +684,7 @@ const timer = (() => {
       setTimeout(() => d.remove(), 1900);
     } catch(e){}
   }
+  if (GO_ON){ const warm = () => { audio(); loadGo(); }; ['pointerdown', 'touchend'].forEach(ev => document.addEventListener(ev, warm, {capture: true, passive: true})); }
   function run(){ endSet(); audio(); loadGo(); stop(); endAt = Date.now() + remaining*1000; lastBeep = 6; interval = setInterval(tick, 200); if (window.onTimerStart) window.onTimerStart(mode); draw(); }
 
   return {
