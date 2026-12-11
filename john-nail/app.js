@@ -386,12 +386,13 @@ function openSheet(i){
 }
 function closeSheet(){
   $('exerciseSheet').hidden = true;
-  document.body.classList.remove('sheet-open');
+  document.body.classList.remove('sheet-open', 'typing-weight');
   sheetIndex = null;
   renderHome();
 }
 
 function renderSheet(){
+  document.body.classList.remove('typing-weight');
   if (sheetIndex === null) return;
   const day = WORKOUTS[selected], ex = day.exercises[sheetIndex], k = day.id + '_' + sheetIndex;
   const l = sessionLog(day.id, sheetIndex, ex);
@@ -472,6 +473,21 @@ function renderSheet(){
     const fit = () => { w.style.width = (Math.max(2, (w.value || w.placeholder).length) + 0.4) + 'ch'; }; // "lb" fica colado no número
     w.addEventListener('input', () => { l.sets[current].weight = w.value.trim(); persist(); $('setHint').textContent = ''; delta(); fit(); });
     delta(); fit();
+    // ao tocar no peso, o teclado sobe: rola a tela para a barra de deslizar ficar logo acima dele (11/12)
+    const keepSlide = () => {
+      const sl = $('wSlide'); if (!sl || document.activeElement !== w) return;
+      const vv = window.visualViewport, bottom = vv ? vv.offsetTop + vv.height : window.innerHeight;
+      const tip = sl.nextElementSibling, want = (tip && tip.classList.contains('wheel-tip') ? tip : sl).getBoundingClientRect().bottom + 14;
+      if (want <= bottom) return;
+      let sc = sl.parentElement; while (sc && sc !== document.body && !(sc.scrollHeight > sc.clientHeight + 2 && /auto|scroll/.test(getComputedStyle(sc).overflowY))) sc = sc.parentElement;
+      const by = Math.min(want - bottom, sl.getBoundingClientRect().top - (vv ? vv.offsetTop : 0) - 90); // o peso continua visível
+      if (by > 0) (sc && sc !== document.body ? sc : window).scrollBy({ top: by, behavior: 'smooth' });
+    };
+    // enquanto digita, as barras de baixo (timer, rádio e menu) somem para não cobrir a barra de deslizar
+    w.addEventListener('focus', () => { document.body.classList.add('typing-weight'); [120, 380, 700].forEach(t => setTimeout(keepSlide, t)); });
+    w.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== $('setWeight')) document.body.classList.remove('typing-weight'); }, 150));
+    if (window.visualViewport && !window.__keepSlideVV){ window.__keepSlideVV = true; visualViewport.addEventListener('resize', () => { const f = window.__keepSlideFn; if (f) setTimeout(f, 60); }); }
+    window.__keepSlideFn = keepSlide;
   }
   if ($('wSlide')) slideToFinish($('wSlide'), () => registerSet(k, ex, l, current, total));
   const reg = $('registerSet');
