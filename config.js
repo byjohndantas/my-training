@@ -554,7 +554,8 @@ window.APP_CONFIG = {
      "how": "Mantenha ritmo confortável, que permita conversar.",
      "avoid": "Sábado é opcional; priorize recuperação.",
      "photoIndex": 39,
-     "id": "easy-cardio"
+     "id": "easy-cardio",
+     "type": "cardio"
     }
    ]
   }

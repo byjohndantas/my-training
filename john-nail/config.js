@@ -515,7 +515,7 @@ window.APP_CONFIG = {
     {
      "name": "Plank",
      "sets": "3",
-     "reps": "30–60 s",
+     "reps": "30–60 sec",
      "rest": "45 sec",
      "muscle": "Core",
      "how": "Keep your body aligned while bracing your abs and glutes.",
@@ -528,7 +528,7 @@ window.APP_CONFIG = {
     {
      "name": "Side Plank",
      "sets": "3",
-     "reps": "30–45 s",
+     "reps": "30–45 sec",
      "rest": "45 sec",
      "muscle": "Core / Obliques",
      "how": "Keep your shoulder, hip and ankle aligned.",
@@ -548,7 +548,8 @@ window.APP_CONFIG = {
      "how": "Maintain a comfortable pace that still allows you to talk.",
      "avoid": "Saturday is optional; prioritize recovery.",
      "photoIndex": 39,
-     "id": "easy-cardio"
+     "id": "easy-cardio",
+     "type": "cardio"
     }
    ]
   }
