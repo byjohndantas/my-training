@@ -536,7 +536,8 @@ window.APP_CONFIG = {
      "type": "timed",
      "duration": 45,
      "photoIndex": 38,
-     "id": "side-plank"
+     "id": "side-plank",
+     "perSide": true
     },
     {
      "name": "Easy Cycling or Walking",
