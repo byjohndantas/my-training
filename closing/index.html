@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Photo closing"><meta name="theme-color" content="#215f50">
+<link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png"><link rel="manifest" href="manifest.webmanifest">
+<style>:root{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Photo package closer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@700&family=EB+Garamond&family=Inter+Tight:wght@400;600;700&family=Inter:wght@300;400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--g:#215f50;--ink:#26302d;--mut:#56625e;--line:#cfdad6;--mint:#8fd0b8}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{background:#fff;color:var(--ink);font:17px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+#app{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#left{position:relative;z-index:1;display:flex;flex-direction:column;gap:18px;margin:16px 0 16px max(16px,env(safe-area-inset-left,0px));padding:24px max(2.6vw,16px) 10px;background:#fff;border-radius:22px;box-shadow:0 2px 0 #fff inset,0 -5px 0 #d5e2dd inset,0 30px 60px -12px #04201a99,0 8px 18px #04201a4d}
+#logo{border:0;background:none;box-shadow:none;padding:0;min-height:44px;color:var(--g);font:700 25px/1 Arimo,Arial,sans-serif;letter-spacing:-.04em;width:max-content;text-align:center}
+#logo span{display:block;color:var(--ink);font:400 16px/1.2 "EB Garamond",Georgia,serif;letter-spacing:.28em;margin-right:-.28em}
+#top{display:flex;justify-content:space-between;align-items:center;gap:16px}#who{text-align:right;font-size:15px;line-height:1.3;color:var(--mut)}#who b{display:block;color:var(--g);font-size:18px;overflow-wrap:anywhere}
+#view{flex:1;display:flex;flex-direction:column;justify-content:center;gap:20px}
+h1{margin:0;color:var(--g);font-size:clamp(32px,4.4vw,52px);line-height:1.05;letter-spacing:-.035em;font-weight:700;text-wrap:balance}
+p{margin:0;max-width:34em}.mut{color:var(--mut);font-size:15px}
+#right{background:radial-gradient(ellipse 75% 70% at 74% 40%,#3a8570,#215f50 52%,#123c32);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;gap:18px;padding-block:28px;padding-left:calc(50vw + 28px);padding-right:max(28px,env(safe-area-inset-right,0px));position:fixed;inset:0}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#right.d3 #mos{display:none}#cap{position:relative;pointer-events:none}
+#mos{flex:1;min-height:0;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;overflow:hidden}
+#mos i{padding:2px}#mos i::before{content:"";display:block;height:100%;border-radius:2px;background:#ffffff24;transition:background .5s}
+#mos .a::before{background:#fff}#mos .b::before{background:var(--mint)}
+#cap{display:flex;gap:8px 28px;flex-wrap:wrap;font-size:16px}
+#cap b{font-size:30px;line-height:1.1;display:block;letter-spacing:-.03em}
+#cap span::before{content:"";display:inline-block;width:12px;height:8px;border-radius:2px;margin-right:7px;background:var(--c)}
+button{font:600 17px/1.2 Inter,system-ui,sans-serif;min-height:52px;padding:12px 24px;border-radius:10px;border:1.5px solid var(--g);background:#fff;color:var(--g);cursor:pointer}
+button{box-shadow:0 4px 0 #b9cdc6;transition:transform .12s,box-shadow .12s}button.go{background:linear-gradient(#2b7563,#215f50);color:#fff;flex:1;box-shadow:0 5px 0 #123c32,0 12px 20px -6px #123c3280}button:active{transform:translateY(4px);box-shadow:0 0 0 #123c32}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+#nav{display:flex;gap:12px;position:sticky;bottom:0;background:#fff;padding-block:10px max(14px,env(safe-area-inset-bottom,0px));border-radius:0 0 18px 18px}
+.field{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px}
+.field label{font-weight:600}
+.step{display:flex;align-items:center;gap:6px}
+.step button[data-f]{width:52px;padding:0;font-size:24px}
+.step input{width:112px;border:0;background:none;color:var(--g);font:700 48px/1.1 Inter,sans-serif;letter-spacing:-.04em;text-align:center;appearance:textfield;-moz-appearance:textfield}
+.step input::-webkit-inner-spin-button{appearance:none}
+.sum{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:3px solid var(--g);padding-top:14px}
+.price{color:var(--g);font-weight:700;font-size:38px;line-height:1;letter-spacing:-.04em;white-space:nowrap}
+.bar{display:grid;gap:6px}.bar div{display:flex;justify-content:space-between;gap:12px}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.form label{display:grid;gap:4px;font-weight:600;font-size:15px}.form .f{grid-column:1/-1}.form input,.form select{width:100%;min-height:48px;padding:8px 12px;border:1.5px solid #8fa59d;border-radius:10px;background:#fff;color:var(--ink);font:400 17px Inter,system-ui,sans-serif}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-top:3px solid var(--g);padding-top:12px;font-size:14px;line-height:1.35}.stats b{display:block;color:var(--g);font-size:clamp(22px,2.6vw,32px);line-height:1.15;letter-spacing:-.04em}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;background:none;padding:12px 4px;color:var(--ink);font-weight:400;font-size:15px}.row b{color:var(--g);font-size:18px}.row span{color:var(--mut);overflow-wrap:anywhere}.row .w{grid-column:1/-1}
+.up{background:#e6f1ed;border-radius:10px;padding:16px;display:grid;gap:10px}.up b{color:var(--g);font-size:20px;letter-spacing:-.02em}
+#qr{width:min(300px,70vw);margin-inline:auto;padding:16px;background:#fff;border-radius:20px;box-shadow:0 5px 0 #d5e2dd,0 20px 36px -10px #04201a66}#qr svg{display:block;width:100%;height:auto}
+.amt{display:flex;align-items:center;justify-content:center;border-bottom:3px solid var(--g);color:var(--g);font-size:clamp(44px,14vw,64px);font-weight:700;letter-spacing:-.05em}.amt input{width:5.2ch;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;padding:4px 0;outline-offset:4px}
+.tips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}.tips button{grid-column:span 2;padding:14px 4px;font-size:15px;font-weight:400}.tips button b{display:block;font-size:26px;letter-spacing:-.03em}.tips button.w{grid-column:span 3;font-weight:600;font-size:16px}.tips [aria-pressed=true]{background:linear-gradient(#2b7563,#215f50);color:#fff;transform:translateY(3px);box-shadow:0 1px 0 #123c32}
+.say{font-size:20px;line-height:1.45}
+#stage{position:fixed;inset:0;z-index:2;background:#0b241e;overflow:auto;font-family:"Inter Tight",Inter,system-ui,sans-serif;color:var(--ink)}#stage button{font-family:inherit}
+#tiles{position:fixed;inset:0;display:grid;gap:4px}#tiles img{width:100%;height:100%;object-fit:cover;opacity:.18;filter:grayscale(1);transition:opacity .6s}#tiles img.on{opacity:1;filter:none}
+#deck{position:relative;min-height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:max(30px,env(safe-area-inset-top,0px)) max(36px,env(safe-area-inset-right,0px)) max(32px,env(safe-area-inset-bottom,0px)) max(36px,env(safe-area-inset-left,0px))}
+.row2{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}.pills{display:flex;gap:10px;flex:none}.pills button{border:0;border-radius:26px;box-shadow:0 8px 20px #0006;font-size:18px}
+.say2{background:#0b241e;color:#fff;border-radius:16px;padding:16px 26px 22px;max-width:660px}.say2 h1{color:#fff;font-size:clamp(30px,3.9vw,46px)}.say2 button{border:0;background:none;box-shadow:none;color:#cfe3db;padding:0;min-height:40px;font-size:17px}
+.two{display:flex;align-items:flex-end;gap:16px}.two section{border-radius:20px;box-shadow:0 22px 46px #0008}.two h2{margin:0;font-size:22px;line-height:1.2;font-weight:600}.two p{font-size:18px;line-height:1.4}
+.low{width:36%;background:#dde5e1;padding:22px 26px 24px}.low .big{font-size:clamp(44px,5.2vw,62px);letter-spacing:-.05em}.big{font-weight:700;line-height:1;margin:6px 0 8px}.two button{width:100%;margin-top:16px}.low button{background:none;border-color:#4b5c56;color:#33413c;box-shadow:none}
+.all{flex:1;background:#fff;padding:26px 32px 28px;cursor:pointer}.all h2{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:27px;color:var(--g)}.all h2 span{background:#ffd35c;color:var(--ink);border-radius:30px;padding:7px 16px;font-size:20px;font-weight:700;white-space:nowrap}.all .big{color:var(--g);font-size:clamp(64px,8.4vw,98px);letter-spacing:-.06em}.all p{font-size:20px}.all button{min-height:62px;font-size:20px}
+#deck.pk{flex-direction:row;padding:0;gap:0;background:#fff}#pl{flex:1;display:flex;flex-direction:column;gap:14px;padding:max(22px,env(safe-area-inset-top,0px)) 30px 20px max(36px,env(safe-area-inset-left,0px))}#pl h1{font-size:clamp(30px,3.7vw,44px)}#pl>button{align-self:flex-start;border:0;box-shadow:none;padding:0;min-height:36px;font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}.chips button{min-height:46px;padding:8px 18px;border-radius:24px;border-width:2px;box-shadow:none;font-size:16px}.chips [aria-pressed=true]{background:var(--g);color:#fff}
+.pr{display:grid;grid-template-columns:164px minmax(0,1fr) auto;gap:4px 14px;align-items:center;width:100%;min-height:58px;padding:6px 12px;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;text-align:left;font-size:15px;line-height:1.3;font-weight:400;color:#56625e}.pr b{font-size:20px;letter-spacing:-.02em}.pr i{display:block;font-style:normal;font-weight:600}.pr b:last-child{font-size:23px}.pr.fit{color:#17312a}.pr[aria-pressed=true]{background:#dcefe8;color:#17312a}
+#pn{width:36%;max-width:410px;background:var(--g);color:#fff;padding:max(30px,env(safe-area-inset-top,0px)) max(34px,env(safe-area-inset-right,0px)) 32px 34px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}#pn h2{margin:0;font-size:40px;line-height:1.03;letter-spacing:-.035em}#pn .big{font-size:clamp(66px,8vw,96px);letter-spacing:-.06em}#pn p{font-size:19px;line-height:1.42}#pn li{border-color:#6fa392;padding:9px 0}#pn small{display:block;padding-top:9px;font-size:15px;color:#dcebe5}#pn button{background:#ffd35c;border:0;color:#17312a;min-height:64px;box-shadow:0 5px 0 #123c32}
+@media(max-width:760px){.row2{flex-direction:column-reverse}.two{flex-direction:column-reverse;align-items:stretch}.low{width:auto}#deck{padding-inline:16px}#deck.pk{flex-direction:column}#pl{padding-inline:16px}#pn{width:auto;max-width:none;order:-1;padding-inline:16px}.pr{grid-template-columns:minmax(0,1fr) auto}.pr span{grid-row:2;grid-column:1/3}}
+#deck.sl{background:#0a1411;color:#fff;touch-action:none;overflow:hidden;height:100%;user-select:none;-webkit-user-select:none}.sl>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .8s;pointer-events:none}.sl>img.on{opacity:1}.sl.play>img.on{animation:drift 7s linear both}@keyframes drift{from{transform:scale(1)}to{transform:scale(1.045)}}
+.sl .row2,.ctl{position:relative}.tag{background:#0a1411d9;border-radius:12px;padding:10px 18px;font-size:17px;line-height:1.35}.tag b{display:block;font-size:20px}
+.ctl{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}.ctl button{min-height:60px;border:0;border-radius:32px;box-shadow:0 8px 20px #0007;font-size:18px;padding-inline:28px}.ctl .yes{background:#ffd35c;color:#17312a;min-height:74px;font-size:22px;padding-inline:44px;border-radius:38px}.ctl .no{background:#33443e;color:#fff;min-height:74px;font-size:22px;padding-inline:44px;border-radius:38px}.ctl [aria-pressed=true]{outline:4px solid #fff;outline-offset:3px}
+#deck.rv{background:#fff;justify-content:flex-start}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;flex:1;align-content:start}.grid button{padding:0;border:0;border-radius:8px;overflow:hidden;box-shadow:none;position:relative;aspect-ratio:3/2;background:#dde5e1}.grid img{width:100%;height:100%;object-fit:cover;display:block}.grid span{position:absolute;left:0;right:0;bottom:0;background:#17312acc;color:#fff;font-size:14px;padding:6px}
+.rv .foot{position:sticky;bottom:0;background:#fff;padding-block:12px;display:flex;gap:12px}.rv .foot button{min-height:60px}
+@media(prefers-reduced-motion:reduce){.sl.play>img.on{animation:none}}
+button:disabled{opacity:.45;cursor:default}
+.due{background:linear-gradient(#2b7563,#215f50);color:#fff;border-radius:18px;padding:20px;text-align:center;box-shadow:0 6px 0 #123c32,0 18px 28px -8px #123c3280}.due b{display:block;font-size:clamp(44px,15vw,64px);line-height:1.05;letter-spacing:-.05em}
+ul{margin:0;padding:0;list-style:none}li{padding:5px 0;border-bottom:1px solid var(--line)}
+@media(max-width:760px){#app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}#right{order:-1;position:relative;inset:auto;height:40vh;padding:14px 16px 30px;gap:10px;background:radial-gradient(ellipse at 50% 40%,#3a8570,#215f50 55%,#123c32)}#cv{touch-action:pan-y}#cap b{font-size:20px}#cap{font-size:14px}#app.pay #right{height:25vh}#app.pay #view{gap:16px}#left{margin:-18px 0 0;border-radius:22px 22px 0 0;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head><body>
+<script>
+// Sales history for this copy of the page: kept on this device, in the browser's own storage.
+{const K='closing-data',read=()=>{try{return JSON.parse(localStorage[K]||'{}')}catch(e){return{}}},subs=[];
+const snap=(S,k)=>({id:k.split('/').pop(),exists:k in S,data:()=>S[k]});
+const tell=()=>{const S=read();for(const [c,f] of subs)f({docs:Object.keys(S).filter(k=>k.startsWith(c+'/')).sort((a,b)=>(S[b].at||0)-(S[a].at||0)).map(k=>snap(S,k))})};
+const write=f=>{const S=read();f(S);localStorage[K]=JSON.stringify(S);tell()};
+const db={doc:k=>({get:async()=>snap(read(),k),set:async v=>write(S=>{S[k]=JSON.parse(JSON.stringify(v))}),delete:async()=>write(S=>{delete S[k]})}),collection:c=>{const q={orderBy:()=>q,limit:()=>q,onSnapshot:f=>{subs.push([c,f]);setTimeout(tell)}};return q}};
+window.claude={use:async n=>n==='db'?db:null};
+// The iPad's QR code hands the family's name to the phone after the "~"; it never reaches a server.
+const pass=()=>{const m=/^(#pay-[a-z0-9]+-\d+-\d+-([a-z0-9]+))~(.*)$/.exec(location.hash);if(!m)return;try{const [name,date,time]=decodeURIComponent(m[3]).split('|');write(S=>{S['sessions/'+m[2]]={name,date,time}})}catch(e){}history.replaceState(null,'',m[1])};
+pass();addEventListener('hashchange',pass,true);
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}
+</script>
+<div id="app">
+<main id="left"><div id="top"><button id="logo" aria-label="Photography Concierge, finish this session">photography<span>concierge</span></button><div id="who"></div></div><div id="view" aria-live="polite"></div><div id="nav"><button id="back">Back</button><button id="next" class="go"></button></div></main>
+<section id="right" aria-label="Photos in this session"><canvas id="cv" aria-hidden="true"></canvas><div id="mos" aria-hidden="true"></div><div id="cap"></div></section>
+</div>
+<input id="fdir" type="file" accept="image/*" webkitdirectory multiple hidden><input id="fimg" type="file" accept="image/*" multiple hidden>
+<section id="stage" aria-label="Your photos and packages" hidden><div id="tiles" aria-hidden="true"></div><div id="deck"></div></section>
+<script src="three.min.js"></script>
+<script src="qrcode.js"></script>
+<script>
+{
+const FEE=30, ALL=1e9, PAGE=location.origin+location.pathname;
+const P=[
+ {id:'dream',s:'All photos, 11×14 book, app, 11×14 wall print, $350 credit',n:'Dream',cap:ALL,p:1995,cr:350,inc:['All high-res digital photographs','Photo book 11×14','Custom mobile app','Metal or canvas print 11×14','$350 print credit','Video slideshow'],why:'$400 more than Platinum: a larger 11×14 book, an 11×14 metal or canvas print, and $50 more print credit.'},
+ {id:'platinum',s:'All photos, 10×8 book, app, $300 credit',n:'Platinum',cap:ALL,p:1595,cr:300,inc:['All high-res digital photographs','Photo book 10×8','Custom mobile app','$300 print credit','Video slideshow'],why:'$300 more than the Digital Collection, and it includes $300 in print credit. The photo book and mobile app come on top.'},
+ {id:'all',s:'All photos in high resolution, video slideshow',n:'Digital Collection',dig:1,cap:ALL,p:1295,inc:['All high-res digital photographs','Video slideshow'],why:'Every photograph from your session, plus the video slideshow.'},
+ {id:'gold',s:'50 photos, $250 credit, video slideshow',n:'Gold',cap:50,p:1095,cr:250,inc:['50 high-res digital photographs','$250 print credit','Video slideshow'],why:'$95 more than 50 digital photographs, with $250 in print credit.'},
+ {id:'d50',s:'Digital, $20 per image, video slideshow',n:'50 digital photographs',dig:1,cap:50,p:1000,inc:['50 high-res digital photographs','Video slideshow'],why:'$20 per image, with the video slideshow.'},
+ {id:'silver',s:'35 photos, $100 credit',n:'Silver',cap:35,p:895,cr:100,inc:['35 high-res digital photographs','$100 print credit'],why:'35 photographs with $100 in print credit.'},
+ {id:'d40',s:'Digital, $22 per image',n:'40 digital photographs',dig:1,cap:40,p:880,inc:['40 high-res digital photographs'],why:'$22 per image.'},
+ {id:'d30',s:'Digital, $25 per image',n:'30 digital photographs',dig:1,cap:30,p:750,inc:['30 high-res digital photographs'],why:'$25 per image.'}];
+const $=id=>document.getElementById(id), usd=v=>'$'+v.toLocaleString('en-US'), cents=v=>'$'+v.toFixed(2);
+const cover=n=>P.filter(k=>k.dig&&k.cap>=n).sort((a,b)=>a.p-b.p)[0];
+const s={step:0,n:42,t:230,got:42,pick:null,past:[],amt:0,tip:null,tipk:'',direct:false,sid:'',rec:null,msg:'',name:'',date:'',time:'',lit:false,want:{all:true},seen:null,idx:0,play:true,tab:-1};
+const newId=()=>'s'+Date.now().toString(36),esc=v=>String(v??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`),val=v=>Number(v)||0;
+// Sales history, kept in the page's own database: one document per session in "sales".
+let db=null,rows=[],dbs='wait';
+const fam=n=>{n=String(n||'').trim();return!n?'':/famil|&| and /i.test(n)?n:n+' family'},the=n=>{const f=fam(n);return/ family$/i.test(f)&&!/^the /i.test(f)?'The '+f:f};
+const day=d=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||'');return m?new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}):''};
+const hour=t=>{const m=/^(\d\d):(\d\d)/.exec(t||'');return m?new Date(2000,0,1,+m[1],+m[2]).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):''};
+const when=(d,t)=>[day(d),hour(t)].filter(Boolean).join(', ');
+const NAME=id=>id==='none'?'Did not buy':id==='other'?'Other sale':(P.find(k=>k.id===id)||{n:'Sale'}).n;
+const money=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2}),r2=v=>Math.round(v*100)/100,num=t=>{const v=parseFloat(String(t).replace(/[^0-9.]/g,''));return v>0?r2(Math.min(v,99999)):0};
+let G=null;
+// The pitch always leads to the digital package that holds the whole session.
+const rec=()=>cover(s.t);
+try{const o=JSON.parse(localStorage.closer3||'{}');for(const k of ['name','date','time'])if(typeof o[k]==='string')s[k]=o[k];if(o.t>0&&o.n>0&&o.n<=o.t&&o.t<=600){s.n=o.n;s.t=o.t}}catch(e){}
+const ph=n=>n===1?'1 photo':n+' photos';
+let order=[];
+const build=()=>{let r=7;order=Array.from({length:s.t},(_,i)=>i);for(let i=s.t-1;i>0;i--){r=(r*16807)%2147483647;const j=r%(i+1);[order[i],order[j]]=[order[j],order[i]]}
+ if(G)G.layout();else{$('mos').innerHTML='<i></i>'.repeat(s.t);fit()}};
+const fit=()=>{if(G)return;const w=$('mos').clientWidth,h=$('mos').clientHeight;let best=0;for(let c=1;c<=s.t;c++)best=Math.max(best,Math.min(w/c,h/Math.ceil(s.t/c)*1.5));best=Math.floor(best*10)/10-.1;
+ for(const e of $('mos').children){e.style.width=best+'px';e.style.height=best/1.5+'px'}};
+const paint=()=>{const k=P.find(x=>x.id===s.pick),base=cover(s.n),full=cover(s.t);
+ const got=s.step<2?s.n:s.step<4||s.step===14?s.t:Math.min(k.cap,s.t);
+ s.got=got;if(G)G.cue();[...$('mos').children].forEach((e,i)=>{const r=order[i];e.className=r<s.n?'a':r<got?'b':''});
+ const c=[['#fff',Math.min(s.n,got),'chosen']];if(got>s.n)c.push(['var(--mint)',got-s.n,'more included']);if(s.t>got)c.push(['#ffffff40',s.t-got,'not included']);
+ $('cap').innerHTML=c.map(x=>`<div><b>${x[1]}</b><span style="--c:${x[0]}">${x[2]}</span></div>`).join('')};
+const field=(id,l,v)=>`<div class="field"><label for="${id}">${l}</label><div class="step"><button data-f="${id}" data-d="-1" aria-label="Fewer: ${l}">−</button><input id="${id}" type="number" inputmode="numeric" min="1" max="600" value="${v}"><button data-f="${id}" data-d="1" aria-label="More: ${l}">+</button></div></div>`;
+const bar=(l,v,m,on)=>`<div class="bar ${on?'on':''}"><div><span>${l}</span><b>${cents(v)}</b></div><i style="width:calc((100% - 11px)*${v/m})"></i></div>`;
+const ready=()=>{$('next').disabled=s.step===8?!s.amt:s.step===9?s.tip===null:s.step===12?!s.rec.result:false};
+const pics2=n=>n===1?'1 photo':`${n} photos`,out=k=>Math.max(0,s.t-k.cap);
+// Why a package is or is not enough for this family, in their own numbers.
+const reason=k=>{if(k.id!=='all')return k.why+(out(k)?` It leaves ${pics2(out(k))} out.`:'');const b=cover(s.n),low=b.id==='all'?P.find(x=>x.id==='d50'):b;return`Every photo from your session, for ${usd(k.p-low.p)} more than the ${low.cap}-photo package. Nothing is left out.`};
+const nm=k=>k.id==='all'?'Digital Collection':k.dig?`${k.cap}-photo package`:k.n;
+// The client's photos. They are read from the card or folder and stay in this browser: nothing is uploaded.
+const PH=[];let total=0,job=0,tmr=0,ldText='No photos yet. The screens use drawings until you add them.';
+const yes=()=>PH.filter(p=>p.v===1).length,stat=t=>{ldText=t;const e=$('ld');if(e)e.textContent=t};
+const drop=()=>{job++;for(const p of PH){URL.revokeObjectURL(p.big);URL.revokeObjectURL(p.small)}PH.length=0;total=0;stat('No photos yet. The screens use drawings until you add them.');if(G)G.demo()};
+const shrink=(im,max,q)=>new Promise((ok,no)=>{const f=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*f));c.height=Math.max(1,Math.round(im.naturalHeight*f));c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(b=>{c.width=c.height=0;b?ok(URL.createObjectURL(b)):no(Error('encode'))},'image/jpeg',q)});
+const load=async list=>{const L=[...list].filter(f=>!f.name.startsWith('.')&&/\.(jpe?g|png|webp|heic|heif)$/i.test(f.name)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+ if(!L.length){stat('No JPEG, PNG or HEIC photos found there. Camera RAW files cannot be shown.');return}
+ drop();const id=job,use=L.slice(0,600);total=use.length;s.idx=0;let bad=0;
+ const count=()=>{s.t=Math.max(1,total);s.n=Math.min(s.n,s.t);keep();build();paint();if(s.step===0){$('t').value=s.t;$('n').value=s.n}};count();
+ for(const f of use){const u=URL.createObjectURL(f),im=new Image();
+  try{im.src=u;await im.decode();const big=await shrink(im,2000,.86),small=await shrink(im,360,.8);if(id!==job){URL.revokeObjectURL(big);URL.revokeObjectURL(small);return}
+   PH.push({name:f.name,big,small,v:0});if(G)G.photo(PH.length-1,im);if(s.step===16||s.step===15)label()}catch(e){bad++}finally{URL.revokeObjectURL(u);im.src=''}
+  if(id!==job)return;stat(`Preparing ${PH.length+bad} of ${total} photos. You can start now.`)}
+ total=PH.length;if(!total){stat('These photos could not be opened here.');return}
+ if(bad)count();if(G)G.cells(total);stat(`${total} photos ready${bad?`, ${bad} could not be opened`:''}${L.length>600?', the first 600 of the folder':''}. They stay on this device.`)};
+// Slideshow (15) and selection (16) share one full-screen player; 17 is the review, where a photo can be brought back.
+const label=()=>{const p=PH[s.idx],e=$('pos');if(!p||!e)return;e.textContent=`${s.idx+1} of ${total||PH.length}${s.step===16?`, ${yes()} chosen`:''}`;if(s.step===16){$('by').setAttribute('aria-pressed',p.v===1);$('bn').setAttribute('aria-pressed',p.v===-1)}};
+const slide=()=>{const p=PH[s.idx],a=$('sa'),b=$('sb');if(!p||!a)return;const nx=a.className==='on'?b:a,old=nx===a?b:a;nx.src=p.big;nx.alt=`Photo ${s.idx+1}`;nx.className='on';old.className='';old.alt='';label()};
+const clock=()=>{clearInterval(tmr);if(s.step===15&&s.play)tmr=setInterval(()=>go(1),4500)};
+const go=d=>{const n=PH.length,i=s.idx+d;if(s.step===16&&i>=n)return to(17);s.idx=(i+n)%n;slide()};
+const vote=v=>{const p=PH[s.idx];p.v=v;label();const at=s.idx;setTimeout(()=>{if(s.step===16&&s.idx===at)go(1)},260)};
+const playerView=()=>{const sel=s.step===16;return`<img id="sa" alt=""><img id="sb" alt=""><div class="row2"><div class="tag"><b>${s.name?esc(the(s.name)):'Your photos'}</b><span id="pos"></span></div><div class="pills"><button data-act="back">Back</button>${sel?'<button data-act="review">Review</button>':'<button data-act="choose">Choose your photos</button>'}</div></div><div class="ctl"><button data-act="prev">Previous</button>${sel?'<button class="no" id="bn" data-act="no">No, thanks</button><button class="yes" id="by" data-act="yes">I want it</button>':`<button data-act="play" id="bp">${s.play?'Pause':'Play'}</button>`}<button data-act="next">Next</button></div>`};
+const reviewView=()=>{const T=[[1,'Chosen'],[-1,'Set aside'],[0,'Not decided']],c=v=>PH.filter(p=>p.v===v).length,y=c(1);
+ return`<div class="row2"><h1>Your selection</h1><div class="pills"><button data-act="back">Back</button></div></div><div class="chips">${T.map(([v,l])=>`<button data-act="tab" data-k="${v}" aria-pressed="${s.tab===v}">${l}: ${c(v)}</button>`).join('')}</div><p class="mut">${s.tab===1?'Tap a photo to set it aside.':'Tap a photo to add it to your selection.'}</p><div class="grid">${PH.map((p,i)=>p.v===s.tab?`<button data-act="flip" data-k="${i}"><img src="${p.small}" alt="Photo ${i+1}"><span>${s.tab===1?'Remove':'I want it'}</span></button>`:'').join('')}</div><div class="foot"><button class="go" data-act="done" ${y?'':'disabled'}>${y?`Continue with ${ph(y)}`:'Choose at least one photo'}</button></div>`};
+// Screen 1: the photo wall. Lit tiles are the share of the session the client chose.
+let wallKey='';
+const wall=()=>{const w=innerWidth,h=innerHeight,N=Math.min(s.t,81),cols=Math.max(w>760?3:4,Math.round(Math.sqrt(N*w/h/1.5))),rows=Math.ceil(N/cols),M=s.t>81?cols*rows:N,key=[s.n,s.t,w,h,PH.length,yes(),job].join();
+ if(key!==wallKey){wallKey=key;const rk=Array.from({length:M},(_,i)=>i);let q=17;for(let i=M-1;i>0;i--){q=q*16807%2147483647;const j=q%(i+1);[rk[i],rk[j]]=[rk[j],rk[i]]}
+  // Chosen photos take the spots that the cards leave in view.
+  const clear=i=>{const x=(i%cols+.5)/cols,y=(Math.floor(i/cols)+.5)/rows;return y<.56&&(y>.2||x>.6)},spot=[...rk].sort((a,b)=>clear(b)-clear(a));spot.forEach((i,j)=>{rk[i]=j});
+  const lit=s.n===s.t?M:Math.max(1,Math.min(M-1,Math.round(s.n/s.t*M)));
+  $('tiles').style.cssText=`grid-template-columns:repeat(${cols},minmax(0,1fr));grid-template-rows:repeat(${rows},minmax(0,1fr))`;
+  const Y=PH.filter(p=>p.v===1),O=PH.filter(p=>p.v!==1),pool=k=>{const A=Y.length?(k<lit?Y:O.length?O:Y):PH,j=Y.length&&k>=lit?k-lit:k,z=Y.length?(k<lit?lit:M-lit):M;return A[A.length>z?Math.floor(j*A.length/z):j%A.length].small};
+  $('tiles').innerHTML=rk.map((k,i)=>`<img alt="" src="${PH.length?pool(k):`p${(i*3+Math.floor(i/cols))%5+1}.svg`}" data-mine="${k<lit?1:''}" style="transition-delay:${(i%cols)*.07}s">`).join('')}
+ for(const e of $('tiles').children)e.className=s.lit||e.dataset.mine?'on':''};
+const wallView=()=>{const base=cover(s.n),full=cover(s.t),only=base===full&&full.id!=='all',low=base===full?P.find(k=>k.id==='d50'):base;
+ const d=full.p-low.p,lost=s.t-low.cap,left=s.t-s.n,drop=Math.max(0,s.n-low.cap),e=d/lost,deal=e<low.p/Math.min(s.n,low.cap),each=e%1?`less than ${usd(Math.ceil(e))}`:usd(e),on=s.lit||only;
+ const title=on?`All ${s.t} come home with you.`:left?`You chose ${s.n}. The other ${left===1?'one is':left+' are'} still here.`:`You chose all ${ph(s.t)}.`;
+ const top=`<div class="row2"><div class="say2"><button data-act="finish" aria-label="Finish this session">${s.name?esc(the(s.name)):'Photography Concierge'}</button><h1>${title}</h1></div><div class="pills"><button data-act="back">Back</button><button data-act="packs">See packages</button></div></div>`;
+ const a=only?'':`<section class="low"><h2>${nm(low)}</h2><div class="big">${usd(low.p)}</div><p>${drop?`You would give up ${drop} of the photos you chose${left?`, and the other ${left} too`:''}.`:`Keeps your ${s.n}. You lose ${pics2(lost)}.`}</p><button data-act="${s.lit?'dim':'low'}" data-k="${low.id}">${s.lit?`Show only my ${s.n}`:`Stay with ${low.cap}`}</button></section>`;
+ const b=`<section class="all" data-act="${on?'':'light'}"><h2>${nm(full)}${only?'':`<span>${deal?'only ':''}${usd(d)} more</span>`}</h2><div class="big">${usd(full.p)}</div><p>All ${ph(s.t)} in high resolution. ${only||!left?'Nothing is left out.':`That is ${left} more than you chose${deal&&!drop?`, for ${each} each`:''}.`}${low.cap<50&&full.cap>=50&&!only?' The video slideshow is included.':''}</p><button class="go" data-act="${on?'take':'light'}" data-k="${full.id}">${on?`Take home all ${s.t}`:`Show me all ${s.t}`}</button></section>`;
+ return`${top}<div class="two">${a}${b}</div>`};
+// Screen 5: the client says what they want, and the cheapest package that has it all is the match.
+const WANTS=[['all','Every photo'],['book','A photo book'],['app','A mobile app'],['credit','Print credit'],['wall','A print for the wall']];
+const has=(k,w)=>w==='all'?k.cap>=s.t:w==='credit'?!!k.cr:w==='wall'?k.id==='dream':k.id==='dream'||k.id==='platinum';
+const packsView=()=>{const fits=k=>k.cap>=s.n&&WANTS.every(([w])=>!s.want[w]||has(k,w)),best=P.filter(fits).sort((a,b)=>a.p-b.p)[0],cur=P.find(k=>k.id===s.seen)||best;
+ const note=k=>{const no=WANTS.filter(([w])=>w!=='all'&&s.want[w]&&!has(k,w)).map(x=>x[1].toLowerCase());return k.cap<s.n?`Too small for the ${s.n} you chose`:out(k)?`Leaves ${pics2(out(k))} out`:no.length?'Does not include '+no.join(', '):k===best?'Best match for what you want':'Has everything you want, and more'};
+ return`<div id="pl"><button data-act="back">Back to your photos</button><h1>What would you like to take home?</h1><div class="chips">${WANTS.map(([w,l])=>`<button data-act="want" data-k="${w}" aria-pressed="${!!s.want[w]}">${l}</button>`).join('')}</div><div>${P.map(k=>`<button class="pr ${fits(k)?'fit':''}" data-act="see" data-k="${k.id}" aria-pressed="${k===cur}"><b>${k.dig&&k.id!=='all'?k.cap+' photos':k.n}</b><span>${k.s}<i>${note(k)}</i></span><b>${usd(k.p)}</b></button>`).join('')}</div></div><div id="pn"><div>${cur===best?`Best match${s.name?' for '+esc(the(s.name)).replace(/^The /,'the '):' for you'}`:'You are looking at'}</div><div><h2>${nm(cur)}</h2><div class="big">${usd(cur.p)}</div><p>${reason(cur)}</p></div><ul>${cur.inc.map(x=>`<li>${x.replace(/^All /,`All ${s.t} `)}</li>`).join('')}<small>Plus ${usd(FEE)} for production and shipping</small></ul><button data-act="take" data-k="${cur.id}">Choose ${nm(cur)}</button></div>`};
+const FULL={1:['',wallView],5:['pk',packsView],15:['sl',playerView],16:['sl',playerView],17:['rv',reviewView]};
+const stage=()=>{const f=FULL[s.step];clearInterval(tmr);$('stage').hidden=!f;$('app').inert=!!f;if(!f)return;$('tiles').hidden=s.step!==1;$('deck').className=f[0]+(s.step===15&&s.play?' play':'');$('deck').innerHTML=f[1]();if(s.step===1)wall();if(s.step===15||s.step===16){slide();clock()}};
+const formView=()=>{const r=s.rec;return`<h1>How did it go?</h1><div class="form"><label class="f" for="r-result">Result<select id="r-result"><option value="">Choose</option>${['all','dream','platinum','gold','d50','silver','d40','d30','other','none'].map(x=>`<option value="${x}" ${x===r.result?'selected':''}>${x==='none'?'Did not buy':'Sold: '+NAME(x)}</option>`).join('')}</select></label><label class="f" for="r-name">Family name<input id="r-name" maxlength="60" autocomplete="off" value="${esc(r.name)}"></label><label for="r-date">Session date<input id="r-date" type="date" value="${esc(r.date)}"></label><label for="r-time">Session time<input id="r-time" type="time" value="${esc(r.time)}"></label><label for="r-seen">Photos seen<input id="r-seen" inputmode="numeric" autocomplete="off" value="${esc(r.seen)}"></label><label for="r-chosen">Photos chosen<input id="r-chosen" inputmode="numeric" autocomplete="off" value="${esc(r.chosen)}"></label>${r.result==='none'?'':`<label for="r-amount">Amount, before tip<input id="r-amount" inputmode="decimal" autocomplete="off" value="${esc(r.amount)}"></label><label for="r-tip">Tip<input id="r-tip" inputmode="decimal" autocomplete="off" value="${esc(r.tip)}"></label>`}<label class="f" for="r-note">Note<input id="r-note" maxlength="300" autocomplete="off" placeholder="What the client said" value="${esc(r.note)}"></label></div><p class="mut" id="msg" role="status">${esc(s.msg)}</p>${yes()&&r.id===s.sid?`<button id="names">Copy the ${yes()} chosen file names</button>`:''}${rows.some(x=>x.id===r.id)?'<button id="del">Delete this record</button>':''}`};
+const histView=()=>{const sold=rows.filter(r=>r.result!=='none'),every=sold.filter(r=>['all','platinum','dream'].includes(r.result)),sum=f=>sold.reduce((a,r)=>a+val(r[f]),0);
+ return`<h1>Sales history</h1>${rows.length?`<div class="stats"><div><b>${sold.length} of ${rows.length}</b>clients bought</div><div><b>${every.length}</b>took every photo</div><div><b>${money(r2(sum('amount')))}</b>in sales, plus ${money(r2(sum('tip')))} in tips</div></div><div>${rows.map(r=>`<button class="row" data-row="${esc(r.id)}"><b>${r.name?esc(the(r.name))+': ':''}${esc(NAME(r.result))}</b><b>${r.result==='none'?'':money(r2(val(r.amount)))}</b><span>${new Date(val(r.at)).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}${r.chosen&&r.seen?`, chose ${val(r.chosen)} of ${val(r.seen)}`:''}</span><span>${val(r.tip)?money(r2(val(r.tip)))+' tip':''}</span>${r.note?`<span class="w">${esc(r.note)}</span>`:''}</button>`).join('')}</div>`:`<p class="say">${dbs==='ok'?'No sessions saved yet. When a session ends, save the result here, sold or not.':dbs==='wait'?'Loading your history.':'The history cannot be reached here.'}</p>`}<button id="add">Add a result</button>`};
+const render=()=>{
+ const base=cover(s.n),full=cover(s.t),same=base===full,left=s.t-s.n;let h='',next='Next';
+ if(s.step===0){h=`<h1>New session</h1><div class="form"><label class="f" for="c-name">Family name<input id="c-name" maxlength="60" autocomplete="off" autocapitalize="words" placeholder="Smith" value="${esc(s.name)}"></label><label for="c-date">Session date<input id="c-date" type="date" value="${esc(s.date)}"></label><label for="c-time">Session time<input id="c-time" type="time" value="${esc(s.time)}"></label></div><div class="field"><div style="flex:1 1 200px"><b>Client photos</b><div class="mut" id="ld" role="status">${ldText}</div></div><div class="step" id="picks"><button id="pdir">Folder</button><button id="pimg">Photos</button></div></div>${field('n','Photos chosen',s.n)}${field('t','Photos in the session',s.t)}${innerWidth<=760?'<button id="paygo">Take a payment</button>':''}<button id="hist">Sales history</button>`;next='Start'}
+ if(s.step===14){const w=when(s.date,s.time);h=`<h1>Welcome, ${esc(fam(s.name))}.</h1><p class="say">These are your ${ph(s.t)}${w?`, from your session on ${w}`:''}. Each print you see is one of them.</p>`;next=PH.length?'See your photos':'See your selection'}
+ if(s.step===6){const k=P.find(x=>x.id===s.pick),r=rec(),more=s.t-k.cap;
+  h=`<h1>${k.n}</h1><ul>${k.inc.map(x=>`<li>${x}</li>`).join('')}</ul><div><div class="bar"><div><span>Package</span><b>${usd(k.p)}</b></div><div><span>Production and shipping</span><b>${usd(FEE)}</b></div></div></div><div class="sum"><b>Total</b><div class="price">${usd(k.p+FEE)}</div></div>`+(r.p>k.p?`<div class="up"><b>Take all ${s.t} for ${usd(r.p-k.p)} more</b><span>${more>0?`${r.n} adds the ${more} photo${more===1?'':'s'} left out.`:`${r.n} holds your whole session.`}${k.cr?` It does not include the ${usd(k.cr)} print credit from ${k.n}.`:''}</span><button id="swap">Switch to ${r.n}</button></div>`:'');next='Continue to payment'}
+ if(s.step===7){const k=P.find(x=>x.id===s.pick),url=`${PAGE}#pay-${k.id}-${s.n}-${s.t}-${s.sid}~${encodeURIComponent([s.name,s.date,s.time].join('|'))}`;let code='';
+  try{const q=qrcode(0,'M');q.addData(url);q.make();code=q.createSvgTag({cellSize:4,margin:0,scalable:true}).replace(/black/g,'#123c32')}catch(e){}
+  h=`<h1>Ready to pay</h1><p>Your photographer scans this code to take the payment on the phone.</p>${code?`<div id="qr" role="img" aria-label="QR code for the phone checkout">${code}</div>`:`<p><a href="${url}">Open the phone checkout</a></p>`}<div class="sum"><b>${k.n}</b><div class="price">${usd(k.p+FEE)}</div></div>`;next='Finish session'}
+ const k8=P.find(x=>x.id===s.pick),label=!s.direct&&k8&&s.amt===k8.p+FEE?k8.n:'Photography session';
+ if(s.step===8){h=`<h1>Amount</h1><label class="amt" for="amt">$<input id="amt" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="${s.amt||''}" aria-label="Amount before tip"></label>${s.direct?'<p class="mut">Enter the amount before the tip.</p>':`<p class="mut">${k8.n} ${usd(k8.p)}, plus ${usd(FEE)} production and shipping.</p>`}`;next='Hand to client'}
+ if(s.step===9){h=`<h1>Add a tip for your photographer?</h1><div class="tips">${[15,18,20].map(v=>`<button data-tip="${v}" aria-pressed="${s.tipk===String(v)}"><b>${v}%</b>${money(r2(s.amt*v/100))}</button>`).join('')}<button class="w" data-tip="other" aria-pressed="${s.tipk==='other'}">Other amount</button><button class="w" data-tip="none" aria-pressed="${s.tipk==='none'}">No tip</button></div>${s.tipk==='other'?`<label class="amt" for="tipc">$<input id="tipc" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="${s.tip||''}" aria-label="Tip amount"></label>`:''}<div class="sum"><b>Total</b><div class="price" id="tot">${money(r2(s.amt+(s.tip||0)))}</div></div>`;next='Confirm'}
+ if(s.step===10){h=`<div class="bar"><div><span>${label}</span><b>${money(s.amt)}</b></div><div><span>Tip</span><b>${s.tip?money(s.tip):'None'}</b></div></div><div class="due">Total to charge<b>${money(r2(s.amt+s.tip))}</b></div><p class="mut">Charge this total in the Square app, with tipping turned off there so the client is not asked twice.</p>`;next='Payment received'}
+ if(s.step===11){h=`<h1>Thank you${s.name?', '+esc(fam(s.name)):''}.</h1><p>${s.direct?'We loved photographing you.':k8.cap>=s.t?`All ${s.t} photographs from your session are included.`:`Your ${k8.cap} photographs are included.`}</p><p class="mut" id="msg" role="status">${esc(s.msg)}</p>`;next='New payment'}
+ if(s.step===12){h=formView();next='Save result'}
+ if(s.step===13){h=histView();next='New client'}
+ $('who').innerHTML=s.name&&s.step&&s.step<12?`<b>${esc(the(s.name))}</b>${when(s.date,s.time)}`:'';
+ $('view').innerHTML=h;$('next').textContent=next;$('back').hidden=s.step===0||s.step===11||(s.step===8&&!s.past.length);$('app').className=s.step>7?'pay':'';$('cap').hidden=s.step===12||s.step===13||s.step===14||(s.direct&&s.step>7);ready();paint();stage()};
+const keep=()=>{try{localStorage.closer3=JSON.stringify({n:s.n,t:s.t,name:s.name,date:s.date,time:s.time})}catch(e){}};
+const set=(f,v,re)=>{v=Math.max(1,Math.min(600,Math.round(v)||1));s[f]=v;if(f==='n'&&s.n>s.t)s.t=s.n;if(f==='t'&&s.t<s.n)s.n=s.t;
+ for(const k of ['n','t'])if(re||k!==f)$(k).value=s[k];keep();build();paint()};
+const show=x=>{s.step=x;if(x===1)s.lit=false;if(x===5)s.seen=null;if(x===15)s.idx=0;if(x===15||x===16)s.idx=Math.min(s.idx,Math.max(0,PH.length-1));if(x<4)s.pick=cover(s.t).id;if(x===4)s.pick=rec().id;render();scrollTo(0,0);
+ if(!calm)$(FULL[x]?'deck':'view').animate([{opacity:0,transform:'perspective(1100px) rotateY(-16deg) translateZ(-60px)'},{opacity:1,transform:'none'}],{duration:480,easing:'cubic-bezier(.2,.8,.2,1)'})};
+const to=x=>{s.past.push(s.step);show(x)};
+const direct=()=>{s.name=s.date=s.time='';s.sid=newId();s.direct=true;s.amt=0;s.tip=null;s.tipk=''};
+const say=t=>{s.msg=t;const m=$('msg');if(m)m.textContent=t};
+const edit=r=>{s.rec={id:r.id,at:r.at,seen:r.seen??'',chosen:r.chosen??'',result:r.result||'',amount:r.amount??'',tip:r.tip??'',note:r.note||'',name:r.name||'',date:r.date||'',time:r.time||'',tip0:r.tip??''};s.msg='';to(12)};
+const finish=()=>{const old=rows.find(r=>r.id===s.sid),k=s.step===6||s.step===7?P.find(x=>x.id===s.pick):null;edit(old||{name:s.name,date:s.date,time:s.time,id:s.sid||newId(),at:Date.now(),seen:s.t,chosen:s.n,result:k?k.id:'',amount:k?k.p+FEE:''})};
+// Merge over what the other device may have saved for the same session.
+const store=async(id,f,c='sales')=>{if(!db)throw 0;const d=db.doc(c+'/'+id),o=await d.get();await d.set({...(o.exists?o.data():{}),...f})};
+const wipe=()=>{drop();s.want={all:true};s.sid=s.name=s.date=s.time='';keep()};
+let busy=false;
+const save=async()=>{if(busy)return;const r=s.rec,no=r.result==='none',int=v=>Math.round(num(v))||null;busy=true;say('Saving.');
+ const f={at:val(r.at)||Date.now(),seen:int(r.seen),chosen:int(r.chosen),result:r.result,amount:no?0:num(r.amount),note:String(r.note).trim(),name:String(r.name).trim(),date:r.date,time:r.time};if(no)f.tip=0;else if(r.tip!==r.tip0)f.tip=num(r.tip);
+ try{await store(r.id,f);wipe();s.past=[];s.msg='';show(13)}catch(e){say('Not saved. This device may be out of storage.')}busy=false};
+const received=()=>{const f={at:Date.now(),result:s.direct?'other':s.pick,amount:s.amt,tip:s.tip||0};if(!s.direct){f.seen=s.t;f.chosen=s.n;if(s.name)Object.assign(f,{name:s.name,date:s.date,time:s.time})}s.msg='';to(11);store(s.sid,f).then(()=>say('Saved.'),()=>say('This sale was not added to the history.'))};
+$('next').onclick=()=>{if(s.step===0&&!s.sid)s.sid=newId();
+ if(s.step===11){direct();s.past=[];show(8)}else if(s.step===7)finish();else if(s.step===10)received();else if(s.step===12)save();else if(s.step===13){s.past=[];wipe();show(0)}else if(s.step===0&&fam(s.name))to(14);else if(s.step===14||s.step===0)to(PH.length?15:1);else if(s.step===6){to(7);if(s.name)store(s.sid,{name:s.name,date:s.date,time:s.time},'sessions').catch(()=>{})}else to(s.step+1)};
+$('stage').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const k=b.dataset.k,keepFocus=()=>{stage();const f=k&&[...$('stage').querySelectorAll('button')].find(x=>x.dataset.k===k);if(f)f.focus({preventScroll:true})};
+ switch(b.dataset.act){case'back':return show(s.past.pop()||0);case'packs':return to(5);case'finish':return finish();case'light':s.lit=true;return stage();case'dim':s.lit=false;return stage();case'want':s.want={...s.want,[k]:!s.want[k]};s.seen=null;return keepFocus();case'see':s.seen=k;return keepFocus();case'prev':return go(-1);case'next':return go(1);case'play':s.play=!s.play;$('bp').textContent=s.play?'Pause':'Play';$('deck').classList.toggle('play',s.play);return clock();case'choose':{const i=PH.findIndex(p=>!p.v);s.idx=i<0?0:i;return to(16)}case'yes':return vote(1);case'no':return vote(-1);case'review':return to(17);case'tab':s.tab=+k;return keepFocus();case'flip':PH[k].v=s.tab===1?-1:1;return stage();case'done':s.n=yes();s.t=Math.max(total,PH.length);keep();build();return to(1);
+ case'low':case'take':to(6);s.pick=k;render()}});
+addEventListener('keydown',e=>{if(s.step!==15&&s.step!==16)return;const k=e.key;if(k==='ArrowRight')go(1);else if(k==='ArrowLeft')go(-1);else if(s.step===16&&k==='ArrowUp')vote(1);else if(s.step===16&&k==='ArrowDown')vote(-1);else return;e.preventDefault()});
+let sw=null;$('stage').addEventListener('pointerdown',e=>{sw=(s.step===15||s.step===16)&&!e.target.closest('button')?[e.clientX,e.clientY]:null});
+$('stage').addEventListener('pointerup',e=>{if(!sw)return;const x=e.clientX-sw[0],y=e.clientY-sw[1];sw=null;if(Math.abs(x)>50&&Math.abs(x)>Math.abs(y))go(x<0?1:-1);else if(s.step===16&&Math.abs(y)>70)vote(y<0?1:-1)});
+for(const i of ['fdir','fimg'])$(i).addEventListener('change',e=>{const l=[...e.target.files];e.target.value='';load(l)});
+addEventListener('resize',()=>{if(s.step===1)wall()});
+$('logo').onclick=()=>{if((s.step>0&&s.step<8)||s.step===14)finish()};
+$('back').onclick=()=>show(s.past.pop()||0);
+$('view').addEventListener('input',e=>{const i=e.target.id;if(i.startsWith('c-')){s[i.slice(2)]=e.target.value;keep()}if(i.startsWith('r-')&&i!=='r-result')s.rec[i.slice(2)]=e.target.value;if(i==='amt'){s.amt=num(e.target.value);s.tip=null;s.tipk='';ready()}if(i==='tipc'){s.tip=num(e.target.value)||null;$('tot').textContent=money(r2(s.amt+(s.tip||0)));ready()}});
+$('view').addEventListener('click',e=>{const id=e.target.id,rw=e.target.closest('[data-row]');if(id==='hist')return to(13);if(id==='pdir')return $('fdir').click();if(id==='pimg')return $('fimg').click();if(id==='names'){const l=PH.filter(p=>p.v===1).map(p=>p.name).join('\n');navigator.clipboard.writeText(l).then(()=>say('File names copied.'),()=>say(l.replace(/\n/g,', ')));return}if(id==='add')return edit({id:newId(),at:Date.now(),seen:s.t,chosen:s.n});if(rw)return edit(rows.find(r=>r.id===rw.dataset.row));
+ if(id==='del'){if(!e.target.dataset.sure){e.target.dataset.sure=1;e.target.textContent='Tap again to delete';return}db.doc('sales/'+s.rec.id).delete().then(()=>{s.past=[];show(13)},()=>say('Not deleted. Try again.'));return}
+ if(e.target.id==='paygo'){direct();return to(8)}const tp=e.target.closest('[data-tip]');if(tp){const v=tp.dataset.tip;s.tipk=v;s.tip=v==='none'?0:v==='other'?null:r2(s.amt*v/100);render();(v==='other'?$('tipc'):document.querySelector(`[data-tip="${v}"]`)).focus();return}
+ if(e.target.id==='swap'){s.pick=rec().id;render();return scrollTo(0,0)}const b=e.target.closest('[data-f]');if(b)set(b.dataset.f,s[b.dataset.f]+ +b.dataset.d,1)});
+$('view').addEventListener('focusin',e=>{if(e.target.type==='number')e.target.select()});
+// Commit typed numbers on change so a half-typed total never clips the other field.
+$('view').addEventListener('change',e=>{if(e.target.id==='r-result'){const r=s.rec,k=P.find(x=>x.id===e.target.value);r.result=e.target.value;if(k)r.amount=k.p+FEE;render();$('r-result').focus()}if(e.target.type==='number')set(e.target.id,+e.target.value,1);});
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// 3D gallery. Falls back to the flat mosaic when WebGL or the library is missing.
+const gallery=()=>{
+ if(!window.THREE)return null;
+ const T=THREE,cv=$('cv'),MAX=600,CW=1.5,GX=1.64,GY=1.14,TAN=Math.tan(Math.PI/180*15);let R;
+ try{R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){return null}
+ R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.outputEncoding=T.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+ const sc=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.1,2000);
+ const canvas=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;return t};
+ const env=canvas(512,256,(g,w,h)=>{const q=g.createLinearGradient(0,0,0,h);q.addColorStop(0,'#dcebe5');q.addColorStop(.5,'#5f9584');q.addColorStop(1,'#16463a');g.fillStyle=q;g.fillRect(0,0,w,h);g.fillStyle='#fff';g.fillRect(60,30,110,60);g.fillRect(330,40,70,80)});
+ env.mapping=T.EquirectangularReflectionMapping;const pm=new T.PMREMGenerator(R);sc.environment=pm.fromEquirectangular(env).texture;
+ const sun=new T.DirectionalLight(0xfff3e0,1.1);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=5;sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;sc.add(sun,sun.target);
+ const floor=new T.Mesh(new T.PlaneGeometry(1,1),new T.ShadowMaterial({opacity:.4}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;sc.add(floor);
+ const rr=new T.Shape(),a=CW/2-.02,b=.48,r=.05;rr.moveTo(-a+r,-b);rr.lineTo(a-r,-b);rr.quadraticCurveTo(a,-b,a,-b+r);rr.lineTo(a,b-r);rr.quadraticCurveTo(a,b,a-r,b);rr.lineTo(-a+r,b);rr.quadraticCurveTo(-a,b,-a,b-r);rr.lineTo(-a,-b+r);rr.quadraticCurveTo(-a,-b,-a+r,-b);
+ const cg=new T.ExtrudeGeometry(rr,{depth:.05,bevelEnabled:true,bevelSize:.015,bevelThickness:.015,bevelSegments:2,curveSegments:4});cg.translate(0,0,-.025);
+ const mk=(g,m,n)=>{const o=new T.InstancedMesh(g,m,n);o.frustumCulled=false;o.instanceMatrix.setUsage(T.DynamicDrawUsage);o.castShadow=o.receiveShadow=true;sc.add(o);return o};
+ const cards=mk(cg,new T.MeshStandardMaterial({roughness:.5,envMapIntensity:.55}),MAX);
+ const pg=new T.PlaneGeometry(1.36,.86);pg.translate(0,0,.044);
+ // Every print shares one sheet of 16 by 16 pictures, so each card can carry its own photo.
+ const AW=256,AH=168,sheet=canvas(16*AW,16*AH,(g,w,h)=>{g.fillStyle='#9fc2b5';g.fillRect(0,0,w,h)}),g2=sheet.image.getContext('2d');sheet.anisotropy=8;
+ const at=new T.InstancedBufferAttribute(new Float32Array(MAX*2),2);pg.setAttribute('cell',at);
+ const pm2=new T.MeshStandardMaterial({map:sheet,roughness:.32,envMapIntensity:.6});pm2.onBeforeCompile=x=>{x.vertexShader='attribute vec2 cell;\n'+x.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\nvUv=(uv*.98+.01+cell)/16.;')};
+ const photos=mk(pg,pm2,MAX);photos.castShadow=false;
+ const put=(i,im)=>{const w=im.naturalWidth,h=im.naturalHeight,f=Math.max(AW/w,AH/h),cw=AW/f,ch=AH/f;g2.drawImage(im,(w-cw)/2,(h-ch)*.3,cw,ch,i%16*AW,Math.floor(i/16)*AH,AW,AH)};
+ const cells=n=>{n=Math.max(1,Math.min(256,n));for(let i=0;i<MAX;i++){const c=i%n;at.setXY(i,c%16,15-Math.floor(c/16))}at.needsUpdate=true;sheet.needsUpdate=true};
+ const art=[1,2,3,4,5].map(i=>{const im=new Image(600,400);im.onload=()=>{if(!PH.length)demo()};im.src=`p${i}.svg`;return im});
+ const demo=()=>{for(let i=0;i<256;i++){const im=art[(i*7+Math.floor(i/9))%5];if(im.complete&&im.naturalWidth)put(i,im)}cells(256)};
+ const photo=(i,im)=>{if(i<256)put(i,im);if(i%16===15)cells(i+1)};cells(256);
+ const hue=h=>new T.Color(h).convertSRGBToLinear(),WHITE=hue('#ffffff'),MINT=hue('#8fd0b8'),DARK=hue('#2f6f5f');
+ const rnd=i=>{const v=Math.sin(i*127.1+3.7)*43758.5453;return v-Math.floor(v)};
+ const C=Array.from({length:MAX},(_,i)=>({x:(rnd(i)-.5)*40,y:-12,z:-10,w:Math.PI,p:0,k:0,hold:0,c:DARK.clone()}));
+ let cols=1,rows=1,W=1,H=1,Rw=1,dist=10,asp=1,ring={n:1,rows:1,R:1,f:1},now=0,yaw=.5,pit=.1,dy=0,dp=0,zoom=1.15;
+ const layout=()=>{
+  const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;const wide=innerWidth>760,x0=wide?$('left').getBoundingClientRect().right:0,low=wide?90:64,fw=w-x0,fh=h-low;
+  R.setSize(w,h,false);cam.aspect=w/h;asp=fw/fh;
+  cols=Math.max(1,Math.min(s.t,Math.round(Math.sqrt(s.t*asp*GY/GX))));rows=Math.ceil(s.t/cols);W=cols*GX;H=rows*GY;Rw=Math.max(W*1.15,4);
+  const vis=Math.max(H*1.2,W*1.16/asp)*h/fh;dist=vis/(2*TAN)+1;
+  cam.setViewOffset(w,h,-x0/2,low/2,w,h);cam.far=dist*5;cam.updateProjectionMatrix();
+  const D=Math.max(W,H);sun.position.set(-D*.55,D*.9,D*1.1);const q=sun.shadow.camera;q.left=q.bottom=-D*.95;q.right=q.top=D*.95;q.near=.1;q.far=D*4;q.updateProjectionMatrix();
+  floor.position.y=-H/2-.7;floor.scale.set(D*8,D*8,1)};
+ const rings=()=>{const m=Math.max(1,s.got);ring={f:0};for(let n=Math.min(m,5);n<=m;n++){const q=Math.ceil(m/n),rad=Math.max(n*GX/6.283,.9),f=Math.min(1.5,W*.84/(2*rad+CW*.4),H*.86/(q*GY));if(f>ring.f)ring={n,rows:q,R:rad,f}}};
+ const cue=()=>{rings();for(let i=0;i<MAX;i++)C[i].hold=calm?0:now+(i%cols)/cols*.5+rnd(i)*.22};
+ const wrap=v=>{v=(v+Math.PI)%(2*Math.PI);if(v<0)v+=2*Math.PI;return v-Math.PI};
+ const o=new T.Object3D();o.rotation.order='YXZ';
+ const VIEW={0:[.34,.1,1.05],1:[-.16,.04,1],2:[.22,.07,1],4:[-.24,.09,1],5:[.18,.05,1],6:[0,.2,1.06]};
+ const tick=dt=>{
+  now+=dt;const e=calm?1:1-Math.exp(-dt*5.2),fin=s.step>=6;
+  for(let i=0;i<MAX;i++){const c=C[i];
+   if(now>=c.hold){let x,y,z,w,p=0,k=1,col=DARK;
+    if(i>=s.t){x=c.x;y=c.y;z=c.z;w=c.w;k=0}
+    else{const j=order[i],mine=j<s.n,inc=j<s.got;if(inc)col=mine?WHITE:MINT;
+     if(fin&&inc){const g=ring,q=Math.floor(j/g.n),inRow=q===g.rows-1?s.got-q*g.n:g.n,an=6.2832*(j%g.n)/inRow+(calm?0:now*.16)*(q%2?-1:1)+q*.3;x=g.R*g.f*Math.sin(an);z=g.R*g.f*(Math.cos(an)-.6);y=((g.rows-1)/2-q)*GY*g.f;w=an;k=g.f}
+     else if(fin){x=(rnd(i)-.5)*W*1.25;z=(rnd(i+900)-.55)*W*.8;y=-H/2-.62+i*.0009;w=rnd(i+50)*6.28;p=Math.PI/2}
+     else{const q=Math.floor(i/cols),inRow=q===rows-1?s.t-q*cols:cols,an=(i%cols-(inRow-1)/2)*GX/Rw,d=mine?.62:0;x=Math.sin(an)*(Rw-d);z=Rw-Math.cos(an)*(Rw-d)-Rw*.06;y=((rows-1)/2-q)*GY;w=-an+(inc?0:Math.PI)}}
+    c.x+=(x-c.x)*e;c.y+=(y-c.y)*e;c.z+=(z-c.z)*e;c.w+=wrap(w-c.w)*e;c.p+=(p-c.p)*e;c.k+=(k-c.k)*e;c.c.lerp(col,e)}
+   o.position.set(c.x,c.y,c.z);o.rotation.set(c.p,c.w,0);o.scale.setScalar(Math.max(c.k,.0001));o.updateMatrix();
+   cards.setMatrixAt(i,o.matrix);cards.setColorAt(i,c.c);photos.setMatrixAt(i,o.matrix)}
+  cards.instanceMatrix.needsUpdate=cards.instanceColor.needsUpdate=true;photos.instanceMatrix.needsUpdate=true;
+  const v=VIEW[Math.min(s.step,6)]||VIEW[1],ce=calm?1:1-Math.exp(-dt*2.2);if(!held){dy*=Math.exp(-dt*.7);dp*=Math.exp(-dt*.7)}
+  yaw+=(v[0]+(calm?0:Math.sin(now*.35)*.05)+dy-yaw)*ce;pit+=(v[1]+dp-pit)*ce;zoom+=(v[2]-zoom)*ce;
+  const d=dist*zoom;cam.position.set(Math.sin(yaw)*Math.cos(pit)*d,Math.sin(pit)*d,Math.cos(yaw)*Math.cos(pit)*d);cam.lookAt(0,0,0);R.render(sc,cam)};
+ let held=null;cv.onpointerdown=e=>{held=[e.clientX,e.clientY];try{cv.setPointerCapture(e.pointerId)}catch(x){}};
+ cv.onpointermove=e=>{if(!held)return;dy=Math.max(-.9,Math.min(.9,dy-(e.clientX-held[0])*.005));dp=Math.max(-.1,Math.min(.6,dp+(e.clientY-held[1])*.004));held=[e.clientX,e.clientY]};cv.onpointerup=cv.onpointercancel=()=>{held=null};
+ let last=0;const loop=t=>{if($('stage').hidden)tick(Math.min(.05,(t-last)/1000||.016));last=t;requestAnimationFrame(loop)};
+ const rs=new ResizeObserver(()=>{layout();rings()});rs.observe(cv);rs.observe($('left'));
+ $('right').classList.add('d3');requestAnimationFrame(loop);
+ return{layout,cue,tick,photo,cells,demo}};
+try{G=gallery()}catch(e){G=null;$('right').classList.remove('d3')}
+// The phone learns the family's name from the session the iPad saved; the code itself carries none.
+const greet=()=>{if(!db||!s.sid||s.direct||s.step<8||s.step>11||s.name)return;const id=s.sid;db.doc('sessions/'+id).get().then(d=>{if(!d.exists||s.sid!==id)return;const f=d.data();for(const k of ['name','date','time'])s[k]=String(f[k]||'');$('who').innerHTML=s.name?`<b>${esc(the(s.name))}</b>${when(s.date,s.time)}`:''},()=>{})};
+// The iPad's QR code opens this same page on the phone as #pay-package-chosen-total-session.
+const route=()=>{if(location.hash==='#pay'){direct();s.pick=cover(s.t).id;s.past=[];s.step=8;build();render();return true}
+ const m=/^#pay-([a-z0-9]+)-(\d{1,3})-(\d{1,3})(?:-([a-z0-9]{6,14}))?$/.exec(location.hash),k=m&&P.find(x=>x.id===m[1]);if(!k||+m[2]<1||+m[3]>600||+m[2]>+m[3]||!k)return false;
+ s.n=+m[2];s.t=+m[3];s.sid=m[4]||newId();s.name=s.date=s.time='';s.pick=k.id;s.past=[];s.direct=false;s.amt=k.p+FEE;s.tip=null;s.tipk='';s.step=8;build();render();greet();return true};
+if(!route()){s.pick=cover(s.t).id;build();render()}
+addEventListener('hashchange',route);
+(async()=>{const upd=x=>{dbs=x;if(s.step===13)render()};const late=setTimeout(()=>{if(dbs==='wait')upd('off')},12000);
+ try{db=await window.claude.use('db')}catch(e){}
+ if(!db){clearTimeout(late);return upd('off')}
+ greet();db.collection('sales').orderBy('at','desc').limit(1000).onSnapshot(q=>{clearTimeout(late);rows=q.docs.map(d=>({...d.data(),id:d.id}));upd('ok')},()=>{clearTimeout(late);upd('off')})})();
+const ro=new ResizeObserver(fit);ro.observe($('mos'));
+}
+</script>
+
+</body></html>
