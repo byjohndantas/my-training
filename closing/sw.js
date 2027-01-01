@@ -1,4 +1,4 @@
-const C='closing-5',F=['./','three.min.js','qrcode.js','icon.png','p1.svg','p2.svg','p3.svg','p4.svg','p5.svg'];
+const C='closing-6',F=['./','three.min.js','qrcode.js','icon.png','p1.svg','p2.svg','p3.svg','p4.svg','p5.svg'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('closing-')&&x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 // Newest copy first, saved copy when there is no internet.
